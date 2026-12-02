@@ -2,6 +2,8 @@
 
 Passo a passo para abrir uma MR no GitLab.
 
+Para toda abertura de MR ou PR, inclusive sem argumentos e no GitHub, usar o formato completo de `../templates/mr.md` tanto na prévia quanto na descrição enviada. Preservar o body literal dos commits e todos os campos do template; preencher lacunas conforme as regras abaixo. Após qualquer edição, apresentar novamente a prévia completa antes da confirmação.
+
 ---
 
 ## Princípio central: título e descrição vêm dos commits, não são escritos do zero

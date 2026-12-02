@@ -50,5 +50,5 @@ Usuário: "lista minhas MRs abertas" → ler `references/install.md` + `referenc
 - `args` começa com "atualizar" → seguir `references/atualizar.md`
 - `args` começa com "merge" ou "mergear" → seguir `references/merge.md` — ação mais crítica, prévia + confirmação explícita obrigatórias
 - `args` começa com "publicar"/"publica", ou menciona "escadinha"/"stack"/"pilha"/"uma MR por branch" → seguir `references/criar.md` (modo escadinha)
-- `args` começa com "criar" → seguir `references/criar.md` (título/descrição vêm dos commits da branch, não são escritos do zero) — mostrar prévia completa via `templates/mr.md` antes de confirmar
-- qualquer outro `args` (vazio, ambíguo ou sem número de MR quando necessário) → perguntar ao usuário o que falta (projeto? número da MR? qual conteúdo?) antes de chamar qualquer tool
+- `args` vazio ou começa com "criar"/"abrir" → seguir `references/criar.md` e usar sempre `templates/mr.md` na prévia e na descrição enviada, com todos os campos e o body literal dos commits quando houver. Isso vale também para GitHub e para pedidos sem argumentos; apresentar a prévia completa antes de confirmar.
+- qualquer outro `args` ambíguo ou sem número de MR quando necessário → perguntar ao usuário o que falta (projeto? número da MR? qual conteúdo?) antes de chamar qualquer tool
