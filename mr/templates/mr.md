@@ -100,7 +100,7 @@ Descrição:
 **Regras:**
 - O body do(s) commit(s) vem primeiro na descrição e deve ser copiado literalmente, sem reescrita; se não houver body, omitir esse trecho.
 - Nunca repetir o título na descrição.
-- Nunca inventar `Prova` ou `Como testar`; se faltarem dados, usar `(preencher)`.
+- Nunca inventar `Prova`, `Como testar` ou `Refs`; para `Prova` e `Como testar`, subir o container e rodar os testes antes de preencher, usando `(preencher)` só se não houver como validar.
 - Escrever em PT-BR simples, usando Markdown do GitLab e sem emoji.
 - Pular uma linha em branco entre cada tópico (Dor, Repro, Por que assim, etc.) para ficar detalhado mas legível, bem separadinho.
 - Se o usuário pedir edição (opção `[E]` na confirmação), atualizar só o campo pedido e reexibir o template inteiro antes de confirmar outra vez.

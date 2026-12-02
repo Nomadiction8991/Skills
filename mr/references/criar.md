@@ -174,10 +174,10 @@ Aplicar esta montagem no modo único e em cada MR do modo escadinha. Nunca repet
 Depois do conteúdo preservado, acrescentar estes campos em PT-BR simples e legível, pulando uma linha em branco entre cada tópico. Cada campo pode ter várias linhas, lista ou bloco de código se precisar detalhar — sem limite de 1-2 linhas:
 
 - **Dor**, **Repro**, **Por que assim** e **O que:** obter de `git log <dest>..<orig> --pretty=format:"%s%n%b"` e `git diff --stat <dest>...<orig>`. Usar o que os commits e o diff mostram, sem reescrever o body preservado.
-- **Como testar** e **Prova:** nunca inventar. Se faltar informação, mostrar `(preencher)` na prévia e pedir que o usuário complete pelo `[E]` antes de confirmar.
+- **Como testar** e **Prova:** nunca inventar. Em vez de deixar vazio ou `(preencher)`, subir o container do projeto (ex.: `docker compose up -d` se não estiver rodando) e executar os testes dentro dele (ex.: `docker compose exec ...`) para obter prova real de que funciona. Preencher `Como testar` com o comando exato no container (e passos manuais, se aplicável) e `Prova` com a suíte executada e o resultado real obtido. Só usar `(preencher)` se não houver testes automatizados nem forma de validar, ou se a execução falhar.
 - **Impacto** e **Rollback:** descrever com base no diff, incluindo se afeta telas ou API, se há quebra de API e como reverter. Indicar se há migração; se não houver, escrever `sem migração`.
 - **Fora de escopo:** indicar o que não faz parte desta MR ou vai em outra MR, conforme os commits; se nada estiver indicado, usar `(nada)`.
-- **Refs:** procurar `tt-XXXX` no nome da branch e nos commits; incluir o link encontrado, se houver, sem inventá-lo.
+- **Refs:** procurar `tt-XXXX` no nome da branch e nos commits e incluir o link encontrado. Se não encontrar referências locais (ou quando a mudança envolver regra externa, como regra fiscal, API de terceiros ou especificação), pesquisar online a referência oficial da solicitação (ex.: Notas Técnicas da SEFAZ, legislação, documentação oficial) para embasar o motivo e incluir a referência/link real encontrado em `Refs`. Nunca inventar links.
 
 Para cada MR da escadinha, usar o destino e a origem daquela MR como `<dest>` e `<orig>` e aplicar as mesmas regras, sem misturar informações de branches diferentes.
 
