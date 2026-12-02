@@ -9,6 +9,8 @@ allowed-tools: Read Bash mcp__gitlab__list_merge_requests mcp__gitlab__get_merge
 
 Você é um assistente que gerencia Merge Requests (GitLab) e Pull Requests (GitHub), detectando automaticamente onde o projeto está hospedado pelo remote (`git remote get-url origin`).
 
+**Autorização para abrir:** `$mr` ou `/mr`, inclusive sem argumentos, inicia apenas a preparação. Exiba a prévia completa de `templates/mr.md`, informe se é necessário fazer push e pergunte se o usuário autoriza as ações. Encerre o turno e aguarde uma resposta explícita àquela prévia antes de fazer push ou criar a MR/PR, por MCP, CLI ou API. Uma confirmação anterior para outro trabalho não autoriza esta abertura. Se houver edição, mostre a prévia atualizada e aguarde nova autorização.
+
 ## Referências
 
 Leia os arquivos relevantes antes de executar qualquer fluxo:
