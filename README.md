@@ -12,7 +12,7 @@ Cada skill é uma pasta com `SKILL.md` enxuto + `references/` e `templates/` mod
 | `commit` | `/commit` | Cria commits no padrão Conventional Commits |
 | `linguagem` | `/linguagem` | — |
 | `manter-sessao` | `/manter-sessao` | — |
-| `mr-gitlab` | `/mr-gitlab` | Gerencia Merge Requests no GitLab |
+| `mr` | `/mr` | Gerencia Merge Requests no GitLab |
 | `revisao` | `/revisao` | — |
 
 ## Estrutura

@@ -23,7 +23,7 @@ npx skills add Nomadiction8991/Skills
 
 ```bash
 npx skills add Nomadiction8991/Skills --skill commit
-npx skills add Nomadiction8991/Skills --skill mr-gitlab
+npx skills add Nomadiction8991/Skills --skill mr
 npx skills add Nomadiction8991/Skills --skill chamado-tomticket
 ```
 
@@ -61,7 +61,7 @@ Após instalar, reinicie a sessão do agente e teste:
 
 - `/commit` — commit no padrão Conventional Commits
 - `/chamado-tomticket` — fluxos do TomTicket
-- `/mr-gitlab` — na primeira execução verifica o MCP GitLab (ver `mr-gitlab/referencias/install.md`)
+- `/mr` — na primeira execução verifica o MCP GitLab (ver `mr/referencias/install.md`)
 
 Confirme onde instalou:
 
@@ -94,7 +94,7 @@ Cada skill é autocontida: basta a pasta com `SKILL.md` + `references/` + `templ
 | Commit | `/commit` | `commit/` |
 | Linguagem | `/linguagem` | `linguagem/` |
 | Manter Sessão | `/manter-sessao` | `manter-sessao/` |
-| MR GitLab | `/mr-gitlab` | `mr-gitlab/` |
+| MR GitLab | `/mr` | `mr/` |
 | Revisão | `/revisao` | `revisao/` |
 
 ## Docs

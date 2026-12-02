@@ -20,7 +20,7 @@ Ou seja: se o usuário está neste workspace e pede *"cria uma skill que faz X"*
 ├── commit/              # skill commit (conventional commits)
 ├── linguagem/
 ├── manter-sessao/
-├── mr-gitlab/
+├── mr/
 └── revisao/
 ```
 
@@ -43,5 +43,5 @@ Cada skill = uma pasta + `SKILL.md` na raiz da pasta + `references/` e `template
 | `commit` | `/commit` | Cria commits conventional commits |
 | `linguagem` | `/linguagem` | — |
 | `manter-sessao` | `/manter-sessao` | — |
-| `mr-gitlab` | `/mr-gitlab` | Gerencia MRs GitLab |
+| `mr` | `/mr` | Gerencia MRs GitLab |
 | `revisao` | `/revisao` | — |

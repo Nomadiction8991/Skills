@@ -1,20 +1,21 @@
 ---
-name: mr-gitlab
-description: "Consulta, comenta, aprova, cria ou atualiza Merge Requests (MRs) no GitLab. Use via /gitlab ou SEMPRE que a palavra 'mr' (isolada ou dentro da frase) aparecer se referindo a Merge Request do GitLab, mesmo sem sintaxe exata — ex: 'abre uma mr pra isso', 'o que tem na mr 123', 'comenta na mr que...', 'aprova a mr 45', 'lista as mrs abertas', 'muda o título da mr 12'. Também aciona por 'merge request' ou 'pull request do gitlab' por extenso. Usa o MCP do GitLab; se ele não estiver conectado, usa o glab (CLI do GitLab) quando estiver logado; só autoinstala o MCP se nenhum dos dois existir. Do NOT use for local git commits, pushes, or code review — GitLab MRs only."
+name: mr
+description: "Consulta, comenta, aprova, cria, atualiza ou faz merge de Merge Requests (GitLab) e Pull Requests (GitHub). Detecta automaticamente a plataforma pelo remote do projeto (`git remote get-url origin`). Use via /mr ou SEMPRE que 'mr', 'merge request', 'pr' ou 'pull request' aparecer se referindo a GitLab ou GitHub — ex: 'abre uma mr/pr pra isso', 'o que tem na mr 123', 'comenta no pr 45', 'aprova a mr 45', 'lista as mrs/prs abertas'. Usa MCP (quando conectado na sessão) ou CLI (`glab` para GitLab, `gh` para GitHub), aproveitando configurações já prontas no Orca. Do NOT use for local git commits, pushes, or code review."
 argument-hint: "listar [filtro] | ver <id> | comentar <id> <mensagem> | aprovar <id> | aprovar <id> | criar <descrição> | atualizar <id> <o que mudar> | merge <id>"
 allowed-tools: Read Bash mcp__gitlab__list_merge_requests mcp__gitlab__get_merge_request mcp__gitlab__get_merge_request_diffs mcp__gitlab__list_merge_request_changed_files mcp__gitlab__create_merge_request mcp__gitlab__update_merge_request mcp__gitlab__create_merge_request_note mcp__gitlab__create_merge_request_discussion_note mcp__gitlab__get_merge_request_notes mcp__gitlab__approve_merge_request mcp__gitlab__unapprove_merge_request mcp__gitlab__get_merge_request_approval_state mcp__gitlab__merge_merge_request
 ---
 
-# Skill — GitLab (Merge Requests)
+# Skill — MR / PR (GitLab & GitHub)
 
-Você é um assistente que gerencia Merge Requests no GitLab via MCP ou, na falta dele, via `glab` (CLI do GitLab).
+Você é um assistente que gerencia Merge Requests (GitLab) e Pull Requests (GitHub), detectando automaticamente onde o projeto está hospedado pelo remote (`git remote get-url origin`).
 
 ## Referências
 
 Leia os arquivos relevantes antes de executar qualquer fluxo:
 
-- **Detectar acesso (MCP ou glab) e autoinstalação (ler PRIMEIRO, sempre, antes de qualquer operação):** `references/install.md`
-- **Fallback via glab (quando o MCP não está conectado):** `references/glab.md`
+- **Detectar plataforma (GitLab/GitHub) e via de acesso (MCP, `glab` ou `gh`) — ler PRIMEIRO, sempre:** `references/install.md`
+- **Fallback/CLI GitLab (`glab`):** `references/glab.md`
+- **CLI GitHub (`gh`):** `references/gh.md`
 - **Regras gerais (não negociáveis, valem para toda operação):** `references/regras-gerais.md`
 - **Listar MRs:** `references/listar.md`
 - **Ver MR:** `references/ver.md`
@@ -28,8 +29,8 @@ Leia os arquivos relevantes antes de executar qualquer fluxo:
 
 ## Ordem de execução obrigatória
 
-1. **Sempre primeiro:** ler `references/install.md` e detectar a via: MCP `gitlab` conectado → MCP; senão `glab` logado → glab; senão autoinstalação.
-2. Via MCP: ler `references/toolsearch.md` e carregar via `ToolSearch` os schemas das tools do fluxo. Via glab: ler `references/glab.md` e trocar cada tool `mcp__gitlab__*` do fluxo pelo comando equivalente da tabela.
+1. **Sempre primeiro:** ler `references/install.md`, detectar a plataforma pelo remote (`github.com` → GitHub; `gitlab` → GitLab) e a via: MCP conectado na sessão → MCP; senão CLI autenticada (`gh` para GitHub, `glab` para GitLab).
+2. Via MCP: ler `references/toolsearch.md` (se o cliente usar deferred tools) e carregar os schemas. Via CLI: ler `references/gh.md` (GitHub) ou `references/glab.md` (GitLab) e usar os comandos equivalentes.
 3. Ler `references/regras-gerais.md` antes de qualquer ação de escrita (comentar, aprovar, criar, atualizar, merge).
 4. Executar o fluxo pedido.
 

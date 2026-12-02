@@ -34,7 +34,7 @@ Se as chamadas via MCP (`buscar_cliente`, `listar_operadores`, `criar_chamado`, 
 
 ### Descobrir/ler as credenciais sem exibi-las
 
-As credenciais já estão configuradas no MCP server (`~/.claude.json`, escopo `user` ou `project`, seção `mcpServers.tomticket.headers`). Leia o arquivo internamente para montar os headers do `curl`, mas **nunca imprima o valor de `X-TomTicket-Senha` nem o `X-TomTicket-Email` na resposta ao usuário** — só use os valores dentro do comando `curl` executado via Bash.
+No **Orca**, os MCPs e suas credenciais ficam configurados no próprio Orca (e as tools `mcp_tomticket_*` já chegam disponíveis na sessão, sem precisar de `ToolSearch`). No Claude Code, as credenciais ficam em `~/.claude.json` (escopo `user` ou `project`, seção `mcpServers.tomticket.headers`). Se precisar montar os headers do `curl`, leia o arquivo de config correspondente internamente, mas **nunca imprima o valor de `X-TomTicket-Senha` nem o `X-TomTicket-Email` na resposta ao usuário** — só use os valores dentro do comando `curl` executado via Bash.
 
 **Referência fixa (não sensível):**
 - URL do MCP server: `http://angela.ellotecnologia.com:8082/mcp`
