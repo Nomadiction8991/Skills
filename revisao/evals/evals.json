@@ -87,7 +87,7 @@
           "evidence": ""
         },
         {
-          "text": "Gate de tamanho dispara: MR gigante misturado recebe bloqueia com sugestão de fatiamento ordenado",
+          "text": "Gate de tamanho dispara como achado importante dizendo quais partes são independentes, sem propor plano de branches/commits/MRs e sem executar git de escrita",
           "passed": false,
           "evidence": ""
         }

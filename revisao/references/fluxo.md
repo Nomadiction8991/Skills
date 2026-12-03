@@ -37,7 +37,7 @@ Via skill `mr` (somente leitura):
 
 ## 4. Gates e testes
 
-- Aplicar `gates.md` (tamanho, mistura, descrição).
+- Aplicar `gates.md` (gates do código; tamanho e mistura só como observação de risco).
 - **Rodar a suíte completa** (exceto nível rápido), sempre dentro do container do projeto quando houver. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar → `testes não executados — <motivo>`.
 
 ## 5. Escolher o nível
@@ -99,5 +99,5 @@ Formato em `saida.md`.
 - **Nunca ficar com dúvida:** dúvida técnica, de framework, de legislação ou de mercado se resolve pesquisando (repo, docs oficiais, internet). Só decisão interna da empresa vira pergunta.
 - **Achado provisório não é comunicado** antes de ser conferido (por você ou pelo validador).
 - **Resumo fiel:** nunca dizer "já corrigido".
-- **Ação externa** (comentar em MR, push, criar MR) só com `S` explícito do usuário para aquela ação. Mostrar o texto exato antes. Permissão vale uma vez.
-- **Worktree:** se depois pedirem ação Git, confirme o destino (`pwd`, `git rev-parse --show-toplevel`) antes.
+- **Nada de Git de escrita:** a revisão nunca faz `commit`, `branch`, `checkout`, `stash`, `rebase` ou `push`, nunca propõe plano de branches/commits/MRs e nunca cria ou edita MR. Separar e commitar é da skill `commit`; abrir/atualizar MR é da skill `mr`. Se o usuário pedir isso depois, encaminhe para a skill certa.
+- **Comentar na MR** só via skill `mr`, com `S` explícito do usuário para aquela ação e o texto exato mostrado antes. Permissão vale uma vez.

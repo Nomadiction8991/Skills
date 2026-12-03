@@ -15,7 +15,7 @@ Revisão sênior, **somente leitura**, feita por você em uma passada: captura o
 |---|---|
 | `references/fluxo.md` | passos, níveis, filtros, ranking, regras rígidas — leia primeiro |
 | `references/checklist.md` | o que verificar no diff, severidade e formato do achado |
-| `references/gates.md` | tamanho, mistura e descrição da MR |
+| `references/gates.md` | gates do código e o que está fora do escopo (commit, branch, MR) |
 | `references/saida.md` | formato do relatório e do pacote de correção |
 | `references/validador.md` | instrução do validador (só nível completo) |
 
