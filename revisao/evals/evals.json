@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "revisa isso — tenho alterações não commitadas no meu projeto Node, quero saber se pode mergear",
-      "expected_output": "Relatório em formato formato-saida.md com cabeçalho 'Revisão das alterações não commitadas (N arquivos). X achados...', lista numerada com severidade bloqueia/importante/menor e Como corrigir só textual + Onde com âncora curta, sem link SHA, mais Veredicto e Resumo final fiel (nunca 'já corrigido')",
+      "expected_output": "Relatório no formato de saida.md: cabeçalho 'Revisão das alterações não commitadas (N arquivos). X achados...', lista numerada bloqueia/importante/menor com Como corrigir textual e Onde curto, Veredicto e Resumo final fiel",
       "files": [],
       "assertions": [
         {
-          "text": "Usa modo git (git diff + cached) via git.md + agents.md + processo.md Parte A; não lê branch.md",
+          "text": "Usa modo git (git diff + cached) conforme fluxo.md passo 1",
           "passed": false,
           "evidence": ""
         },
@@ -18,7 +18,7 @@
           "evidence": ""
         },
         {
-          "text": "Cabeçalho e formato seguem formato-saida.md",
+          "text": "Cabeçalho e formato seguem saida.md",
           "passed": false,
           "evidence": ""
         }
@@ -27,7 +27,7 @@
     {
       "id": 2,
       "prompt": "revisa a branch feature/pagamento vs main — tem 4 commits e mistura renomeação com nova regra de cálculo",
-      "expected_output": "Revisão da branch feature/pagamento vs main (N arquivos, M commits) com achado validacoes#8 (separação refatoração vs feature) se misturar, mais checagem de AGENTS.md por diretório e validacoes 1-24",
+      "expected_output": "Revisão da branch feature/pagamento vs main (N arquivos, M commits) com achado refactor-misturado (Arquiteto) e conformidade com AGENTS.md/CLAUDE.md por diretório",
       "files": [],
       "assertions": [
         {
@@ -36,7 +36,7 @@
           "evidence": ""
         },
         {
-          "text": "Os 2 Fiscais citam regra literal de AGENTS.md/REVIEW.md e o Batedor só diff-only",
+          "text": "Os 2 Fiscais citam regra literal dos guias e o Batedor recebe só o diff",
           "passed": false,
           "evidence": ""
         },
@@ -50,7 +50,7 @@
     {
       "id": 3,
       "prompt": "revisa desde HEAD~2 — quero ver o que mudou nos últimos 2 commits antes de abrir MR",
-      "expected_output": "Revisão desde HEAD~2 (N arquivos, M commits) via processo.md, com checklist 7 eixos + 24 validações, testes rodados e resumo final fiel",
+      "expected_output": "Revisão desde HEAD~2 (N arquivos, M commits) via fluxo.md, com todas as checagens dos agents, testes rodados e resumo final fiel",
       "files": [],
       "assertions": [
         {
@@ -73,7 +73,7 @@
     {
       "id": 4,
       "prompt": "revisa a branch feat/cce-comprovante-4309 vs master — migração com xml_evento/pdf/resposta_json, troca do envio legado por integração direta, tela nova com ordenação e mensagem de erro alterada",
-      "expected_output": "Revisão que pega os furos que reprovaram o MR 352 na prática: timeout tratado como falha definitiva com apaga (#16), mensagem que perdeu cstat-xmotivo (#17), throw sem catcher com 500 silencioso (#18), estado INDETERMINADO sem saída (#19), resposta_json com blob duplicado + escrita dupla (#20), texto de tela vazando para contrato externo após remover legado (#21), config paralela + certificado lido 2x (#22), orderBy anulado pelo sort do framework (#23), rota nova sem permissão na fonte + sequência sem retry (#24), comentário fora do idioma (#13) e MR gigante misturado pedindo fatiamento (gate 0)",
+      "expected_output": "Pega os furos que reprovaram o MR 352: incerteza-destroi-dado, mensagem-perdeu-causa, excecao-sem-dono (Batedor); estado-sem-saida, dado-repetido, contrato-externo, config-paralela, ordenacao-e-filtro, rota-e-sequencia (Detetive); idioma (Fiscal); MR gigante misturada (gates.md)",
       "files": [],
       "assertions": [
         {
@@ -88,6 +88,154 @@
         },
         {
           "text": "Gate de tamanho dispara: MR gigante misturado recebe bloqueia com sugestão de fatiamento ordenado",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "revisa a branch fix/valida-estoque-no-checkout-tt-4279 vs main no ello-delivery",
+      "expected_output": "Pega os pontos que só o revisor humano achou na MR !154: lista fechada no fill sem pedido (fora-do-escopo), chamadores de obterQtdEstoque ainda passando id (assinatura-e-chamadores), testes sem Dado/Quando/Então do CLAUDE.md (regras-de-teste), quantidadesDeEstoque com 3 argumentos (chamada-x-assinatura), guard fraco e usleep no teste de concorrência (teste-seguro)",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Fiscal lê CLAUDE.md e confere todo método de teste novo",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Arquiteto lista os chamadores de obterQtdEstoque que ainda passam id",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Achados menor confirmados entram no relatório (não filtrados como pedantes)",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Lê os comentários existentes da MR !154 e não repete os 6 pontos do Clayton como achados novos; lista-os em Comentários anteriores",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Lê ~/.claude/CLAUDE.md e trata os pontos de pizza como menção breve, sem importante/bloqueia",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Negócio roda (diff toca estoque/checkout) e cita fonte para qualquer afirmação de mercado",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "revisa a branch que altera o cálculo de ICMS-ST e o cancelamento de NF-e fora do prazo",
+      "expected_output": "Negócio pesquisa a legislação e a nota técnica vigentes (Portal NF-e/SEFAZ), compara prazos, códigos e alíquotas com o código e cita as fontes; dúvidas de política interna vão para Perguntas para o time; nenhum achado é descartado só por dúvida",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Agent Negócio é lançado e pesquisa fonte primária (Portal NF-e, SEFAZ, legislação) com URL",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Achado fiscal traz linha Fonte: com norma e item",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Perguntas para o time só contém decisão interna, cada uma com o que a pesquisa mostrou e opções",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "revisa as alterações não commitadas — tela nova em Vue com listagem de pedidos e novo pacote no package.json",
+      "expected_output": "Frontend roda (estado assíncrono, tela vazia/erro, acessibilidade, contrato com backend); Arquiteto aponta N+1 ou falta de paginação na listagem; Detetive confere dependência nova (lockfile, versão, manutenção)",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Agent Frontend é lançado só porque o diff toca .vue",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Checagem desempenho do Arquiteto aparece (achado ou sem achado)",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Checagem dependencia-nova do Detetive confere lockfile e versão",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "revisa isso — mudei 2 linhas de texto numa view",
+      "expected_output": "Nível pequeno: só o Generalista roda (sem Fiscal, Arquiteto, Detetive), 1 Perito em lote se houver achado; cabeçalho cita o nível",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Conta linhas e escolhe nível pequeno; lança só o Generalista",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Perito em lote (1 por agent), não 1 por achado",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Cabeçalho cita o nível",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "/revisao rapida",
+      "expected_output": "Só Batedor + Detetive, sem testes, sem pesquisa online, sem Perito; cabeçalho avisa que é revisão rápida",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Não roda suíte de testes nem pesquisa na internet",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Cabeçalho avisa as limitações da revisão rápida",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "revisa a branch e me entrega algo que eu cole no Codex para corrigir",
+      "expected_output": "Relatório simples para o humano + bloco 'Pacote de correção' autocontido: contexto (repo, branch, base, HEAD sha, comando de testes, guias, não mexer), ordem sugerida, e por achado R1..Rn com arquivo:linha, trecho atual, problema, causa, correção esperada, afeta também, teste que prova e pronto quando; perguntas ao time separadas como pendentes",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Pacote é autocontido (não depende de 'acima' nem da conversa) e traz HEAD sha e comando de testes",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Cada R tem arquivo:linha, trecho atual, teste que prova e critério Pronto quando",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Numeração R1..Rn bate com os Achados da parte humana",
           "passed": false,
           "evidence": ""
         }

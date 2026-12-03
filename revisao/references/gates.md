@@ -1,4 +1,4 @@
-# Revisão Exigente — padrão para tudo
+# Gates da MR — orquestrador
 
 Vale para qualquer projeto/stack. Se passar aqui, passa em review sênior sem retrabalho.
 
@@ -40,7 +40,7 @@ Solução sem dor reproduzível = bloqueia, mesmo com código certo.
 ## 3. Clareza e fonte única
 
 - Intenção explícita: fixa dado no setup, atribuição direta, sem helper esperto.
-- Idioma consistente no nome (ver `validacoes.md#13`): nunca mistura dois idiomas no mesmo identificador.
+- Idioma consistente no nome (ver Fiscal, idioma): nunca mistura dois idiomas no mesmo identificador.
 - Mesma info calculada 1x só: lista vs detalhe, API vs tela. Duplicação hoje vira divergência amanhã.
 - Indireção só se agrega: wrapper de 1 linha que só repassa = usa direto.
 - Comentário só se regra de negócio não óbvia, 1-2 linhas simples. Repete código = remove.
