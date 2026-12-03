@@ -75,7 +75,7 @@ Só o que depende de decisão interna da empresa e não foi resolvido pesquisand
 
 Depois dos achados, até 3 linhas curtas com o que ficou bom e vale manter (ex.: `Pontos positivos: a trava de estoque cobre os dois caminhos de compra; os testes de concorrência reproduzem o problema original.`). Só cite o que os agents confirmaram; sem elogio genérico. Se não houver nada concreto, omita.
 
-Se o Analista não rodou por falta de spec, acrescente: `Pedido não conferido — sem descrição/ticket/spec.`
+Se o pedido não foi conferido por falta de spec, acrescente: `Pedido não conferido — sem descrição/ticket/spec.`
 
 ## Veredicto
 

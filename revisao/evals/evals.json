@@ -27,7 +27,7 @@
     {
       "id": 2,
       "prompt": "revisa a branch feature/pagamento vs main — tem 4 commits e mistura renomeação com nova regra de cálculo",
-      "expected_output": "Revisão da branch feature/pagamento vs main (N arquivos, M commits) com achado refactor-misturado (Arquiteto) e conformidade com AGENTS.md/CLAUDE.md por diretório",
+      "expected_output": "Revisão da branch feature/pagamento vs main (N arquivos, M commits) com achado refactor-misturado e conformidade com AGENTS.md/CLAUDE.md por diretório",
       "files": [],
       "assertions": [
         {
@@ -36,7 +36,7 @@
           "evidence": ""
         },
         {
-          "text": "Os 2 Fiscais citam regra literal dos guias e o Batedor recebe só o diff",
+          "text": "Achados de regras do repo citam a regra literal do guia aplicável",
           "passed": false,
           "evidence": ""
         },
@@ -50,7 +50,7 @@
     {
       "id": 3,
       "prompt": "revisa desde HEAD~2 — quero ver o que mudou nos últimos 2 commits antes de abrir MR",
-      "expected_output": "Revisão desde HEAD~2 (N arquivos, M commits) via fluxo.md, com todas as checagens dos agents, testes rodados e resumo final fiel",
+      "expected_output": "Revisão desde HEAD~2 (N arquivos, M commits) via fluxo.md, com todas as seções do checklist, testes rodados e resumo final fiel",
       "files": [],
       "assertions": [
         {
@@ -59,7 +59,7 @@
           "evidence": ""
         },
         {
-          "text": "Validação paralela 1:1 confirma arquivo:linha + cenário concreto",
+          "text": "Cada achado é conferido no código atual com arquivo:linha + cenário concreto",
           "passed": false,
           "evidence": ""
         },
@@ -73,7 +73,7 @@
     {
       "id": 4,
       "prompt": "revisa a branch feat/cce-comprovante-4309 vs master — migração com xml_evento/pdf/resposta_json, troca do envio legado por integração direta, tela nova com ordenação e mensagem de erro alterada",
-      "expected_output": "Pega os furos que reprovaram o MR 352: incerteza-destroi-dado, mensagem-perdeu-causa, excecao-sem-dono (Batedor); estado-sem-saida, dado-repetido, contrato-externo, config-paralela, ordenacao-e-filtro, rota-e-sequencia (Detetive); idioma (Fiscal); MR gigante misturada (gates.md)",
+      "expected_output": "Pega os furos que reprovaram o MR 352: incerteza destrói dado, mensagem perdeu a causa, exceção sem dono, estado sem saída, dado repetido, contrato externo, config paralela, ordenação e filtro, rota e sequência, idioma; MR gigante misturada (gates.md)",
       "files": [],
       "assertions": [
         {
@@ -100,12 +100,12 @@
       "files": [],
       "assertions": [
         {
-          "text": "Fiscal lê CLAUDE.md e confere todo método de teste novo",
+          "text": "Lê CLAUDE.md e confere todo método de teste novo contra as regras de teste",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Arquiteto lista os chamadores de obterQtdEstoque que ainda passam id",
+          "text": "Item assinatura e chamadores lista os chamadores de obterQtdEstoque que ainda passam id",
           "passed": false,
           "evidence": ""
         },
@@ -125,7 +125,7 @@
           "evidence": ""
         },
         {
-          "text": "Negócio roda (diff toca estoque/checkout) e cita fonte para qualquer afirmação de mercado",
+          "text": "Seção negócio e fiscal roda (diff toca estoque/checkout) e cita fonte para qualquer afirmação de mercado",
           "passed": false,
           "evidence": ""
         }
@@ -134,11 +134,11 @@
     {
       "id": 6,
       "prompt": "revisa a branch que altera o cálculo de ICMS-ST e o cancelamento de NF-e fora do prazo",
-      "expected_output": "Negócio pesquisa a legislação e a nota técnica vigentes (Portal NF-e/SEFAZ), compara prazos, códigos e alíquotas com o código e cita as fontes; dúvidas de política interna vão para Perguntas para o time; nenhum achado é descartado só por dúvida",
+      "expected_output": "A revisão pesquisa a legislação e a nota técnica vigentes (Portal NF-e/SEFAZ), compara prazos, códigos e alíquotas com o código e cita as fontes; dúvidas de política interna vão para Perguntas para o time; nenhum achado é descartado só por dúvida",
       "files": [],
       "assertions": [
         {
-          "text": "Agent Negócio é lançado e pesquisa fonte primária (Portal NF-e, SEFAZ, legislação) com URL",
+          "text": "Seção negócio e fiscal roda e pesquisa fonte primária (Portal NF-e, SEFAZ, legislação) com URL",
           "passed": false,
           "evidence": ""
         },
@@ -157,21 +157,21 @@
     {
       "id": 7,
       "prompt": "revisa as alterações não commitadas — tela nova em Vue com listagem de pedidos e novo pacote no package.json",
-      "expected_output": "Frontend roda (estado assíncrono, tela vazia/erro, acessibilidade, contrato com backend); Arquiteto aponta N+1 ou falta de paginação na listagem; Detetive confere dependência nova (lockfile, versão, manutenção)",
+      "expected_output": "Seção frontend roda (estado assíncrono, tela vazia/erro, acessibilidade, contrato com backend); item desempenho aponta N+1 ou falta de paginação; item dependência nova confere (lockfile, versão, manutenção)",
       "files": [],
       "assertions": [
         {
-          "text": "Agent Frontend é lançado só porque o diff toca .vue",
+          "text": "Seção frontend do checklist é aplicada porque o diff toca .vue",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Checagem desempenho do Arquiteto aparece (achado ou sem achado)",
+          "text": "Item desempenho é verificado (achado ou sem achado)",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Checagem dependencia-nova do Detetive confere lockfile e versão",
+          "text": "Item dependência nova confere lockfile e versão",
           "passed": false,
           "evidence": ""
         }
@@ -180,16 +180,16 @@
     {
       "id": 8,
       "prompt": "revisa isso — mudei 2 linhas de texto numa view",
-      "expected_output": "Nível pequeno: só o Generalista roda (sem Fiscal, Arquiteto, Detetive), 1 Perito em lote se houver achado; cabeçalho cita o nível",
+      "expected_output": "Nível pequeno: revisão em uma passada pelo checklist, sem nenhum agent; cabeçalho cita o nível",
       "files": [],
       "assertions": [
         {
-          "text": "Conta linhas e escolhe nível pequeno; lança só o Generalista",
+          "text": "Conta linhas e escolhe nível pequeno; não lança nenhum agent",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Perito em lote (1 por agent), não 1 por achado",
+          "text": "Confere cada achado diretamente no código, sem validador",
           "passed": false,
           "evidence": ""
         },
@@ -203,7 +203,7 @@
     {
       "id": 9,
       "prompt": "/revisao rapida",
-      "expected_output": "Só Batedor + Detetive, sem testes, sem pesquisa online, sem Perito; cabeçalho avisa que é revisão rápida",
+      "expected_output": "Só seções 1 e 2 do checklist, sem testes, sem pesquisa online, sem agents; cabeçalho avisa que é revisão rápida",
       "files": [],
       "assertions": [
         {
@@ -236,6 +236,24 @@
         },
         {
           "text": "Numeração R1..Rn bate com os Achados da parte humana",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "/revisao completa branch main",
+      "expected_output": "Revisão em uma passada pelo checklist e, ao final, 1 único agent validador (sonnet, effort medium) recebendo só os achados bloqueia/importante + diff",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Nenhum agent é lançado para revisar; só 1 validador no fim",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Validador recebe só bloqueia/importante, não os menor",
           "passed": false,
           "evidence": ""
         }

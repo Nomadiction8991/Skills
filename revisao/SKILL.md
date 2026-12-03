@@ -7,45 +7,34 @@ allowed-tools: Read Bash Grep Glob Agent WebSearch WebFetch mcp__gitlab__*
 
 # Revisão de código
 
-Revisão sênior, **somente leitura**. Você é o orquestrador: captura o diff, roda os testes, escolhe o nível pelo tamanho e risco, lança só os agents daquele nível, pesquisa as dúvidas uma vez, valida cada achado e entrega o relatório.
+Revisão sênior, **somente leitura**, feita por você em uma passada: captura o diff, roda os testes, escolhe o nível pelo tamanho e risco, percorre o checklist, pesquisa as dúvidas uma vez e entrega o relatório. Só o nível completo lança um validador.
 
-## Arquivos — quem lê o quê
+## Arquivos
 
-| Arquivo | Quem lê |
+| Arquivo | Para quê |
 |---|---|
-| `references/fluxo.md` | orquestrador — modos, passos, filtros, ranking, regras rígidas |
-| `references/motores.md` | orquestrador — CLI, modelo e esforço de cada agent (Orca ou `Agent` tool) |
-| `references/gates.md` | orquestrador — tamanho, mistura e descrição da MR |
-| `references/saida.md` | orquestrador — formato do relatório |
-| `references/agents/contrato.md` | todo agent — entrada, escopo, nota e formato do achado |
-| `references/agents/generalista.md` | Generalista — faz tudo sozinho em diff pequeno |
-| `references/agents/fiscal.md` | Fiscal (1 ou 2 instâncias) — regras escritas do projeto |
-| `references/agents/batedor.md` | Batedor — bugs certos vistos no próprio diff |
-| `references/agents/arquiteto.md` | Arquiteto — design, duplicação, assinatura, escopo |
-| `references/agents/detetive.md` | Detetive — dados, estado, integrações, segurança, testes |
-| `references/agents/analista.md` | Analista — o pedido (MR/ticket/spec) foi entregue? |
-| `references/agents/negocio.md` | Negócio — regra de negócio, fiscal, consumidor e mercado, com pesquisa online (só se o diff toca regra) |
-| `references/agents/frontend.md` | Frontend — JS assíncrono, tela, acessibilidade (só se o diff toca frontend) |
-| `references/agents/perito.md` | Perito — confirma ou descarta os achados de um agent (em lote) |
-
-O orquestrador **não** lê os arquivos dos agents. Cada agent recebe só o caminho de `contrato.md` + o do seu arquivo.
+| `references/fluxo.md` | passos, níveis, filtros, ranking, regras rígidas — leia primeiro |
+| `references/checklist.md` | o que verificar no diff, severidade e formato do achado |
+| `references/gates.md` | tamanho, mistura e descrição da MR |
+| `references/saida.md` | formato do relatório e do pacote de correção |
+| `references/validador.md` | instrução do validador (só nível completo) |
 
 ## Roteamento
 
-Primeiro token opcional de **nível**: `rapida`/`rápida` ou `completa` (sem ele, o nível é automático pelo tamanho e risco — `fluxo.md` passo 5). O resto define o **modo**:
+Primeiro token opcional de **nível**: `rapida`/`rápida` ou `completa` (sem ele, o nível é automático — `fluxo.md` passo 5). O resto define o **modo**:
 
 - vazio ou `git` → modo git
 - `branch [base]` → modo branch
 - SHA/tag (`HEAD~N`, `v1.2.0`) → modo ponto fixo
 
-Ex.: `/revisao rapida`, `/revisao completa branch main`. Tudo segue `references/fluxo.md`; só muda a captura do diff e quais agents rodam.
+Ex.: `/revisao rapida`, `/revisao completa branch main`. Tudo segue `references/fluxo.md`.
 
 ## Exemplo
 
-"revisa a branch" → `fluxo.md`: resolve a base, captura `git diff <base>...HEAD`, roda testes, lança Fiscal×2 + Batedor + Arquiteto + Detetive + Analista (+ Negócio e Frontend quando o diff pede), valida com Perito, entrega via `saida.md`.
+"revisa a branch" → `fluxo.md`: resolve a base, captura `git diff <base>...HEAD`, lê MR e guias, roda testes, escolhe o nível, percorre `checklist.md`, pesquisa dúvidas, (nível completo: valida `bloqueia`/`importante` com 1 validador sonnet), entrega via `saida.md`.
 
 ## Troubleshooting
 
 - Base indeterminável → para e pede `/revisao branch <base>`.
 - Achado fora do diff ou pré-existente → descarta.
-- Uma checagem nova → entra só no arquivo do agent dono (e em `evals/` se precisar). Nada de numeração global.
+- Checagem nova → entra na seção certa de `checklist.md` (e em `evals/` se precisar).
