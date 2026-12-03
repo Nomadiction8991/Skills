@@ -30,11 +30,13 @@ Usuário alterou 3 arquivos de um fix e pede commit → 1 commit conventional co
 
 ## Troubleshooting
 - Arquivo compartilhado por mais de uma frente ou teste fora da pasta do código → partição cirúrgica (`references/particao-cirurgica.md`) no Passo 2.5.
-- Projeto Ello estando na base (main/master) → criar branch antes, nunca commitar direto.
+- Projeto Ello estando na base (main/master) → criar branch antes, nunca commitar direto (no Orca: worktree nova).
+- No Orca IDE → nunca `git checkout -b` na worktree atual; cada branch do plano é uma worktree com pai explícito (`references/orca-worktrees.md`).
 
 ## Referências
 
 - **Regras gerais (não negociáveis):** `references/regras-gerais.md`
+- **Orca IDE, worktrees e containers (cada branch = 1 worktree com pai/filho e container próprio):** `references/orca-worktrees.md`
 - **Critérios de separação (o que separa, o que fica junto, procedimento hunk a hunk):** `references/separacao.md`
 - **Fluxo do comando (passo a passo, inclui detecção de projeto Ello):** `references/fluxo.md`
 - **Partição cirúrgica (staging parcial, arquivos compartilhados, régua estrita e rascunhos):** `references/particao-cirurgica.md`

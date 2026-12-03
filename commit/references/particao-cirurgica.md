@@ -28,7 +28,7 @@ Orientações para dividir alterações lógicas misturadas nos mesmos arquivos 
 - **Branch local é rascunho até o push.** Criar branch (`git checkout -b <nova> <base>`) não altera a árvore de trabalho; reescrever commit (`amend`) e reempilhar (`rebase`) são livres enquanto nada foi enviado.
 - **Antes de qualquer reescrita, criar ponteiros de backup:** `git branch backup/<nome> <branch>` (um por branch da pilha). Não duplica arquivos e restaura na hora (`git reset --hard backup/<nome>`) se o ajuste sair errado.
 - **Stash múltiplo é opcional e opaco:** o git permite vários nomeados (`stash push -m`, `list`, `apply`), mas stash não se revisa antes de aplicar — para ajuste fino com conferência, branch é preferível.
-- **Worktree (uma pasta por branch):** serve para comparar código lado a lado; só usar para rodar suíte se o ambiente de teste enxergar o caminho da worktree.
+- **Worktree (uma pasta por branch):** no Orca IDE é o padrão — cada branch do plano é uma worktree com hierarquia pai → filho e container próprio (`orca-worktrees.md`). Fora do Orca, serve para comparar código lado a lado.
 - **Conferência de soma:** ao final da pilha, a soma dos commits deve igualar os pendentes originais (`git status` limpo no topo, nenhuma linha a mais ou a menos).
 - **Nada vai ao remoto sem pedido explícito.**
 

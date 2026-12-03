@@ -1,6 +1,7 @@
 Template da apresentação final do plano de separação (Passo 2.5 de `../references/fluxo.md`) — só preencher os `[colchetes]`, sem alterar a estrutura.
 
 Regras do grafo:
+- **No Orca IDE**, cada nó do grafo vira uma worktree com o mesmo pai do grafo (`../references/orca-worktrees.md`) — o grafo é também a árvore que aparecerá no Orca.
 - Desenhar a **topologia real**: branches independentes saem lado a lado da base; branch dependente sai aninhada da branch pai, nunca da base.
 - Usar `├──` para irmãs e `└──` para a última filha de cada nível; aninhar a continuação com `│   `.
 - Cada linha do grafo tem **só o nome da branch**. Nada de commit no grafo.
