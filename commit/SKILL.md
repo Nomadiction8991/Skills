@@ -7,7 +7,7 @@ allowed-tools: Read Bash Grep Glob
 
 # Commit + Separação em MRs
 
-Avalia os pendentes, propõe a divisão em branches/MRs empilhadas (1 branch = 1 MR, com o mínimo de commits — até ~5, cada um com conteúdo bem separado) e cria o commit bem formatado: $ARGUMENTS
+Avalia os pendentes, propõe a divisão em branches/MRs empilhadas (1 branch = 1 MR, um commit por parte distinta, cada um com conteúdo bem separado) e cria o commit bem formatado: $ARGUMENTS
 
 Mensagem montada **somente** do git real (`git status`, `git diff`, `git log` + leitura dos arquivos) — nunca do histórico da conversa. Avaliação (2.5) e montagem (Passo 4) rodam em sub-agente isolado; confirmação `[S]/[N]` e `git commit` ficam no agente principal.
 
@@ -34,7 +34,8 @@ Usuário alterou 3 arquivos de um fix e pede commit → 1 commit conventional co
 
 ## Referências
 
-- **Regras gerais (não negociáveis, inclui limites de tamanho):** `references/regras-gerais.md`
+- **Regras gerais (não negociáveis):** `references/regras-gerais.md`
+- **Critérios de separação (o que separa, o que fica junto, procedimento hunk a hunk):** `references/separacao.md`
 - **Fluxo do comando (passo a passo, inclui detecção de projeto Ello):** `references/fluxo.md`
 - **Partição cirúrgica (staging parcial, arquivos compartilhados, régua estrita e rascunhos):** `references/particao-cirurgica.md`
 - **Especificação Conventional Commits:** `references/conventional-commits.md`

@@ -54,9 +54,9 @@ A linha do subject **nunca passa de 80 caracteres** — vale para qualquer proje
 
 O corpo não deve virar textão: **no máximo ~400 caracteres** (cerca de 6 linhas de ~72). Resumir ao essencial — o que mudou e por quê. Vale para qualquer projeto, inclusive na variante Ello (que tem corpo opcional). Siga o idioma dominante do histórico do repo (ex.: PT-BR).
 
-## 8. Poucos commits por branch — o mínimo possível, até ~5
+## 8. Commits por branch — um por parte distinta
 
-Depois de separar as responsabilidades em MRs (Passo 2.5), a branch **pode ter mais de um commit** quando o MR tem partes distintas. Mire sempre no **menor número possível**. Até 5 é o normal; não é regra dura, mas **passou de 5 é demais** — rever se dá para fundir commits ou se algo deveria virar outra branch.
+Depois de separar as responsabilidades em MRs (Passo 2.5), a branch **pode ter mais de um commit** quando o MR tem partes distintas. Sem número fixo: um commit por parte distinta do mesmo problema. Se uma parte resolve **outro problema**, ela vira outra branch (Passo 2.5, `separacao.md`), não mais um commit.
 
 **Conteúdo bem separado entre commits:** cada commit cobre uma responsabilidade só, não carrega pedaço de outro commit, e a mensagem descreve exatamente o seu conteúdo. Nada de commit "ajustes" ou "wip".
 
