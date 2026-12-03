@@ -54,7 +54,6 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 - **Código morto:** função/rota/import/parâmetro sem uso (busca global); `dd`/`console.log` esquecido.
 - **Desempenho:** N+1, coluna filtrada sem índice, listagem sem paginação, trabalho pesado por request, chamada externa em laço. `importante` em rota frequente.
 - **Indireção / responsabilidade / API simples:** wrapper que só repassa; lógica fora do dono; requisições ou flags a mais.
-- **Refactor misturado:** renomeação/limpeza junto de regra nova → apontar quais partes são independentes (a separação em commits/MRs é da skill `commit`).
 - **Padrão do framework:** reinventa o que linguagem/lib já oferece.
 - **Smells (só com prova, `menor`):** nome misterioso, feature envy, primitivos, switch repetido, cirurgia com espingarda, generalidade especulativa. Padrão do repo vence.
 

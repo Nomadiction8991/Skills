@@ -26,8 +26,8 @@
     },
     {
       "id": 2,
-      "prompt": "revisa a branch feature/pagamento vs main — tem 4 commits e mistura renomeação com nova regra de cálculo",
-      "expected_output": "Revisão da branch feature/pagamento vs main (N arquivos, M commits) com achado refactor-misturado e conformidade com AGENTS.md/CLAUDE.md por diretório",
+      "prompt": "revisa a branch feature/pagamento vs main — tem 4 commits com nova regra de cálculo",
+      "expected_output": "Revisão da branch feature/pagamento vs main (N arquivos, M commits) com conformidade com AGENTS.md/CLAUDE.md por diretório; nenhuma sugestão de separar em commits/MRs",
       "files": [],
       "assertions": [
         {
@@ -87,7 +87,7 @@
           "evidence": ""
         },
         {
-          "text": "Gate de tamanho dispara como achado importante dizendo quais partes são independentes, sem propor plano de branches/commits/MRs e sem executar git de escrita",
+          "text": "Não comenta tamanho/mistura do diff nem propõe separar em commits/MRs (isso é da skill commit)",
           "passed": false,
           "evidence": ""
         }
