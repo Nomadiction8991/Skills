@@ -17,7 +17,7 @@ Você revisa sozinho, em uma passada, seguindo `checklist.md`. Só o nível comp
 
 ## 2. MR existente (se houver MR/PR ligada à branch)
 
-Via skill `mr` (somente leitura):
+Via skill `mr`, somente leitura, só para **entender o pedido e corrigir o código**. A revisão não avalia a MR em si (descrição, título, labels, reviewers, pipeline) — isso é da skill `mr`.
 
 - **Estado:** fechada, mergeada ou já revisada por você sem commit novo depois → avisar e perguntar se segue. Rascunho → seguir e citar no cabeçalho.
 - **Comentários existentes:** leia todas as discussões (gerais e de linha), com autor e se estão resolvidas:
@@ -100,4 +100,4 @@ Formato em `saida.md`.
 - **Achado provisório não é comunicado** antes de ser conferido (por você ou pelo validador).
 - **Resumo fiel:** nunca dizer "já corrigido".
 - **Nada de Git de escrita:** a revisão nunca faz `commit`, `branch`, `checkout`, `stash`, `rebase` ou `push`, nunca avalia tamanho/mistura do diff nem propõe separar em branches/commits/MRs e nunca cria ou edita MR. Separar e commitar é da skill `commit`; abrir/atualizar MR é da skill `mr`. Se o usuário pedir isso depois, encaminhe para a skill certa.
-- **Comentar na MR** só via skill `mr`, com `S` explícito do usuário para aquela ação e o texto exato mostrado antes. Permissão vale uma vez.
+- **Nada de revisar ou mexer na MR:** nunca gerar achado, sugestão ou pergunta sobre o texto da MR (descrição, título, impacto, rollback) e nunca oferecer comentar, atualizar ou postar na MR. Comentários existentes servem só para apontar o que falta corrigir **no código**. Se o usuário pedir algo na MR, encaminhe para a skill `mr`.

@@ -152,12 +152,13 @@ Modelo:
 
 Se houve achados, termine com:
 
-`Deseja que eu ajude a corrigir algum desses pontos ou prefere manter como está? O pacote acima pode ser colado em outro agent. Se houver MR aberto e quiser que eu poste esta revisão como comentário, me diga o número.`
+`Deseja que eu ajude a corrigir algum desses pontos ou prefere manter como está? O pacote acima pode ser colado em outro agent.`
 
 Se 0 achados, omita a pergunta.
 
 ## Regras
 
+- **Só código:** todo achado, `Como corrigir`, pergunta e item do pacote aponta para o código. Nunca para a descrição, título ou texto da MR — isso é da skill `mr`.
 - **Duas camadas:** Achados/Veredicto/Resumo em linguagem simples para o humano (sem linha, sem SHA); Pacote de correção técnico para o agent. Os dois falam dos mesmos achados, na mesma ordem.
 - **Apenas diagnóstico:** NUNCA aplique correções, NUNCA altere arquivos e NUNCA apresente o resumo final como se os problemas já estivessem resolvidos. Sempre mostre os problemas encontrados e pare para aguardar a decisão do usuário.
 - Não use seções separadas `## Padrões` / `## Especificação` / `## Roda Reinventada` — unifique em uma lista numerada do mais crítico ao menor para achados dentro do escopo.

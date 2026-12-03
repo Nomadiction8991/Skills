@@ -68,9 +68,10 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 
 Sem dor → registre `Pedido não conferido — sem descrição/ticket/spec.`
 
+A descrição da MR, o ticket e a spec são só **referência do que foi pedido**. O achado é sempre sobre o **código**. Descrição, título ou texto da MR desatualizado nunca vira achado nem sugestão — isso é da skill `mr`.
+
 - **Requisito faltando:** cada requisito/critério do pedido tem trecho que o atende? Parcial conta. `bloqueia` se a dor principal não foi resolvida.
 - **Implementação diverge:** valores, regras, mensagens, permissões diferentes do pedido.
-- **Promessa da MR:** cada afirmação da descrição ("evita X", "sem migração") vale para todos os caminhos.
 
 ## 7. Negócio e fiscal (só se o diff toca regra de negócio ou fiscal)
 

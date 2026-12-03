@@ -2,7 +2,7 @@
 
 Vale para qualquer projeto/stack. Cada gate que falhar vira achado no relatório.
 
-**Fora do escopo desta skill:** fazer commit, criar ou mudar branch, dividir em MRs/commits, montar descrição ou abrir MR. Quem cuida disso são as skills `commit` e `mr`. A revisão só **aponta** problemas no código. Não avalia nem comenta tamanho do diff, mistura de assuntos, divisão em commits/MRs ou ordem de entrega.
+**Fora do escopo desta skill:** fazer commit, criar ou mudar branch, dividir em MRs/commits, montar descrição ou abrir MR. Quem cuida disso são as skills `commit` e `mr`. A revisão só **aponta** problemas no código. Não avalia nem comenta tamanho do diff, mistura de assuntos, divisão em commits/MRs, ordem de entrega, nem descrição/título/texto da MR.
 
 ## Gates
 
