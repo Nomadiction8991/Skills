@@ -9,7 +9,7 @@ allowed-tools: Read Bash Grep Glob
 
 Avalia os pendentes, propõe a divisão em branches/MRs empilhadas (1 branch = 1 MR, um commit por parte distinta, cada um com conteúdo bem separado) e cria o commit bem formatado: $ARGUMENTS
 
-Mensagem montada **somente** do git real (`git status`, `git diff`, `git log` + leitura dos arquivos) — nunca do histórico da conversa. Avaliação (2.5) e montagem (Passo 4) rodam em sub-agente isolado; confirmação `[S]/[N]` e `git commit` ficam no agente principal.
+Tudo roda na mesma sessão (sem sub-agente separado). Avaliação (2.5) e montagem da mensagem (Passo 4) usam **somente** o git real (`git status`, `git diff`, `git log` + leitura dos arquivos) — nunca o histórico da conversa; confirmação `[S]/[N]` e `git commit` só acontecem após aprovação explícita.
 
 ## Roteamento — leia só o que o argumento pede
 

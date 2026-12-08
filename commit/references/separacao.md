@@ -44,6 +44,6 @@ Fonte única dos critérios do Passo 2.5 de `fluxo.md`. Base: Google eng-practic
 - Unidade independente sai lado a lado da base, nunca aninhada à toa.
 - Cada branch passa nos testes sozinha; a pilha interligada mergeia junta (`particao-cirurgica.md`).
 
-## Saída do sub-agente
+## Saída da avaliação
 
 Para cada unidade: problema que resolve, natureza, hunks/arquivos (com linhas), de quem depende, por que separa ou por que fica junto. No fim: tabela de cobertura (hunk → unidade) e o que não separa bem, com o motivo.
