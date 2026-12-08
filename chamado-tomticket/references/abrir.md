@@ -76,9 +76,14 @@ Derivar do contexto. Se não der para inferir os dois, deixar genérico e sinali
 
 Estimar pelo contexto (usuários, ambiente, processos críticos). **Justificativa:** gerar a partir de prioridade + impacto + comportamento observado e incluir direto na prévia — sem rodada de aprovação separada.
 
-### i) Responsável *(padrão: não atribuir)*
+### i) Responsável *(padrão: o próprio usuário logado)*
 
-Não atribuir por padrão (`operador` vazio). Só atribuir se o contexto citar uma pessoa: aí chamar `listar_operadores(departamento=<escolhido>)`, localizar pelo nome e usar; se não encontrar, manter vazio e sinalizar na prévia.
+Por padrão, vincular o **próprio operador logado** como responsável — mesmo que o usuário não tenha mencionado ninguém. Só mudar se o usuário **especificar outra pessoa** (ou pedir explicitamente para deixar sem responsável).
+
+1. Chamar `listar_operadores(departamento=<escolhido>)`.
+2. **Se o contexto citar outra pessoa:** localizar pelo nome na lista retornada e usar.
+3. **Caso contrário (padrão):** identificar o próprio usuário logado (pelo `X-TomTicket-Email` da config do MCP quando acessível — sem exibir credenciais — ou por `git config user.name` / `git config user.email`) e localizar o operador correspondente na lista do departamento.
+4. Se não encontrar o operador no departamento (ou não for possível identificar), manter vazio e sinalizar na prévia para o usuário ajustar com `[E]`.
 
 ### j) Ambiente *(padrão: Produção)*
 
@@ -231,8 +236,7 @@ Executar nesta ordem:
 1. Cliente: usar o `cliente_id` já resolvido no Passo 1 (Ello Tecnologia por padrão, ou o citado no contexto) — só chamar `mcp__tomticket__buscar_cliente(q="<nome>")` se ainda não resolvido
    → anotar cliente_id
 
-2. mcp__tomticket__listar_operadores(departamento="<escolhido>")
-   → localizar operador pelo nome (somente se o Passo 1 atribuiu alguém pelo contexto; padrão é não atribuir — pule este item)
+2. Operador: usar o operador já resolvido no Passo 1 via `mcp__tomticket__listar_operadores(departamento="<escolhido>")` (próprio usuário logado por padrão, ou a pessoa especificada no contexto)
 
 3. mcp__tomticket__criar_chamado(
      departamento = "<escolhido>",
@@ -241,7 +245,7 @@ Executar nesta ordem:
      cliente_id   = "<id do passo 1>",
      prioridade   = "baixa | normal | alta | urgente",
      categoria    = "<escolhida>",
-     operador     = "<nome, se atribuído>"
+     operador     = "<nome do operador resolvido, se encontrado>"
    )
 ```
 
@@ -252,5 +256,6 @@ Após criação, exibir ao usuário o número do protocolo retornado.
 ## Notas
 
 - Cliente padrão: **Ello Tecnologia** quando não informado
+- Responsável padrão: **o próprio operador logado** quando não informada outra pessoa
 - Departamento e ambiente saem da API/contexto, sem perguntar
 - O corpo do chamado deve seguir as diretrizes de formatação em `ferramentas.md`
