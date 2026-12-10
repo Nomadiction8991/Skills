@@ -83,7 +83,7 @@ Afirmação sobre lei, norma ou mercado precisa de fonte com URL (fonte primári
 - **Regra fiscal:** NF-e/NFC-e/NFS-e/CT-e/CC-e, CFOP, CST/CSOSN, NCM, alíquotas (ICMS, ST, DIFAL, PIS/COFINS, IBS/CBS), prazos, contingência. Pesquise a regra vigente (Portal NF-e, NT, SEFAZ, Receita) e cite norma e item.
 - **Consumidor e LGPD:** preço exibido ≠ cobrado, cancelamento sem estorno, dado pessoal sem finalidade.
 - **Prática de mercado:** como 2-3 concorrentes resolvem o caso; só vira achado se a escolha do diff causa problema real.
-- **Decisão em aberto:** pesquisa resolve → achado com fonte; depende de política interna → `Perguntas para o time`.
+- **Decisão em aberto:** pesquisa resolve → achado com fonte; depende de política interna → fica fora do relatório.
 
 ## 8. Frontend (só se o diff toca frontend)
 

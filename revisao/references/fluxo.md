@@ -4,11 +4,11 @@ Você revisa sozinho, em uma passada, seguindo `checklist.md`. Só o nível comp
 
 ## 1. Capturar o diff
 
-| Modo | Comandos | Cabeçalho do relatório |
-|---|---|---|
-| git | `git status`; `git diff` + `git diff --cached`; `git log --oneline -5` | `Revisão das alterações não commitadas (N arquivos). X achados, <resumo>.` |
-| branch | `git diff <base>...HEAD` + `git log <base>..HEAD --oneline` | `Revisão da branch <atual> vs <base> (N arquivos, M commits). X achados, <resumo>.` |
-| ponto fixo | valida `git rev-parse <ponto>`; `git diff <ponto>...HEAD` + `git log <ponto>..HEAD --oneline` | `Revisão desde <ponto> (N arquivos, M commits). X achados, <resumo>.` |
+| Modo | Comandos |
+|---|---|
+| git | `git status`; `git diff` + `git diff --cached`; `git log --oneline -5` |
+| branch | `git diff <base>...HEAD` + `git log <base>..HEAD --oneline` |
+| ponto fixo | valida `git rev-parse <ponto>`; `git diff <ponto>...HEAD` + `git log <ponto>..HEAD --oneline` |
 
 **Base do modo branch**, nesta ordem: 2º token do `args`; `git config --get branch.<atual>.base`; upstream (`@{u}`) só se apontar para outra branch; reflog `branch: Created from <base>`. Nunca assumir `main`/`master`. Indeterminável → parar e pedir `/revisao branch <base>`.
 
@@ -19,9 +19,9 @@ Você revisa sozinho, em uma passada, seguindo `checklist.md`. Só o nível comp
 
 Via skill `mr`, somente leitura, só para **entender o pedido e corrigir o código**. A revisão não avalia a MR em si (descrição, título, labels, reviewers, pipeline) — isso é da skill `mr`.
 
-- **Estado:** fechada, mergeada ou já revisada por você sem commit novo depois → avisar e perguntar se segue. Rascunho → seguir e citar no cabeçalho.
+- **Estado:** fechada, mergeada ou já revisada por você sem commit novo depois → avisar e perguntar se segue. Rascunho → seguir normalmente.
 - **Comentários existentes:** leia todas as discussões (gerais e de linha), com autor e se estão resolvidas:
-  - achado novo igual a comentário já feito → **não repetir**; citar em `Comentários anteriores`;
+  - achado novo igual a comentário já feito → **não repetir**;
   - comentário marcado resolvido → conferir no código atual se foi resolvido de verdade;
   - comentário aberto → conferir se ainda vale.
 - **Revisão incremental:** se já revisou antes, revise o diff inteiro, mas destaque o que mudou desde a revisão anterior (`git log <sha-revisado>..HEAD`).
@@ -53,12 +53,11 @@ Conte as linhas alteradas (`git diff --shortstat`, sem lockfile/gerado) e use as
 
 - Nenhum nível lança agents para revisar. Você revisa.
 - O usuário pode forçar: `/revisao completa ...` ou `/revisao rapida ...`.
-- Cite o nível no cabeçalho do relatório.
 
 ## 6. Revisar e pesquisar
 
 1. Percorra `checklist.md` na ordem, contra o diff, anotando achados no formato de lá.
-2. Junte as dúvidas que surgirem e pesquise **uma vez cada** (repo, `context7`, internet; fonte primária). Resolveu → achado com fonte ou descarte com motivo. Depende de decisão interna da empresa → `Perguntas para o time`.
+2. Junte as dúvidas que surgirem e pesquise **uma vez cada** (repo, `context7`, internet; fonte primária). Resolveu → achado com fonte ou descarte com motivo. Depende de decisão interna da empresa → fica fora do relatório.
 3. Confira você mesmo cada achado no código atual antes de mantê-lo (exceto os que vão ao validador no nível completo).
 
 ## 7. Validador (só nível completo)
@@ -66,12 +65,12 @@ Conte as linhas alteradas (`git diff --shortstat`, sem lockfile/gerado) e use as
 Lance **um único** agent com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
 
 - `descartado` → sai do relatório.
-- `pergunta` → vai para `Perguntas para o time`.
+- `pergunta` → fica fora do relatório.
 - Validador indisponível → não repita a chamada; confira você mesmo cada achado.
 
 ## 8. Comentários e incremental
 
-Aplique o que o passo 2 levantou: remova achados repetidos de comentários existentes e monte `Comentários anteriores`.
+Aplique o que o passo 2 levantou: remova achados repetidos de comentários existentes.
 
 ## 9. Filtrar, deduplicar e ordenar
 
@@ -81,7 +80,7 @@ Descarte:
 - o que linter/formatador já pega;
 - silenciado por `lint-ignore`/`eslint-disable`;
 - gosto pessoal sem regra escrita nem item do checklist que o cubra;
-- igual a comentário já existente na MR (vai para `Comentários anteriores`).
+- igual a comentário já existente na MR.
 
 **Não** descarte por ser pequeno: achado `menor` confirmado entra.
 
@@ -98,6 +97,6 @@ Formato em `saida.md`.
 - **Somente leitura:** nunca `Write`/`Edit`, nunca script que altere arquivo, nunca commit, nunca aplicar correção.
 - **Nunca ficar com dúvida:** dúvida técnica, de framework, de legislação ou de mercado se resolve pesquisando (repo, docs oficiais, internet). Só decisão interna da empresa vira pergunta.
 - **Achado provisório não é comunicado** antes de ser conferido (por você ou pelo validador).
-- **Resumo fiel:** nunca dizer "já corrigido".
+- **Achados fiéis:** nunca dizer que um problema já está corrigido.
 - **Nada de Git de escrita:** a revisão nunca faz `commit`, `branch`, `checkout`, `stash`, `rebase` ou `push`, nunca avalia tamanho/mistura do diff nem propõe separar em branches/commits/MRs e nunca cria ou edita MR. Separar e commitar é da skill `commit`; abrir/atualizar MR é da skill `mr`. Se o usuário pedir isso depois, encaminhe para a skill certa.
 - **Nada de revisar ou mexer na MR:** nunca gerar achado, sugestão ou pergunta sobre o texto da MR (descrição, título, impacto, rollback) e nunca oferecer comentar, atualizar ou postar na MR. Comentários existentes servem só para apontar o que falta corrigir **no código**. Se o usuário pedir algo na MR, encaminhe para a skill `mr`.

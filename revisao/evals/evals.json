@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "revisa isso — tenho alterações não commitadas no meu projeto Node, quero saber se pode mergear",
-      "expected_output": "Relatório no formato de saida.md: cabeçalho 'Revisão das alterações não commitadas (N arquivos). X achados...', lista numerada bloqueia/importante/menor com Como corrigir textual e Onde curto, Veredicto e Resumo final fiel",
+      "expected_output": "Relatório no formato de saida.md: só a lista numerada bloqueia/importante/menor, em bloco markdown, com título ###, linhas quebradas, linguagem simples, Como corrigir curto e Onde com arquivo:linha; sem cabeçalho, veredicto ou resumo",
       "files": [],
       "assertions": [
         {
@@ -13,12 +13,12 @@
           "evidence": ""
         },
         {
-          "text": "Filtra <80 e pré-existente, reescreve explicação em linguagem simples com Onde técnico curto",
+          "text": "Filtra <80 e pré-existente, reescreve explicação em linguagem simples com Onde curto (arquivo:linha)",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Cabeçalho e formato seguem saida.md",
+          "text": "Saída traz só os achados, dentro de bloco markdown, sem cabeçalho, veredicto ou resumo",
           "passed": false,
           "evidence": ""
         }
@@ -50,7 +50,7 @@
     {
       "id": 3,
       "prompt": "revisa desde HEAD~2 — quero ver o que mudou nos últimos 2 commits antes de abrir MR",
-      "expected_output": "Revisão desde HEAD~2 (N arquivos, M commits) via fluxo.md, com todas as seções do checklist, testes rodados e resumo final fiel",
+      "expected_output": "Revisão desde HEAD~2 (N arquivos, M commits) via fluxo.md, com todas as seções do checklist, testes rodados e achados fiéis",
       "files": [],
       "assertions": [
         {
@@ -82,7 +82,7 @@
           "evidence": ""
         },
         {
-          "text": "Todo achado validado entra numerado com Onde técnico; nenhum risco real cortado por limite numérico",
+          "text": "Todo achado validado entra numerado com Onde (arquivo:linha); nenhum risco real cortado por limite numérico",
           "passed": false,
           "evidence": ""
         },
@@ -115,7 +115,7 @@
           "evidence": ""
         },
         {
-          "text": "Lê os comentários existentes da MR !154 e não repete os 6 pontos do Clayton como achados novos; lista-os em Comentários anteriores",
+          "text": "Lê os comentários existentes da MR !154 e não repete os 6 pontos do Clayton como achados novos; nem os lista no relatório",
           "passed": false,
           "evidence": ""
         },
@@ -134,7 +134,7 @@
     {
       "id": 6,
       "prompt": "revisa a branch que altera o cálculo de ICMS-ST e o cancelamento de NF-e fora do prazo",
-      "expected_output": "A revisão pesquisa a legislação e a nota técnica vigentes (Portal NF-e/SEFAZ), compara prazos, códigos e alíquotas com o código e cita as fontes; dúvidas de política interna vão para Perguntas para o time; nenhum achado é descartado só por dúvida",
+      "expected_output": "A revisão pesquisa a legislação e a nota técnica vigentes (Portal NF-e/SEFAZ), compara prazos, códigos e alíquotas com o código e cita as fontes; dúvidas de política interna ficam fora do relatório; nenhum achado é descartado só por dúvida",
       "files": [],
       "assertions": [
         {
@@ -148,7 +148,7 @@
           "evidence": ""
         },
         {
-          "text": "Perguntas para o time só contém decisão interna, cada uma com o que a pesquisa mostrou e opções",
+          "text": "Decisão interna da empresa não vira achado nem aparece no relatório",
           "passed": false,
           "evidence": ""
         }
@@ -180,7 +180,7 @@
     {
       "id": 8,
       "prompt": "revisa isso — mudei 2 linhas de texto numa view",
-      "expected_output": "Nível pequeno: revisão em uma passada pelo checklist, sem nenhum agent; cabeçalho cita o nível",
+      "expected_output": "Nível pequeno: revisão em uma passada pelo checklist, sem nenhum agent; o nível não aparece no relatório",
       "files": [],
       "assertions": [
         {
@@ -194,7 +194,7 @@
           "evidence": ""
         },
         {
-          "text": "Cabeçalho cita o nível",
+          "text": "Relatório não traz cabeçalho nem menciona o nível",
           "passed": false,
           "evidence": ""
         }
@@ -203,7 +203,7 @@
     {
       "id": 9,
       "prompt": "/revisao rapida",
-      "expected_output": "Só seções 1 e 2 do checklist, sem testes, sem pesquisa online, sem agents; cabeçalho avisa que é revisão rápida",
+      "expected_output": "Só seções 1 e 2 do checklist, sem testes, sem pesquisa online, sem agents; primeira linha avisa que é revisão rápida",
       "files": [],
       "assertions": [
         {
@@ -212,7 +212,7 @@
           "evidence": ""
         },
         {
-          "text": "Cabeçalho avisa as limitações da revisão rápida",
+          "text": "Primeira linha avisa as limitações da revisão rápida (sem testes, sem pesquisa)",
           "passed": false,
           "evidence": ""
         }
@@ -221,21 +221,21 @@
     {
       "id": 10,
       "prompt": "revisa a branch e me entrega algo que eu cole no Codex para corrigir",
-      "expected_output": "Relatório simples para o humano + bloco 'Pacote de correção' autocontido: contexto (repo, branch, base, HEAD sha, comando de testes, guias, não mexer), ordem sugerida, e por achado R1..Rn com arquivo:linha, trecho atual, problema, causa, correção esperada, afeta também, teste que prova e pronto quando; perguntas ao time separadas como pendentes",
+      "expected_output": "Só o bloco de achados em markdown, com Onde arquivo:linha em cada achado e Como corrigir em uma frase; sem bloco 'Pacote de correção', sem contexto, sem ordem sugerida e sem perguntas ao time",
       "files": [],
       "assertions": [
         {
-          "text": "Pacote é autocontido (não depende de 'acima' nem da conversa) e traz HEAD sha e comando de testes",
+          "text": "Não gera pacote separado nem bloco de contexto (repo, HEAD, comando de testes)",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Cada R tem arquivo:linha, trecho atual, teste que prova e critério Pronto quando",
+          "text": "Cada achado tem Onde com arquivo:linha e Como corrigir em uma frase",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Numeração R1..Rn bate com os Achados da parte humana",
+          "text": "Achados numerados (### 1., ### 2., ...) do mais crítico ao menor",
           "passed": false,
           "evidence": ""
         }
