@@ -63,7 +63,7 @@ Conte as linhas alteradas (`git diff --shortstat`, sem lockfile/gerado) e use as
 
 ## 7. Validador (só nível completo)
 
-Lance **um único** agent com a `Agent` tool (`model: sonnet`, `effort: medium`), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
+Lance **um único** agent com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
 
 - `descartado` → sai do relatório.
 - `pergunta` → vai para `Perguntas para o time`.

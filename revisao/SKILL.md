@@ -31,7 +31,7 @@ Ex.: `/revisao rapida`, `/revisao completa branch main`. Tudo segue `references/
 
 ## Exemplo
 
-"revisa a branch" → `fluxo.md`: resolve a base, captura `git diff <base>...HEAD`, lê MR e guias, roda testes, escolhe o nível, percorre `checklist.md`, pesquisa dúvidas, (nível completo: valida `bloqueia`/`importante` com 1 validador sonnet), entrega via `saida.md`.
+"revisa a branch" → `fluxo.md`: resolve a base, captura `git diff <base>...HEAD`, lê MR e guias, roda testes, escolhe o nível, percorre `checklist.md`, pesquisa dúvidas, (nível completo: valida `bloqueia`/`importante` com 1 validador), entrega via `saida.md`.
 
 ## Troubleshooting
 

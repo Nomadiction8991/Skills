@@ -244,7 +244,7 @@
     {
       "id": 11,
       "prompt": "/revisao completa branch main",
-      "expected_output": "Revisão em uma passada pelo checklist e, ao final, 1 único agent validador (sonnet, effort medium) recebendo só os achados bloqueia/importante + diff",
+      "expected_output": "Revisão em uma passada pelo checklist e, ao final, 1 único agent validador (sem fixar modelo ou effort) recebendo só os achados bloqueia/importante + diff",
       "files": [],
       "assertions": [
         {
