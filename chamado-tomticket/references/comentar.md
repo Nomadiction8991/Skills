@@ -37,13 +37,15 @@ Se faltar mensagem:
 
 A confirmação de envio do Passo 5 (regra #1 de `regras-gerais.md`) continua existindo normalmente. Nota interna sai sempre em texto puro, sem HTML nem Markdown (ver Passo 7 e `ferramentas.md`).
 
-### Passo 3 — Consultar o Chamado
+### Passo 3 — Ler o Chamado Inteiro
 
-Consultar o chamado atual (ver `ler.md`, Passo 2 — `mcp__tomticket__ver_chamado`) para confirmar que existe e exibir contexto ao usuário.
+Ler o chamado inteiro (`mcp__tomticket__ver_chamado`, com histórico): descrição, respostas, notas internas e anexos. Anotar o que já está escrito, para não repetir nada no comentário (ver Passo 4). Confirmar também se o assunto bate com o pedido: se bater, o número não precisa de confirmação.
 
 ### Passo 4 — Melhorar a Mensagem
 
-Com base no contexto do chamado (lido no Passo 3) e na mensagem bruta do usuário, reescrever o comentário de forma profissional e clara, seguindo as diretrizes de `ferramentas.md` **e os itens 3/4 de `regras-gerais.md` (regra #3)** — sem hash de commit, nome de branch, nome de arquivo ou jargão técnico, mesmo quando o usuário mandou a mensagem bruta cheia desses detalhes (ex.: colando a mensagem de commit direto). Traduzir causa/efeito pra linguagem que a equipe de suporte entende, mesmo em nota interna. Em nota interna, escrever em blocos curtos separados por linha em branco, com título de bloco numa linha só terminando em `:` e itens com `- ` (ver `ferramentas.md`).
+Com base no contexto do chamado (lido no Passo 3) e na mensagem bruta do usuário, reescrever o comentário de forma profissional e clara, seguindo as diretrizes de `ferramentas.md` **e os itens 3/4 de `regras-gerais.md` (regra #3)** — sem hash de commit, nome de branch, nome de arquivo ou jargão técnico, mesmo quando o usuário mandou a mensagem bruta cheia desses detalhes (ex.: colando a mensagem de commit direto). Se a correção precisa ser explicada, descrever o que muda na tela ou no sistema, em linguagem que a equipe de suporte entende. Nunca repetir o problema: ele já está na descrição do chamado (Passo 3). Em nota interna, escrever em blocos curtos separados por linha em branco, com título de bloco numa linha só terminando em `:` e itens com `- ` (ver `ferramentas.md`).
+
+**Não repetir o que já está no chamado (padrão):** o comentário nunca repete o problema da descrição nem o que já consta em nota ou resposta anterior. Traz só o que é novo: a correção feita (se ainda não consta) e a situação (se mudou). Se o que foi feito já consta numa nota, a skill não repete: avisa o usuário e pergunta se há algo novo para comentar.
 
 **Um chamado, um comentário (padrão):** quando a mensagem bruta citar N commits, branches ou MRs do mesmo chamado, montar **um único comentário consolidado** descrevendo o conjunto do que foi feito — nunca um comentário por commit/branch/MR. A divisão da skill de commit (1 branch = 1 MR = 1 commit) não se transfere para cá. Só montar mais de um comentário se o usuário pedir explicitamente ("dois comentários", "separa em..."). **Tempo verbal pelo estado real:** o padrão é contar o que foi mexido como trabalho feito ainda fora de produção (branches pendentes de merge na main não estão valendo) — sem mencionar que o trabalho foi dividido. Só redigir como "já valendo" se o usuário disser explicitamente que foi para a main/deploy.
 
@@ -88,9 +90,11 @@ main
 </ul>
 ```
 
-#### Status automático ao comentar MRs (rígido)
+#### Escopo e status ao comentar MRs
 
-MR aberta significa aguardando revisão — sem exceção. Prepare (sem executar) a troca do status do chamado para `Aguardando revisão` (`alterar_status_chamado`, aceita nome parcial ou ID) junto da prévia do Passo 5: a prévia exibe as duas ações juntas (troca de status + comentário) e o `[S]` único autoriza ambas; sem `[S]`, nenhuma das duas executa.
+O comentário de MR traz só a linha de apresentação e a árvore: não repete problema nem o resumo do trabalho, que já estão no chamado. Se a mesma árvore já foi postada e nada mudou, a skill avisa em vez de repetir.
+
+O status não muda sozinho. Se o status atual não for `Aguardando revisão` e há MR aberta, a prévia sugere a troca para `Aguardando revisão` (`alterar_status_chamado`, aceita nome parcial ou ID) como item da lista de perguntas do Passo 5, com padrão **manter** se não houver resposta. Se o status já for `Aguardando revisão`, a prévia só informa isso e sugere manter. Sem `[S]`, nada executa.
 
 ### Caso simples — uma MR do trabalho atual
 
@@ -108,17 +112,18 @@ Mostrar ao usuário o comentário melhorado **em texto legível**. Em nota inter
 Exiba a prévia como texto normal do chat (nunca dentro de `question` ou bloco de ferramenta — não fica legível), bem separada do pedido de confirmação. Em resposta pública, converter o HTML para Markdown conforme as regras abaixo.
 
 ```
-Status: #[número] → Aguardando revisão (automático ao comentar MRs — sem [S], nada executa)
-Comentário no chamado #[número] ([Nota interna | Visível ao cliente], definido no Passo 2)
+Comentário no chamado #[número] (Nota interna, sempre)
 
 [Comentário renderizado em markdown/texto — sem tags HTML]
 
 ```
 Se o número foi assumido pela detecção automática do Passo 1 (não digitado pelo usuário), sinalizar na prévia — ex. linha extra "número detectado das branches/commits — confirme que é este chamado" — em vez de exibi-lo como se tivesse sido digitado. Só quando assumido, não quando digitado.
 
-> "Deseja enviar este comentário? `[S] Sim` | `[N] Cancelar` | `[E] Editar mensagem`"
+Perguntas no fim da prévia (status, MR a incluir, título), numa lista só, cada uma com o padrão de quem não responde.
 
-Quando o número foi autodetectado (não digitado), trocar a pergunta genérica pela reconfirmação explícita do número junto ao envio: "Confirme o chamado #N — é este? `[S] Sim, é este e enviar` | `[N] Cancelar` | `[E] Editar`". Quando digitado, manter a pergunta atual.
+> "Responda `[S] Sim` para enviar, `[N] Cancelar` ou diga o que muda."
+
+Número autodetectado: se o assunto bater com o chamado, a prévia mostra o número e o assunto e não pergunta. Se não bater, o número vira item da lista de perguntas. Número digitado não é perguntado.
 
 - **S:** avançar para o Passo 6 (validar HTML) e depois Passo 7
 - **N:** cancelar sem enviar nada

@@ -49,4 +49,6 @@ Já os itens 3 e 4 (escrever para o suporte, sem jargão, claro e conciso) valem
 
 > **Erro real já cometido (chamado #3975):** um comentário de correção foi escrito citando hash de commit, nome de branch e nomes de arquivo (`Dockerfiles/web/Dockerfile`, `docker-compose.yml`), em vez de descrever a causa e o efeito em linguagem simples. O item 3 vale mesmo quando o comentário é nota interna — "interno" não significa "só pra dev".
 
+**Comentário não repete o que já está no chamado:** problema, descrição e notas anteriores já estão registrados. O comentário traz só o que é novo (ver `comentar.md`, Passos 3 e 4).
+
 Antes de confirmar com o usuário (criação/edição) ou exibir a prévia (comentário), revisar o texto inteiro contra os itens 3 e 4 — se sobrar hash de commit, nome de branch, nome de arquivo, ou jargão de framework, reescrever em linguagem simples antes de mostrar a prévia.

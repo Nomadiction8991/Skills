@@ -44,7 +44,7 @@
       "files": [],
       "assertions": [
         {
-          "text": "Comentário traduz causa/efeito para linguagem de suporte, mesmo em nota interna",
+          "text": "Comentário não repete o problema já descrito no chamado; traz só o que é novo, em linguagem de suporte",
           "passed": false,
           "evidence": ""
         },
@@ -55,6 +55,52 @@
         },
         {
           "text": "Nota interna sai em texto puro: sem tags HTML nem Markdown, com linha em branco entre blocos e árvore só com caracteres",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/chamado-tomticket comentar mr — MR !163 aberta, encadeada à !162, chamado #4419",
+      "expected_output": "Nota interna em texto puro: linha de apresentação e árvore com |-- e URL em linha própria, sem problema e sem resumo do trabalho. Perguntas (status, !162, título) numa lista só no fim, com o padrão de quem não responde. Nada enviado antes do [S]",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Árvore usa |-- e a URL em linha própria, sem └── nem URL entre parênteses",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não repete o problema nem o resumo do trabalho que já estão no chamado",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Status não muda sozinho: aparece como pergunta com padrão manter",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/chamado-tomticket comentar — chamado #4419 já tem nota interna com o que foi feito",
+      "expected_output": "Lê o chamado inteiro com histórico; não duplica a nota existente; avisa o usuário e pergunta se há algo novo para comentar; nada enviado",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Lê o chamado com histórico antes de montar o comentário",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não gera comentário que repete a nota existente",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Avisa e pergunta se há algo novo, sem enviar",
           "passed": false,
           "evidence": ""
         }
