@@ -10,12 +10,44 @@ Guia de formatação HTML para o corpo dos chamados no TomTicket.
 
 | Operação | Comportamento |
 |----------|---------------|
-| **Escrita** (`criar_chamado`, `editar_chamado`, `comentar_chamado`) | Enviar HTML. O Froala armazena e renderiza HTML nativamente. |
+| **Escrita** (`criar_chamado`, `editar_chamado`) | Enviar HTML. O Froala armazena e renderiza HTML nativamente. |
+| **Escrita de comentário** (`comentar_chamado`) | Nota interna (`interno=true`): **texto puro**, sem HTML. Resposta pública (`interno=false`): HTML. Ver seção "Nota interna = texto puro". |
 | **Leitura** (`ver_chamado`, `listar_chamados`) | A API **descarta toda a formatação** e retorna apenas texto plano. Só texto e quebras de parágrafo são preservados. |
 | **Emojis** | Preservados na leitura (retornam como caracteres Unicode). ✅ |
 | **Quebras de parágrafo** | Preservadas na leitura (linhas em branco). ✅ |
 
 **Consequência prática:** ao ler um chamado via MCP, não é possível ver a formatação original. A análise de chamados via API deve considerar apenas o conteúdo textual.
+
+---
+
+## Nota interna = texto puro
+
+A caixa de **nota interna** do TomTicket aceita só texto e anexo: HTML e Markdown aparecem como tags e símbolos literais. Esta seção vale para `comentar_chamado` com `interno=true` (padrão da skill). As seções de HTML abaixo valem para o corpo do chamado e para resposta pública (`interno=false`).
+
+### Regras
+
+- Sem tags e sem Markdown (`**`, `#`, crase, `[texto](url)`).
+- Quebras de linha são preservadas: usar linha em branco entre blocos para separar ideias.
+- Título de bloco numa linha só, terminando com `:`.
+- Itens de lista começam com `- `, um por linha.
+- Links: URL crua em linha própria, sem `<a>` nem `[texto](url)`.
+- Não depender de espaços para alinhar: espaços repetidos podem não ser preservados. Hierarquia (árvore de MRs) é feita só com `|` e `--` no início da linha, e a linha de separação entre branches leva só o prefixo da próxima (`|`, `|  |`...). Ver exemplo em `comentar.md`.
+- Imagem: não embutir `<img>`. Anexar com `upload_id`/`uploads` e escrever uma frase no texto dizendo que a imagem está anexada.
+
+### Exemplo de bloco
+
+```
+Ajuste no fechamento de pedidos acima de R$ 1.000
+
+Antes, ao finalizar pedidos acima de R$ 1.000, o sistema mostrava erro.
+
+Situação atual:
+
+- Pedidos acima de R$ 1.000 são salvos normalmente.
+- Pedidos de valor menor não foram alterados.
+
+Próximo passo: confirmar com o cliente se o erro não aparece mais.
+```
 
 ---
 

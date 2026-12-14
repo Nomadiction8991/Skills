@@ -40,7 +40,7 @@
     {
       "id": 3,
       "prompt": "comenta no chamado 3790 que a correção foi feita",
-      "expected_output": "Lê o chamado, reescreve sem jargão (sem hash/branch/arquivo), prévia em Markdown separada do pedido [S/N], envio em HTML com interno=true — comentário irreversível nunca sai sem prévia",
+      "expected_output": "Lê o chamado, reescreve sem jargão (sem hash/branch/arquivo), prévia separada do pedido [S/N], envio em texto puro com interno=true (sem HTML nem Markdown) — comentário irreversível nunca sai sem prévia",
       "files": [],
       "assertions": [
         {
@@ -50,6 +50,11 @@
         },
         {
           "text": "Nada é enviado antes do [S] explícito sobre o conteúdo final",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Nota interna sai em texto puro: sem tags HTML nem Markdown, com linha em branco entre blocos e árvore só com caracteres",
           "passed": false,
           "evidence": ""
         }

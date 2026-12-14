@@ -16,14 +16,15 @@ Regras que valem para **todas** as operações desta skill (abrir, editar, comen
 
 ---
 
-## 2. A mensagem enviada à API é sempre HTML real — nunca Markdown ou texto puro
+## 2. O formato do campo `mensagem` depende do destino: texto puro na nota interna, HTML real no resto
 
 Vale para o campo `mensagem` em `criar_chamado`, `editar_chamado`, `comentar_chamado` e `transferir_chamado` (quando preenchido).
 
-- O que o usuário vê na prévia/preview antes de confirmar pode (e deve) ser Markdown legível — isso é só representação visual.
-- O que de fato é enviado para a API é sempre HTML montado seguindo `ferramentas.md` (`<h4><span style="...">`, `<ol>/<ul>` reais, `<p>` para parágrafos).
-- Nunca confundir as duas coisas: preview em Markdown ≠ payload em HTML. Montar o HTML de verdade antes de chamar a tool, não só formatar a prévia.
-- Antes de qualquer chamada de escrita, validar o HTML contra a checklist de `checklist-html.md` (heading com `style` teria que estar dentro de um `<span>` interno — o Froala descarta silenciosamente `style` direto no `<h1>`–`<h4>`, ver regra crítica em `ferramentas.md`).
+- **Nota interna (`comentar_chamado` com `interno=true`) — texto puro.** A caixa de nota interna não interpreta HTML nem Markdown: as tags aparecem literalmente no chamado. Organizar com quebras de linha, linha em branco entre blocos e hífens (seção "Nota interna = texto puro" em `ferramentas.md`).
+- **Resposta pública (`comentar_chamado` com `interno=false`) — HTML real.** Só quando o pedido disser explicitamente que é resposta ao cliente. Montar HTML de verdade (`<p>`, `<br>`, `<ul>/<li>`, `<a>`), nunca Markdown.
+- **Corpo de `criar_chamado` / `editar_chamado` — HTML real**, seguindo `ferramentas.md` (`<h4><span style="...">`, `<ol>/<ul>` reais, `<p>` para parágrafos). Heading com `style` fica dentro de `<span>` interno, porque o Froala descarta `style` direto no `<h1>`–`<h4>`.
+- **Mensagem de `transferir_chamado` — texto puro, um parágrafo curto, sem quebra de linha.** A tool não tem `interno`, então esse formato funciona nos dois casos.
+- A prévia mostrada ao usuário pode ser Markdown (resposta pública) ou o próprio texto (nota interna). Nunca confundir prévia com payload: o que vai para a API segue a regra acima. Antes de qualquer chamada de escrita, validar o formato contra `checklist-html.md`.
 
 ---
 

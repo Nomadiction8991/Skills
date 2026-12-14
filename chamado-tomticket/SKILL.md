@@ -22,9 +22,9 @@ Leia os arquivos relevantes antes de executar qualquer fluxo:
 - **Transferir chamado:** `references/transferir.md`
 - **Pesquisar/Resumir chamados (sem número específico):** `references/pesquisar.md`
 - **Formatação:** `references/ferramentas.md`
-- **Imagens (embutir no corpo/comentário via `<img>`):** `references/imagens.md`
+- **Imagens (embutir via `<img>` só em resposta pública; em nota interna, anexo + frase):** `references/imagens.md`
 - **Anexos (arquivo não-imagem, só anexar sem embutir):** `references/anexos.md`
-- **Checklist HTML (compartilhada entre abrir/editar/comentar/transferir):** `references/checklist-html.md`
+- **Checklist de formato (HTML para corpo e resposta pública; texto puro para nota interna e transferir):** `references/checklist-html.md`
 - **ToolSearch / deferred tools:** `references/toolsearch.md`
 - **Template criação:** `templates/chamado.md`
 - **Template galeria de imagens:** `templates/galeria-imagens.md`
@@ -40,7 +40,7 @@ Sempre lidos ao vivo via `listar_departamentos()` e `listar_categorias()` — se
 2. **SEMPRE exiba o template preenchido antes de criar ou editar.**
 3. **Leia o arquivo de referência adequado antes de iniciar qualquer fluxo.**
 
-> **Regra:** lance um sub-agente isolado de propósito geral (o tipo disponível no ambiente) para pesquisar os dados reais e montar prévia + payload HTML em contexto isolado — nunca chama tools de escrita, só leitura; confirmação `[S]/[N]` e escrita ficam no agente principal. Detalhe em `references/regras-gerais.md`.
+> **Regra:** lance um sub-agente isolado de propósito geral (o tipo disponível no ambiente) para pesquisar os dados reais e montar prévia + payload (HTML ou texto puro, conforme o destino) em contexto isolado — nunca chama tools de escrita, só leitura; confirmação `[S]/[N]` e escrita ficam no agente principal. Detalhe em `references/regras-gerais.md`.
 
 ## Roteamento
 

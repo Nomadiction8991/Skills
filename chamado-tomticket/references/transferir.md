@@ -2,7 +2,7 @@
 
 Passo a passo completo para transferir um chamado existente para outro departamento e/ou operador no TomTicket.
 
-Ver `regras-gerais.md` (regra #1 — confirmação explícita antes de enviar) e (regra #2 — HTML real, nunca Markdown/texto puro no payload, quando houver mensagem).
+Ver `regras-gerais.md` (regra #1 — confirmação explícita antes de enviar) e (regra #2 — mensagem em texto puro, um parágrafo curto, sem quebra de linha e sem HTML).
 
 ---
 
@@ -66,7 +66,7 @@ Pelo menos um dos dois (departamento ou operador) deve ficar definido ao final d
 Perguntar se o usuário quer registrar um motivo para a transferência:
 > "Deseja adicionar uma mensagem explicando o motivo da transferência? `[S] Sim` | `[N] Não incluir mensagem"`
 
-Se sim, montar o HTML seguindo as diretrizes de `ferramentas.md` (parágrafo simples, sem necessidade da estrutura de seções do template de criação/edição).
+Se sim, escrever em texto puro: um parágrafo curto, sem quebra de linha, sem tags e sem Markdown. A tool não tem `interno`, e esse formato serve tanto para nota interna quanto para mensagem visível. Sem a estrutura de seções do template de criação/edição.
 
 Quando houver mensagem, inclua-a em Markdown legível no resumo do Passo 5, como texto normal do chat (nunca dentro de `question` ou bloco de ferramenta — não fica legível), bem separada do pedido de confirmação; sem mensagem, não há prévia.
 
@@ -91,9 +91,9 @@ Mensagem    : <mensagem, se houver, ou "nenhuma">
 
 ---
 
-## Passo 6 — Validar Formatação HTML (obrigatório quando houver mensagem)
+## Passo 6 — Validar formato (obrigatório quando houver mensagem)
 
-Se houver `mensagem`, aplicar a checklist de `checklist-html.md` antes de enviar.
+Se houver `mensagem`, aplicar a seção de texto puro de `checklist-html.md` antes de enviar.
 
 ---
 
@@ -104,7 +104,7 @@ mcp__tomticket__transferir_chamado(
   numero      = "<número do chamado>",
   departamento = "<novo departamento, se alterado>",  # omitir se não alterado
   operador     = "<novo operador, se alterado>",       # omitir se não alterado
-  mensagem     = "<HTML do motivo, se informado>"      # omitir se não informado
+  mensagem     = "<texto puro do motivo, um parágrafo, se informado>"  # omitir se não informado
 )
 ```
 

@@ -17,7 +17,7 @@ A avaliação de pertinência é sua (do assistente) — mas a decisão de inser
 
 ## Regra geral por tipo de arquivo
 
-- **Imagem** (png, jpg, jpeg, gif, webp, etc.) → embutir no HTML via `<img>` (fluxo completo abaixo).
+- **Imagem** (png, jpg, jpeg, gif, webp, etc.) → embutir via `<img>` só em resposta pública, `interno=false` (fluxo completo abaixo). Em nota interna, a imagem vai só como anexo e uma frase no texto.
 - **Qualquer outro tipo de arquivo** (pdf, log, doc, planilha, zip, etc.) → não embutir — ver `anexos.md` (anexo real via `arquivos`/`uploads`, sem tag no corpo).
 
 ---
@@ -163,7 +163,7 @@ Mecânica idêntica ao Passo 3 de `anexos.md` (exige `numero` já existente, mes
 
 ---
 
-## Passo 4 — Montar o HTML com a imagem embutida
+## Passo 4 — Montar o HTML com a imagem embutida (só resposta pública, `interno=false`)
 
 ```html
 <img src="<URL retornada/confirmada>" style="width: 300px; display: block; margin: 5px auto; text-align: center;">
@@ -175,7 +175,7 @@ Ajustar `width` conforme o conteúdo (ex.: 300px para print de tela comum; maior
 
 ## Passo 4b — Galeria de múltiplas imagens (lado a lado)
 
-Quando houver **mais de uma** imagem a inserir (ex.: várias candidatas aprovadas pelo usuário no Passo 1), usar uma galeria em vez de empilhar `<img>` um embaixo do outro. **Template pronto para copiar/colar:** `../templates/galeria-imagens.md` — só duplicar o bloco de miniatura por imagem e trocar as URLs.
+Quando houver **mais de uma** imagem a inserir (ex.: várias candidatas aprovadas pelo usuário no Passo 1), usar uma galeria em vez de empilhar `<img>` um embaixo do outro. A galeria é HTML: só em resposta pública (`interno=false`). Em nota interna, listar as imagens anexadas em lista de texto, uma por linha. **Template pronto para copiar/colar:** `../templates/galeria-imagens.md` — só duplicar o bloco de miniatura por imagem e trocar as URLs.
 
 > **Padrão:** tabela de largura fixa em pixel (`table-layout: fixed`, ex. `660px` = 3 colunas × `220px`), uma imagem por célula, `<img>` **direto** (sem `<div>`/`background-image`) com `style="max-width: 220px; max-height: 220px;"` — encolhe proporcionalmente pra caber no quadrado, sem distorcer e sem estourar em nenhuma dimensão. **Sem `<a>`/link nenhum** — só visualização estática, sem clique. Ver o HTML completo (copiar/colar) em `../templates/galeria-imagens.md`.
 >
@@ -188,8 +188,8 @@ Quando houver **mais de uma** imagem a inserir (ex.: várias candidatas aprovada
 ### Comentário (mais simples — chamado já existe)
 
 1. `preparar_upload(numero)` → curl → capturar `file`
-2. Montar a mensagem em HTML com o `<img>` embutido no ponto certo do texto
-3. `comentar_chamado(numero, mensagem, upload_id=..., uploads=[file])` — enviar também `upload_id`/`uploads` garante que a imagem fique como anexo real, além de embutida
+2. Montar a mensagem em texto puro, com a frase "Imagem anexada a este comentário" no ponto certo do texto. Nota interna não aceita `<img>`.
+3. `comentar_chamado(numero, mensagem, upload_id=..., uploads=[file])` — o anexo (`upload_id`/`uploads`) é o que entrega a imagem nesse comentário
 
 ### Abertura (`criar_chamado` + comentário com imagem)
 
@@ -198,20 +198,20 @@ Quando houver **mais de uma** imagem a inserir (ex.: várias candidatas aprovada
 1. `criar_chamado(...)` sem imagem, seguindo `abrir.md` normalmente
 2. Anotar o `numero` retornado
 3. `preparar_upload(numero)` → curl → capturar `file`/URL
-4. `comentar_chamado(numero, mensagem="<HTML com <img> embutido no ponto certo>", upload_id=..., uploads=[file])` — sempre os dois juntos: imagem **embutida (`<img>`) E anexada (`upload_id`/`uploads`)**, mesmo padrão do fluxo Comentário acima, para prevenir link quebrado se a URL temporária expirar
-5. Avisar o usuário que a imagem vai como comentário (embutida + anexada), não dentro do corpo/mensagem principal do chamado
+4. `comentar_chamado(numero, mensagem="<texto puro com a frase de imagem anexada>", upload_id=..., uploads=[file])` — sempre o anexo (`upload_id`/`uploads`), mesmo padrão do fluxo Comentário acima. Sem `<img>`, não há URL temporária no texto para expirar
+5. Avisar o usuário que a imagem vai como comentário (anexada, em nota interna), não dentro do corpo/mensagem principal do chamado
 
-> **Regra absoluta:** imagem nunca vai no corpo via `editar_chamado` — essa tool não tem parâmetro de upload/anexo, então a imagem ficaria só embutida sem virar anexo real. Por decisão do usuário, a hipótese de "imagem no corpo" não existe: é sempre comentário com embutida + anexada.
+> **Regra absoluta:** imagem nunca vai no corpo via `editar_chamado` — essa tool não tem parâmetro de upload/anexo, então a imagem ficaria só embutida sem virar anexo real. Por decisão do usuário, a hipótese de "imagem no corpo" não existe: é sempre comentário com a imagem anexada (nota interna não aceita `<img>`).
 
 ### Edição (`editar_chamado` + comentário com imagem)
 
-Mesma limitação da abertura: `editar_chamado` não tem parâmetro de upload/anexo. Então imagem nunca vai no corpo via `editar_chamado` — seguir sempre o mesmo fluxo da abertura: `preparar_upload(numero)` → curl → `comentar_chamado` com `<img>` embutido + `upload_id`/`uploads` (sempre os dois juntos: embutida E anexada).
+Mesma limitação da abertura: `editar_chamado` não tem parâmetro de upload/anexo. Então imagem nunca vai no corpo via `editar_chamado` — seguir sempre o mesmo fluxo da abertura: `preparar_upload(numero)` → curl → `comentar_chamado` com a frase de imagem anexada + `upload_id`/`uploads` (texto puro, sem `<img>`).
 
 ---
 
 ## Passo 6 — Validar antes de enviar
 
-Aplicar `checklist-html.md` normalmente sobre o HTML final, agora incluindo a tag `<img>`.
+Aplicar `checklist-html.md` sobre o texto final: nota interna segue a seção de texto puro, sem `<img>`. Só em resposta pública (`interno=false`) entra a tag `<img>`, e aí vale a seção de HTML.
 
 ---
 
