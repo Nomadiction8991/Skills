@@ -1,4 +1,4 @@
-# Formato de Saída — Revisão Simples
+# Formato de saída
 
 Objetivo: entregar só os achados, em linguagem que qualquer leigo entende, dentro de um bloco que cabe na tela.
 
@@ -36,12 +36,12 @@ Onde: <tela, ação ou fluxo>
 
 ## Avisos
 
-Uma linha no topo do bloco, só quando se aplicar, sem formato de achado:
+Uma frase no topo do bloco, só quando se aplicar, sem formato de achado, em linguagem simples (sem siglas como spec, suíte ou eval):
 
-- Pedido sem descrição, ticket ou spec: `Pedido não conferido — sem descrição/ticket/spec.`
-- Testes não executados: `Testes não executados — <motivo>.`
+- Pedido sem descrição, ticket ou spec: `Não conferi se a mudança faz o que foi pedido: não achei MR, chamado ou documento descrevendo o pedido.`
+- Testes não executados: `Não rodei os testes: <motivo em palavras simples, ex.: o projeto não tem testes automáticos>.`
 - Correção de relatório anterior: `Correção de relatório anterior: <o que foi corrigido>.`
-- Diff vazio, base indeterminável, MR fechada ou mergeada: o aviso e a pergunta de como seguir, em uma linha. Nesses casos não há achados.
+- Diff vazio, base indeterminável, MR fechada ou mergeada, ou já revisada por você sem commit novo: o aviso e a pergunta de como seguir, em uma linha. Nesses casos não há achados.
 
 ## Sem achados
 

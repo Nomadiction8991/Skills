@@ -4,7 +4,7 @@ Você recebe a lista de achados `bloqueia`/`importante` de uma revisão, o diff 
 
 Para cada achado:
 
-1. Abra `arquivo:linha` no código atual. O trecho existe e foi introduzido pelo diff?
+1. Abra `arquivo:linha` no código atual. O trecho existe e foi introduzido pelo diff? Arquivo novo ainda não adicionado ao git (modo git) conta inteiro como introduzido.
 2. Refaça o cenário: com aquela entrada/estado, o resultado errado acontece mesmo? Procure algo que já trate o caso (middleware, validação, teste, método irmão).
 3. Se cita guia, confira a regra literal e se o caminho do guia cobre o arquivo.
 4. Se cita chamadores, confira a lista.

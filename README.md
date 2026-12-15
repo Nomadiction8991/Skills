@@ -13,7 +13,7 @@ Cada skill é uma pasta com `SKILL.md` enxuto + `references/` e `templates/` mod
 | `linguagem` | `/linguagem` | — |
 | `manter-sessao` | `/manter-sessao` | — |
 | `mr` | `/mr` | Gerencia Merge Requests no GitLab |
-| `revisao` | `/revisao` | — |
+| `revisao` | `/revisao` | Revisa código antes do merge, somente leitura |
 
 ## Estrutura
 

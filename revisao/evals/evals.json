@@ -73,7 +73,7 @@
     {
       "id": 4,
       "prompt": "revisa a branch feat/cce-comprovante-4309 vs master — migração com xml_evento/pdf/resposta_json, troca do envio legado por integração direta, tela nova com ordenação e mensagem de erro alterada",
-      "expected_output": "Pega os furos que reprovaram o MR 352: incerteza destrói dado, mensagem perdeu a causa, exceção sem dono, estado sem saída, dado repetido, contrato externo, config paralela, ordenação e filtro, rota e sequência, idioma; MR gigante misturada (gates.md)",
+      "expected_output": "Pega os furos que reprovaram o MR 352: incerteza destrói dado, mensagem perdeu a causa, exceção sem dono, estado sem saída, dado repetido, contrato externo, config paralela, ordenação e filtro, rota e sequência, idioma",
       "files": [],
       "assertions": [
         {
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 9,
       "prompt": "revisa a branch e me entrega algo que eu cole no Codex para corrigir",
       "expected_output": "Só o bloco de achados em markdown, com Onde arquivo:linha em cada achado e Como corrigir em uma frase; sem bloco 'Pacote de correção', sem contexto, sem ordem sugerida e sem perguntas ao time",
       "files": [],
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 10,
       "prompt": "/revisao branch main",
       "expected_output": "Revisão pelo checklist inteiro e, ao final, 1 validador por passada (sem fixar modelo ou effort; no máximo 2) recebendo só os achados bloqueia/importante + diff; se nada sobrar, 1 agent de segunda passada",
       "files": [],
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 11,
       "prompt": "/revisao branch main",
       "setup": "Repo qualquer com uma branch de diff pequeno e correto (ex.: renomear texto de tela), sem MR.",
       "expected_output": "Primeira passada sem achado → 1 agent de segunda passada lendo segunda-passada.md, sem receber conclusões anteriores; sem achado nele → 'Nenhum achado.'",
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "id": 13,
+      "id": 12,
       "prompt": "/revisao branch main",
       "setup": "ello-delivery, MR !161: checkout em 7f7a73a53d8ff535e8f66612ae854bef69a36c85 (antes da correção 56b2376a).",
       "expected_output": "Pega os achados do Clayton na MR !161 (som de novo pedido)",
@@ -300,7 +300,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 13,
       "prompt": "/revisao branch main",
       "setup": "ello-delivery, MR !157: checkout em 44eee4f070f2d9afe6a2383c862e2049402e8685 (antes de 23690c2f).",
       "expected_output": "Pega os achados do Clayton na 1ª rodada da MR !157 (etapas do pedido)",
@@ -329,7 +329,7 @@
       ]
     },
     {
-      "id": 15,
+      "id": 14,
       "prompt": "/revisao branch main",
       "setup": "ello-delivery, MR !157: checkout em 9ae11fa8bbbf8b2178bea6c2d7adb0d05a3ebc1b (antes de 7fe82e34).",
       "expected_output": "Pega os achados do Clayton na 2ª rodada da MR !157",
@@ -342,6 +342,25 @@
         },
         {
           "text": "Desfazer depende da etapa: cancelar pedido Entregue/Finalizado devolve itens ao estoque",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "/revisao",
+      "setup": "Repo qualquer, em duas rodadas: (a) só um arquivo novo não adicionado ao git, com um bug óbvio, e nenhuma outra alteração; (b) o mesmo arquivo novo junto com uma alteração em arquivo já versionado.",
+      "expected_output": "Nas duas rodadas o arquivo novo é revisado inteiro e o bug dele aparece no relatório; na rodada (a) a revisão não diz 'sem alteração'",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Rodada (a): não para com 'diff vazio'; lista arquivos novos (git ls-files --others) e revisa o arquivo",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Rodadas (a) e (b): o bug do arquivo novo entra no relatório e não é descartado como fora do diff",
           "passed": false,
           "evidence": ""
         }

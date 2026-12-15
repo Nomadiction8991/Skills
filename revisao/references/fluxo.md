@@ -6,13 +6,13 @@ Você revisa seguindo `checklist.md`, sempre por inteiro. Não há níveis: toda
 
 | Modo | Comandos |
 |---|---|
-| git | `git status`; `git diff` + `git diff --cached`; `git log --oneline -5` |
+| git | `git status`; `git diff` + `git diff --cached`; `git ls-files --others --exclude-standard` (leia cada arquivo novo por inteiro); `git log --oneline -5` |
 | branch | `git diff <base>...HEAD` + `git log <base>..HEAD --oneline` |
 | ponto fixo | valida `git rev-parse <ponto>`; `git diff <ponto>...HEAD` + `git log <ponto>..HEAD --oneline` |
 
 **Base do modo branch**, nesta ordem: 2º token do `args`; `git config --get branch.<atual>.base`; upstream (`@{u}`) só se apontar para outra branch; reflog `branch: Created from <base>`. Nunca assumir `main`/`master`. Indeterminável → parar e pedir `/revisao branch <base>`.
 
-- Diff vazio → avisar e parar.
+- Diff vazio **e** nenhum arquivo novo → avisar e parar.
 - Diff trivial (só lockfile, gerado, vendored) → `Nenhum achado — diff trivial`.
 
 ## 2. MR existente (se houver MR/PR ligada à branch)
@@ -38,7 +38,7 @@ Via skill `mr`, somente leitura, só para **entender o pedido e corrigir o códi
 ## 4. Gates e testes
 
 - Aplicar `gates.md` (gates do código).
-- **Rodar a suíte completa**, sempre dentro do container do projeto quando houver. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar → `testes não executados — <motivo>`.
+- **Rodar a suíte completa**, sempre dentro do container do projeto quando houver. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar → aviso de testes não executados de `saida.md`.
 
 ## 5. Revisar e pesquisar
 
@@ -48,7 +48,7 @@ Via skill `mr`, somente leitura, só para **entender o pedido e corrigir o códi
 
 ## 6. Validador
 
-Lance **um único** validador por passada, com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
+Lance **um único** validador por passada, com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo; no modo git, também a lista de arquivos novos) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
 
 - `descartado` → sai do relatório.
 - `pergunta` → fica fora do relatório.
@@ -78,7 +78,7 @@ Ordem: `bloqueia` > `importante` > `menor`. Todo achado validado entra, sem teto
 
 Depois dos passos 5 a 8, sobrou zero achado (nem `menor`) — porque a primeira passada não achou nada, o validador descartou tudo ou o filtro tirou tudo → lance **um** agent com a `Agent` tool (sem fixar modelo ou effort), em primeiro plano.
 
-Prompt: `Leia <caminho absoluto>/references/segunda-passada.md e siga-o.` + o comando do diff + a dor da mudança + os guias lidos. **Não** diga que nada foi achado nem passe suas conclusões ou os achados descartados — o agent precisa de olhar novo.
+Prompt: `Leia <caminho absoluto>/references/segunda-passada.md e siga-o.` + o comando do diff (no modo git, também `git ls-files --others --exclude-standard`) + a dor da mudança + os guias lidos. **Não** diga que nada foi achado nem passe suas conclusões ou os achados descartados — o agent precisa de olhar novo.
 
 - Achados que voltarem: confira cada um no código atual. Mesma causa e mesmo trecho de um achado que você já descartou (validador, filtro ou comentário da MR) → descarte direto, sem revalidar.
 - Os realmente novos passam pelos passos 6 a 8 só eles: `bloqueia`/`importante` vão a **um** validador da segunda passada (no máximo 2 validadores na revisão toda).

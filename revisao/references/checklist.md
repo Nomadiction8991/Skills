@@ -4,7 +4,7 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 
 ## Escopo
 
-- Só problema **introduzido pelo diff**. Repo, histórico, vizinhos e testes são contexto. Pré-existente (confirme com `git blame` ou o lado removido) → descarte.
+- Só problema **introduzido pelo diff**. Repo, histórico, vizinhos e testes são contexto. Pré-existente (confirme com `git blame` ou o lado removido) → descarte. Arquivo novo ainda não adicionado ao git (modo git) conta inteiro como parte do diff.
 - Compare **antes e depois**: o lado removido mostra o que se perdeu (validação, mensagem, campo, mapeamento).
 - Compare com o **método irmão**: se o irmão valida e o novo não, é bug.
 - Busque fora do diff só o necessário (chamadores, assinatura, guia).
@@ -76,7 +76,7 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 
 ## 6. Pedido entregue (só se houver MR, ticket ou spec)
 
-Sem dor → registre `Pedido não conferido — sem descrição/ticket/spec.`
+Sem dor → registre o aviso de pedido não conferido de `saida.md`.
 
 A descrição da MR, o ticket e a spec são só **referência do que foi pedido**. O achado é sempre sobre o **código**. Descrição, título ou texto da MR desatualizado nunca vira achado nem sugestão — isso é da skill `mr`.
 

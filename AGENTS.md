@@ -44,4 +44,4 @@ Cada skill = uma pasta + `SKILL.md` na raiz da pasta + `references/` e `template
 | `linguagem` | `/linguagem` | — |
 | `manter-sessao` | `/manter-sessao` | — |
 | `mr` | `/mr` | Gerencia MRs GitLab |
-| `revisao` | `/revisao` | — |
+| `revisao` | `/revisao` | Revisa código antes do merge, somente leitura |
