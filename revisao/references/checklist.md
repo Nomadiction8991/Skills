@@ -15,11 +15,15 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 
 - **Quebra óbvia:** sintaxe, tipo, import, variável indefinida, resultado errado para qualquer entrada → `bloqueia`.
 - **Borda:** `null`, vazio, zero, lista vazia, divisão por zero, índice fora.
+- **Dado legado fora do formato:** campo JSON/coluna antiga pode vir com outro tipo (array onde se espera string, número como texto, chave faltando). Ramo do tipo "não é X, então é Y" sem checar Y → 500 na tela.
+- **Mesma entrada, fontes diferentes:** valida lendo de um lugar (query + corpo) e processa lendo de outro (só corpo JSON) → valor aceito e ignorado sem erro.
 - **Chamada × assinatura:** chamada nova (inclusive em teste) com argumento extra, faltando ou fora de ordem. PHP/JS ignoram extra sem erro → `menor` se não quebra hoje.
 - **Dinheiro e data:** dinheiro em `float` ou sem arredondar; arredondamento em pontos diferentes; data sem fuso; data comparada como string.
 - **Incerteza destrói dado:** timeout/erro de rede tratado como falha definitiva (apaga, rollback destrutivo, consome sequência). "E se só a resposta se perdeu?" → `bloqueia`.
 - **Exceção sem dono:** `throw` novo sem quem capture → 500 ou silêncio; erro de limpeza esconde o original.
 - **Falha silenciosa:** `catch` genérico, erro só logado e fluxo segue, fallback que devolve vazio/padrão, `?.`/`??`/`@` escondendo erro, mock fora de teste, log sem contexto.
+- **Sucesso falso:** retorno de `save()`/`update()`/gravação/envio ignorado, ou o chamador não confere o retorno do método → tela diz "salvo" sem ter salvo.
+- **Entrada ignorada em silêncio:** campos contraditórios aceitos juntos (opção A + arquivo da opção B) e um deles descartado sem erro. A tela esconder o caso não basta: POST direto passa. Deve validar ou recusar.
 - **Mensagem perdeu a causa:** mensagem antiga tinha código + motivo e a nova é genérica.
 
 ## 2. Dados, estado e segurança
@@ -27,7 +31,13 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 - **Dono do dado:** ação com id/slug/token filtra por usuário **e** tenant/loja? Trocar o id expõe dado de outro → `bloqueia`.
 - **Segurança geral:** SQL/HTML/shell com entrada do usuário, segredo no código, mass assignment aberto → `bloqueia`.
 - **Dado pessoal exposto:** CPF, e-mail, telefone, token, cartão em log, exceção ou resposta → `importante`.
-- **Concorrência:** ler-alterar-gravar (saldo, estoque, sequência) fora de transação/lock; locks em ordem diferente entre caminhos.
+- **Concorrência:** ler-alterar-gravar (saldo, estoque, sequência) fora de transação/lock; locks em ordem diferente entre caminhos. Método irmão grava o mesmo registro com lock e este não → um sobrescreve o outro.
+- **Regra só na tela:** a tela esconde botão/formulário em certo estado, mas o endpoint aceita a requisição em qualquer estado. Toda condição da tela precisa existir no servidor.
+- **Transição inválida:** operação permitida em registro cancelado, finalizado, estornado ou expirado — por qualquer caminho: tela, API, job, e também o atalho de "já está no destino"/repetição/idempotência que pula a checagem mas ainda grava outros campos (reenvio altera registro final).
+- **Referência sem garantia:** banco guarda caminho/URL/id de algo externo (arquivo, storage, outro serviço). E se o alvo sumir (limpeza, troca de disco, backup sem storage)? Tem fallback para o padrão ou quebra/fica mudo?
+- **Efeito fora da transação:** arquivo, upload, e-mail ou chamada externa feitos **antes** do `try`/transação, ou limpeza que cobre só parte do caminho. Para cada ponto que pode falhar depois do efeito: o que sobra (arquivo órfão, e-mail enviado sem registro)? Compare com o método irmão (ex.: `create` × `update`).
+- **Troca de recurso (substituir anterior):** apaga o antigo antes de confirmar o novo? Apaga o "antigo" quando ele é o mesmo do novo? Falha no meio deixa sem nenhum?
+- **Upload:** valida tipo pelo **conteúdo**, não só extensão; tamanho; onde é servido (disco público no domínio do app = risco de HTML/SVG). Pesquise como o framework valida antes de apontar — ex.: `mimes` do Laravel já lê os bytes.
 - **Estado sem saída:** status novo sem quem tire o registro dele (job, retry, tela, expiração).
 - **Fila e webhook:** rodar 2× gera efeito duplo? Tem idempotência? Job antigo na fila é lido pelo código novo? Retry com limite e registro?
 - **Dado repetido:** coluna derivável, blob duplicado em JSON, mesma entidade salva 2× no fluxo.
@@ -35,7 +45,7 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 - **Config paralela:** config/certificado montado à mão repetindo o central; mesmo arquivo lido 2×.
 - **Ordenação e filtro:** `orderBy` que o framework anula; filtro de query string sem validar.
 - **Rota e sequência:** rota nova sem permissão na fonte central (RBAC/policy); falha consome número; retry não reusa.
-- **Migração:** schema sem script, ordem de deploy, dado legado e rollback.
+- **Migração:** schema sem script, ordem de deploy, dado legado e rollback. Coluna nova sem preencher os registros existentes (backfill) quando o código trata nulo de outro jeito → registros em andamento mudam de comportamento após o deploy. Compare com a migração irmã.
 - **Invariantes do tipo:** model/DTO/enum que pode nascer ou ficar inválido.
 - **Dependência nova:** lockfile faltando, versão solta (`*`), pacote abandonado/vulnerável (pesquise), duplicado, dev em produção.
 - **Infra e pipeline:** dev na imagem de produção; pipeline amarrado ao banco; host/env fixo ou duplicado.
@@ -78,8 +88,8 @@ A descrição da MR, o ticket e a spec são só **referência do que foi pedido*
 Afirmação sobre lei, norma ou mercado precisa de fonte com URL (fonte primária primeiro).
 
 - **Regra conflitante:** monte tabela curta (entradas → saída) com a regra nova e as existentes (`DOMAIN.md`, specs, services): conflito, sobreposição ou lacuna?
-- **Transição inválida:** operação permitida em registro cancelado, finalizado, estornado ou expirado.
 - **Efeito colateral:** falha no meio deixa estoque/pagamento/fiscal inconsistente; desfazer não espelha o fazer.
+- **Desfazer depende da etapa:** cancelar/estornar a partir de **cada** estado possível. Só desfaz o que de fato aconteceu naquela etapa? (ex.: devolver ao estoque item já entregue infla o estoque.) Monte a tabela estado de origem × efeito revertido.
 - **Regra fiscal:** NF-e/NFC-e/NFS-e/CT-e/CC-e, CFOP, CST/CSOSN, NCM, alíquotas (ICMS, ST, DIFAL, PIS/COFINS, IBS/CBS), prazos, contingência. Pesquise a regra vigente (Portal NF-e, NT, SEFAZ, Receita) e cite norma e item.
 - **Consumidor e LGPD:** preço exibido ≠ cobrado, cancelamento sem estorno, dado pessoal sem finalidade.
 - **Prática de mercado:** como 2-3 concorrentes resolvem o caso; só vira achado se a escolha do diff causa problema real.

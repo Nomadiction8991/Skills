@@ -1,6 +1,6 @@
 # Fluxo da revisão — fonte única
 
-Você revisa sozinho, em uma passada, seguindo `checklist.md`. Só o nível completo usa um validador separado.
+Você revisa sozinho, em uma passada, seguindo `checklist.md`. Só o nível completo usa um validador separado; se não sobrar nenhum achado, um agent faz a segunda passada (passo 10).
 
 ## 1. Capturar o diff
 
@@ -51,7 +51,7 @@ Conte as linhas alteradas (`git diff --shortstat`, sem lockfile/gerado) e use as
 | **médio** | 51–300 linhas, ou ≤50 que toca regra | Checklist inteiro, com busca global onde o item pede. |
 | **completo** | >300 linhas, ou toca fiscal/pagamento/estoque/permissão | Checklist inteiro + **validador** (passo 7). |
 
-- Nenhum nível lança agents para revisar. Você revisa.
+- Você revisa. A única exceção para agent de revisão é a segunda passada (passo 10), quando não sobrou nenhum achado.
 - O usuário pode forçar: `/revisao completa ...` ou `/revisao rapida ...`.
 
 ## 6. Revisar e pesquisar
@@ -62,7 +62,7 @@ Conte as linhas alteradas (`git diff --shortstat`, sem lockfile/gerado) e use as
 
 ## 7. Validador (só nível completo)
 
-Lance **um único** agent com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
+Lance **um único** validador por passada, com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
 
 - `descartado` → sai do relatório.
 - `pergunta` → fica fora do relatório.
@@ -88,7 +88,17 @@ Mesma causa no mesmo trecho → fica o de maior confiança.
 
 Ordem: `bloqueia` > `importante` > `menor`. Todo achado validado entra, sem teto e sem agrupar à força.
 
-## 10. Entregar
+## 10. Segunda passada (se não sobrou nenhum achado)
+
+Depois dos passos 6 a 9, sobrou zero achado (nem `menor`) — porque a primeira passada não achou nada, o validador descartou tudo ou o filtro tirou tudo → lance **um** agent com a `Agent` tool (sem fixar modelo ou effort), em primeiro plano. Não vale para o nível rápido.
+
+Prompt: `Leia <caminho absoluto>/references/segunda-passada.md e siga-o.` + o comando do diff + a dor da mudança + os guias lidos. **Não** diga que nada foi achado nem passe suas conclusões ou os achados descartados — o agent precisa de olhar novo.
+
+- Achados que voltarem: confira cada um no código atual. Mesma causa e mesmo trecho de um achado que você já descartou (validador, filtro ou comentário da MR) → descarte direto, sem revalidar.
+- Os realmente novos passam pelos passos 7 a 9 só eles: no nível completo, `bloqueia`/`importante` vão a **um** validador da segunda passada (no máximo 2 validadores na revisão toda).
+- Voltou sem achado ou agent indisponível → `Nenhum achado.` Não repita a chamada.
+
+## 11. Entregar
 
 Formato em `saida.md`.
 

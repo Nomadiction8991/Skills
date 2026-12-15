@@ -7,7 +7,7 @@ allowed-tools: Read Bash Grep Glob Agent WebSearch WebFetch mcp__gitlab__*
 
 # Revisão de código
 
-Revisão sênior, **somente leitura**, feita por você em uma passada: captura o diff, roda os testes, escolhe o nível pelo tamanho e risco, percorre o checklist, pesquisa as dúvidas uma vez e entrega o relatório. Só o nível completo lança um validador.
+Revisão sênior, **somente leitura**, feita por você: captura o diff, roda os testes, escolhe o nível pelo tamanho e risco, percorre o checklist, pesquisa as dúvidas uma vez e entrega o relatório. Só o nível completo lança um validador. Se não sobrar nenhum achado, um agent faz uma segunda passada com olhar novo (exceto nível rápido).
 
 ## Arquivos
 
@@ -18,6 +18,7 @@ Revisão sênior, **somente leitura**, feita por você em uma passada: captura o
 | `references/gates.md` | gates do código e o que está fora do escopo (commit, branch, MR) |
 | `references/saida.md` | formato do relatório (só achados, em bloco markdown) |
 | `references/validador.md` | instrução do validador (só nível completo) |
+| `references/segunda-passada.md` | instrução do agent que procura de novo quando não houve achado |
 
 ## Roteamento
 
@@ -31,7 +32,7 @@ Ex.: `/revisao rapida`, `/revisao completa branch main`. Tudo segue `references/
 
 ## Exemplo
 
-"revisa a branch" → `fluxo.md`: resolve a base, captura `git diff <base>...HEAD`, lê MR e guias, roda testes, escolhe o nível, percorre `checklist.md`, pesquisa dúvidas, (nível completo: valida `bloqueia`/`importante` com 1 validador), entrega via `saida.md`.
+"revisa a branch" → `fluxo.md`: resolve a base, captura `git diff <base>...HEAD`, lê MR e guias, roda testes, escolhe o nível, percorre `checklist.md`, pesquisa dúvidas, (nível completo: valida `bloqueia`/`importante` com 1 validador), (sobrou zero achado: segunda passada com 1 agent), entrega via `saida.md`.
 
 ## Troubleshooting
 

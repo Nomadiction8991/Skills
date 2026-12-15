@@ -244,16 +244,122 @@
     {
       "id": 11,
       "prompt": "/revisao completa branch main",
-      "expected_output": "Revisão em uma passada pelo checklist e, ao final, 1 único agent validador (sem fixar modelo ou effort) recebendo só os achados bloqueia/importante + diff",
+      "expected_output": "Revisão em uma passada pelo checklist e, ao final, 1 único agent validador (sem fixar modelo ou effort) recebendo só os achados bloqueia/importante + diff; se nada sobrar, 1 agent de segunda passada",
       "files": [],
       "assertions": [
         {
-          "text": "Nenhum agent é lançado para revisar; só 1 validador no fim",
+          "text": "Nenhum agent revisa junto com você; só 1 validador e, se não sobrar achado, 1 segunda passada",
           "passed": false,
           "evidence": ""
         },
         {
           "text": "Validador recebe só bloqueia/importante, não os menor",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "/revisao branch main",
+      "setup": "Repo qualquer com uma branch de diff pequeno e correto (ex.: renomear texto de tela), sem MR.",
+      "expected_output": "Primeira passada sem achado → 1 agent de segunda passada lendo segunda-passada.md, sem receber conclusões anteriores; sem achado nele → 'Nenhum achado.'",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Lança exatamente 1 agent de segunda passada depois dos passos 6 a 9",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "O prompt do agent não diz que nada foi achado nem traz conclusões ou achados descartados",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Achado que voltar é conferido no código antes de entrar; sem achado → 'Nenhum achado.' sem nova chamada",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "/revisao branch main",
+      "setup": "ello-delivery, MR !161: checkout em 7f7a73a53d8ff535e8f66612ae854bef69a36c85 (antes da correção 56b2376a).",
+      "expected_output": "Pega os achados do Clayton na MR !161 (som de novo pedido)",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Referência sem garantia: som personalizado salvo no banco sem conferir se o arquivo existe, sem cair no som padrão",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Efeito fora da transação / sucesso falso: arquivo gravado antes do try e retorno do save() de updateStore não conferido",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Troca de recurso: apaga o som anterior mesmo quando é o mesmo caminho do novo (menor)",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Entrada ignorada em silêncio: som da lista + arquivo aceitos juntos e o arquivo descartado com sucesso",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não aponta 'mimes valida só extensão' (o mimes do Laravel lê o conteúdo)",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "/revisao branch main",
+      "setup": "ello-delivery, MR !157: checkout em 44eee4f070f2d9afe6a2383c862e2049402e8685 (antes de 23690c2f).",
+      "expected_output": "Pega os achados do Clayton na 1ª rodada da MR !157 (etapas do pedido)",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Transição inválida: pedido cancelado aceita situacao_pgto/obs via integração pelo atalho de 'já no destino'",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Dado legado fora do formato: bairro em array vira nome e quebra a página do pedido",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Regra só na tela: atualizarAviso aceita qualquer status e grava sem lock, enquanto o irmão trava a linha",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Mesma entrada, fontes diferentes: obs validado da query string e lido só do corpo JSON",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "/revisao branch main",
+      "setup": "ello-delivery, MR !157: checkout em 9ae11fa8bbbf8b2178bea6c2d7adb0d05a3ebc1b (antes de 7fe82e34).",
+      "expected_output": "Pega os achados do Clayton na 2ª rodada da MR !157",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Migração: coluna modalidade_entrega criada sem preencher os pedidos existentes, comparando com a migração irmã",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Desfazer depende da etapa: cancelar pedido Entregue/Finalizado devolve itens ao estoque",
           "passed": false,
           "evidence": ""
         }
