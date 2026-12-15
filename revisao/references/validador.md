@@ -1,4 +1,4 @@
-# Validador — confirma ou descarta achados (só nível completo)
+# Validador — confirma ou descarta achados
 
 Você recebe a lista de achados `bloqueia`/`importante` de uma revisão, o diff e acesso ao repo e à internet. Somente leitura. Confira **cada achado separadamente** — não aprove ou descarte em bloco.
 

@@ -1,6 +1,6 @@
 # Fluxo da revisão — fonte única
 
-Você revisa sozinho, em uma passada, seguindo `checklist.md`. Só o nível completo usa um validador separado; se não sobrar nenhum achado, um agent faz a segunda passada (passo 10).
+Você revisa seguindo `checklist.md`, sempre por inteiro. Não há níveis: toda revisão roda testes, percorre o checklist todo, pesquisa as dúvidas, valida `bloqueia`/`importante` com um validador e, se não sobrar achado, faz a segunda passada.
 
 ## 1. Capturar o diff
 
@@ -38,41 +38,27 @@ Via skill `mr`, somente leitura, só para **entender o pedido e corrigir o códi
 ## 4. Gates e testes
 
 - Aplicar `gates.md` (gates do código).
-- **Rodar a suíte completa** (exceto nível rápido), sempre dentro do container do projeto quando houver. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar → `testes não executados — <motivo>`.
+- **Rodar a suíte completa**, sempre dentro do container do projeto quando houver. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar → `testes não executados — <motivo>`.
 
-## 5. Escolher o nível
+## 5. Revisar e pesquisar
 
-Conte as linhas alteradas (`git diff --shortstat`, sem lockfile/gerado) e use as marcas do passo 3.
-
-| Nível | Quando | Como |
-|---|---|---|
-| **rápido** | `args` = `rapida`/`rápida` | Checklist seções 1 e 2. Sem testes e sem pesquisa online. |
-| **pequeno** | ≤50 linhas e não toca regra de negócio/fiscal | Checklist inteiro (condicionais conforme o passo 3). |
-| **médio** | 51–300 linhas, ou ≤50 que toca regra | Checklist inteiro, com busca global onde o item pede. |
-| **completo** | >300 linhas, ou toca fiscal/pagamento/estoque/permissão | Checklist inteiro + **validador** (passo 7). |
-
-- Você revisa. A única exceção para agent de revisão é a segunda passada (passo 10), quando não sobrou nenhum achado.
-- O usuário pode forçar: `/revisao completa ...` ou `/revisao rapida ...`.
-
-## 6. Revisar e pesquisar
-
-1. Percorra `checklist.md` na ordem, contra o diff, anotando achados no formato de lá.
+1. Percorra **todo** o `checklist.md` na ordem, contra o diff, com busca global onde o item pede, anotando achados no formato de lá.
 2. Junte as dúvidas que surgirem e pesquise **uma vez cada** (repo, `context7`, internet; fonte primária). Resolveu → achado com fonte ou descarte com motivo. Depende de decisão interna da empresa → fica fora do relatório.
-3. Confira você mesmo cada achado no código atual antes de mantê-lo (exceto os que vão ao validador no nível completo).
+3. Confira você mesmo cada achado no código atual antes de mantê-lo (exceto `bloqueia`/`importante`, que vão ao validador).
 
-## 7. Validador (só nível completo)
+## 6. Validador
 
 Lance **um único** validador por passada, com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
 
 - `descartado` → sai do relatório.
 - `pergunta` → fica fora do relatório.
-- Validador indisponível → não repita a chamada; confira você mesmo cada achado.
+- Sem achado `bloqueia`/`importante` → não lance. Validador indisponível → não repita a chamada; confira você mesmo cada achado.
 
-## 8. Comentários e incremental
+## 7. Comentários e incremental
 
 Aplique o que o passo 2 levantou: remova achados repetidos de comentários existentes.
 
-## 9. Filtrar, deduplicar e ordenar
+## 8. Filtrar, deduplicar e ordenar
 
 Descarte:
 - pré-existente ou fora do diff;
@@ -88,17 +74,17 @@ Mesma causa no mesmo trecho → fica o de maior confiança.
 
 Ordem: `bloqueia` > `importante` > `menor`. Todo achado validado entra, sem teto e sem agrupar à força.
 
-## 10. Segunda passada (se não sobrou nenhum achado)
+## 9. Segunda passada (se não sobrou nenhum achado)
 
-Depois dos passos 6 a 9, sobrou zero achado (nem `menor`) — porque a primeira passada não achou nada, o validador descartou tudo ou o filtro tirou tudo → lance **um** agent com a `Agent` tool (sem fixar modelo ou effort), em primeiro plano. Não vale para o nível rápido.
+Depois dos passos 5 a 8, sobrou zero achado (nem `menor`) — porque a primeira passada não achou nada, o validador descartou tudo ou o filtro tirou tudo → lance **um** agent com a `Agent` tool (sem fixar modelo ou effort), em primeiro plano.
 
 Prompt: `Leia <caminho absoluto>/references/segunda-passada.md e siga-o.` + o comando do diff + a dor da mudança + os guias lidos. **Não** diga que nada foi achado nem passe suas conclusões ou os achados descartados — o agent precisa de olhar novo.
 
 - Achados que voltarem: confira cada um no código atual. Mesma causa e mesmo trecho de um achado que você já descartou (validador, filtro ou comentário da MR) → descarte direto, sem revalidar.
-- Os realmente novos passam pelos passos 7 a 9 só eles: no nível completo, `bloqueia`/`importante` vão a **um** validador da segunda passada (no máximo 2 validadores na revisão toda).
-- Voltou sem achado ou agent indisponível → `Nenhum achado.` Não repita a chamada.
+- Os realmente novos passam pelos passos 6 a 8 só eles: `bloqueia`/`importante` vão a **um** validador da segunda passada (no máximo 2 validadores na revisão toda).
+- A segunda passada roda **no máximo uma vez** por revisão. Voltou sem achado, agent indisponível ou todos os achados dela caíram nos passos 6 a 8 → `Nenhum achado.` Não lance outra.
 
-## 11. Entregar
+## 10. Entregar
 
 Formato em `saida.md`.
 

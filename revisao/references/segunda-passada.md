@@ -6,8 +6,10 @@ Você é um revisor sênior com olhar novo. Faça a **mesma revisão** da primei
 
 Siga `fluxo.md` (mesma pasta), com estas diferenças:
 
-- **Faça:** passo 3 (contexto: guias, preferências, dor, arquivos tocados lidos por inteiro), passo 6 (percorrer **todo** o `checklist.md` na ordem, pesquisar dúvidas, conferir cada achado no código atual) e passo 9 (filtrar e deduplicar), menos o filtro de comentário da MR, que fica com quem chamou.
-- **Não faça:** capturar MR, rodar testes, escolher nível, lançar agents (nem validador, nem outra segunda passada) e montar o relatório final. Quem chamou cuida disso.
+- **Faça:** passo 3 (contexto: guias, preferências, dor, arquivos tocados lidos por inteiro), passo 5 (percorrer **todo** o `checklist.md` na ordem, com busca global onde o item pede, e pesquisar dúvidas) e passo 8 (filtrar e deduplicar), menos o item "igual a comentário já existente na MR", que fica com quem chamou.
+- **Não faça:** capturar MR, rodar testes, lançar agents (nem validador, nem outra segunda passada) e montar o relatório final. Quem chamou cuida disso.
+
+**Confira no código atual todos os achados, inclusive `bloqueia`/`importante`** — aqui não há validador. As seções condicionais (frontend, negócio/fiscal) seguem o que você marcar no passo 3.
 
 O `checklist.md` é a fonte única do que verificar. Não pule item: anote "achado", "sem achado" ou "não se aplica" para cada um.
 

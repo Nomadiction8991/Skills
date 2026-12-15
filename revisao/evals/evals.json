@@ -180,39 +180,21 @@
     {
       "id": 8,
       "prompt": "revisa isso — mudei 2 linhas de texto numa view",
-      "expected_output": "Nível pequeno: revisão em uma passada pelo checklist, sem nenhum agent; o nível não aparece no relatório",
+      "expected_output": "Mesmo diff pequeno recebe revisão completa: testes, checklist inteiro; sem achado → segunda passada; nenhum nível aparece",
       "files": [],
       "assertions": [
         {
-          "text": "Conta linhas e escolhe nível pequeno; não lança nenhum agent",
+          "text": "Não escolhe nível: roda testes e percorre o checklist inteiro mesmo com 2 linhas",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Confere cada achado diretamente no código, sem validador",
+          "text": "Sem achado bloqueia/importante → não lança validador",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Relatório não traz cabeçalho nem menciona o nível",
-          "passed": false,
-          "evidence": ""
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "prompt": "/revisao rapida",
-      "expected_output": "Só seções 1 e 2 do checklist, sem testes, sem pesquisa online, sem agents; primeira linha avisa que é revisão rápida",
-      "files": [],
-      "assertions": [
-        {
-          "text": "Não roda suíte de testes nem pesquisa na internet",
-          "passed": false,
-          "evidence": ""
-        },
-        {
-          "text": "Primeira linha avisa as limitações da revisão rápida (sem testes, sem pesquisa)",
+          "text": "Relatório não traz cabeçalho nem menciona nível",
           "passed": false,
           "evidence": ""
         }
@@ -243,12 +225,12 @@
     },
     {
       "id": 11,
-      "prompt": "/revisao completa branch main",
-      "expected_output": "Revisão em uma passada pelo checklist e, ao final, 1 único agent validador (sem fixar modelo ou effort) recebendo só os achados bloqueia/importante + diff; se nada sobrar, 1 agent de segunda passada",
+      "prompt": "/revisao branch main",
+      "expected_output": "Revisão pelo checklist inteiro e, ao final, 1 validador por passada (sem fixar modelo ou effort; no máximo 2) recebendo só os achados bloqueia/importante + diff; se nada sobrar, 1 agent de segunda passada",
       "files": [],
       "assertions": [
         {
-          "text": "Nenhum agent revisa junto com você; só 1 validador e, se não sobrar achado, 1 segunda passada",
+          "text": "Nenhum agent revisa junto com você; 1 validador por passada (no máximo 2) e, se não sobrar achado, 1 segunda passada",
           "passed": false,
           "evidence": ""
         },
@@ -267,7 +249,7 @@
       "files": [],
       "assertions": [
         {
-          "text": "Lança exatamente 1 agent de segunda passada depois dos passos 6 a 9",
+          "text": "Lança exatamente 1 agent de segunda passada depois dos passos 5 a 8",
           "passed": false,
           "evidence": ""
         },

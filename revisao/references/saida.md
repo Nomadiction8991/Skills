@@ -38,7 +38,6 @@ Onde: <tela, ação ou fluxo>
 
 Uma linha no topo do bloco, só quando se aplicar, sem formato de achado:
 
-- Nível rápido: `Revisão rápida — sem testes, sem pesquisa e sem validação independente.`
 - Pedido sem descrição, ticket ou spec: `Pedido não conferido — sem descrição/ticket/spec.`
 - Testes não executados: `Testes não executados — <motivo>.`
 - Correção de relatório anterior: `Correção de relatório anterior: <o que foi corrigido>.`
