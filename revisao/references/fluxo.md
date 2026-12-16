@@ -61,7 +61,7 @@ Aplique o que o passo 2 levantou: remova achados repetidos de comentários exist
 ## 8. Filtrar, deduplicar e ordenar
 
 Descarte:
-- pré-existente ou fora do diff;
+- pré-existente ou fora do diff sem relação com a mudança (o relacionado entra marcado `(já existia)`, ver `checklist.md` › Escopo);
 - parece bug mas está correto;
 - o que linter/formatador já pega;
 - silenciado por `lint-ignore`/`eslint-disable`;

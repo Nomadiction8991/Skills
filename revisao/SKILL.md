@@ -37,5 +37,5 @@ Ex.: `/revisao`, `/revisao branch main`. Tudo segue `references/fluxo.md`.
 ## Troubleshooting
 
 - Base indeterminável → para e pede `/revisao branch <base>`.
-- Achado fora do diff ou pré-existente → descarta.
+- Achado pré-existente → entra marcado `(já existia)` se é do mesmo assunto ou afeta a mudança; sem relação → descarta.
 - Checagem nova → entra na seção certa de `checklist.md` (e em `evals/` se precisar).

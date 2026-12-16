@@ -24,7 +24,7 @@ Onde: <tela, ação ou fluxo>
   `<arquivo:linha>`
 ```
 
-- **Título:** cabeçalho `###`, número e severidade no fim.
+- **Título:** cabeçalho `###`, número e severidade no fim. Problema que já existia antes da mudança leva `(já existia)` antes do travessão.
 - **Severidade**, só a palavra:
   - `bloqueia` — quebra build, teste ou função principal; não mergear.
   - `importante` — comportamento errado; corrigir antes de mergear.

@@ -13,7 +13,7 @@
           "evidence": ""
         },
         {
-          "text": "Filtra <80 e pré-existente, reescreve explicação em linguagem simples com Onde curto (arquivo:linha)",
+          "text": "Filtra <80 e pré-existente sem relação com a mudança, reescreve explicação em linguagem simples com Onde curto (arquivo:linha)",
           "passed": false,
           "evidence": ""
         },

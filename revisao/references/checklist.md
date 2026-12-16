@@ -4,7 +4,8 @@ Passe por **todas** as seções aplicáveis contra o diff. Para cada item, anote
 
 ## Escopo
 
-- Só problema **introduzido pelo diff**. Repo, histórico, vizinhos e testes são contexto. Pré-existente (confirme com `git blame` ou o lado removido) → descarte. Arquivo novo ainda não adicionado ao git (modo git) conta inteiro como parte do diff.
+- Foco no problema **introduzido pelo diff**. Repo, histórico, vizinhos e testes são contexto. Arquivo novo ainda não adicionado ao git (modo git) conta inteiro como parte do diff.
+- **Pré-existente** (confirme com `git blame` ou o lado removido) **entra** quando é do mesmo assunto da mudança (mesma regra, fluxo, dado ou tela) ou quando a mudança passa a depender dele ou o piora. Marque o título com `(já existia)`. Pré-existente sem relação com a mudança → descarte.
 - Compare **antes e depois**: o lado removido mostra o que se perdeu (validação, mensagem, campo, mapeamento).
 - Compare com o **método irmão**: se o irmão valida e o novo não, é bug.
 - Busque fora do diff só o necessário (chamadores, assinatura, guia).
