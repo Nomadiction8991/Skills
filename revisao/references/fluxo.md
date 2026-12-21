@@ -1,98 +1,77 @@
 # Fluxo da revisão — fonte única
 
-Você revisa seguindo `checklist.md`, sempre por inteiro. Não há níveis: toda revisão roda testes, percorre o checklist todo, pesquisa as dúvidas, valida `bloqueia`/`importante` com um validador e, se não sobrar achado, faz a segunda passada.
+Leia `ciclo.md`. Após identificar escopo e tarefa em 1–2, antes de encerrar por diff vazio ou iniciar a análise, abra o ciclo e resolva qualquer dispatch pendente conforme `orca.md`. Em uma nova rodada, o coordenador executa 1–4 em cada chamada, escolhe o revisor da etapa e aplica 6–9 a cada resultado. Nunca rode revisores em paralelo.
 
 ## 1. Capturar o diff
 
+Primeiro liste caminhos, commits e símbolos alterados. Com `graphify-out/`, use `graphify.md` antes de ampliar a leitura. Sem grafo, use Git e busca textual. Leia os patches abaixo por fluxo, uma vez por camada.
+
 | Modo | Comandos |
 |---|---|
+| auto | Siga o inventário abaixo. Combine commits, stage, alterações locais e novos. |
 | git | `git status`; `git diff` + `git diff --cached`; `git ls-files --others --exclude-standard` (leia cada arquivo novo por inteiro); `git log --oneline -5` |
 | branch | `git diff <base>...HEAD` + `git log <base>..HEAD --oneline` |
 | ponto fixo | valida `git rev-parse <ponto>`; `git diff <ponto>...HEAD` + `git log <ponto>..HEAD --oneline` |
 
-**Base do modo branch**, nesta ordem: 2º token do `args`; `git config --get branch.<atual>.base`; upstream (`@{u}`) só se apontar para outra branch; reflog `branch: Created from <base>`. Nunca assumir `main`/`master`. Indeterminável → parar e pedir `/revisao branch <base>`.
+### Descoberta automática (padrão)
 
-- Diff vazio **e** nenhum arquivo novo → avisar e parar.
-- Diff trivial (só lockfile, gerado, vendored) → `Nenhum achado — diff trivial`.
+1. Na raiz do worktree execute `python3 "<skill>/scripts/escopo.py"`. Só acrescente `--base <ref>` se o usuário indicou a base ou para resolver uma ambiguidade. Para apenas commits, use o mesmo pai e só a camada commitada.
+2. Use o pai imediato. O script consulta configuração, hierarquia do Orca, criação no reflog, checkout de origem, upstream distinto e grafo de commits do Git. A remota homônima da filha não é seu pai. Se a inferência for fraca (grafo, upstream, origem remota de um clone) confira o destino da MR aberta da própria branch. Se a origem for incerta, tente a MR, a hierarquia do Orca e os registros de criação antes de pedir a base. Sem Python, faça essas consultas manualmente. Não assuma main/master. Se o histórico confirmar que está na própria raiz sem pai, revise só as mudanças locais em modo git e informe a limitação.
+3. `inicio` é o ancestral comum entre pai e HEAD. Leia `git diff <inicio> <head> --` para os commits exclusivos. Use `git log --oneline --name-status <pai>..<head> --` para localizar alterações sobrepostas ou revertidas. Abra os patches individuais desses caminhos e de qualquer commit cujo efeito o diff final não explique. Depois leia `git diff --cached <head> --`, `git diff --` e cada arquivo em `novos`. Para arquivos presentes em várias camadas, confira também o resultado integrado com `git diff <inicio> -- <caminho>`. Não inclua mudanças exclusivas do pai depois da bifurcação.
+4. Reconcilie as quatro listas do inventário. Mudanças que se anulam em camadas distintas ainda precisam ser lidas. Aponte a camada afetada se o problema aparecer só no stage ou só no commit. Só pare por diff vazio se não houver commits exclusivos nem arquivos em nenhuma camada. Ao abrir o ciclo e antes de entregar, confira se a versão e o pai ainda correspondem ao inventário. Mudou → pendência.
 
-## 2. MR existente (se houver MR/PR ligada à branch)
+- Escopo vazio confirmado no modo escolhido → resolva pendência do Orca antes de parar. Sem dispatch ativo, reinicie a etapa para contexto e avise que não há mudanças.
+- Monte o inventário de `cobertura.md` antes da análise. Inclua lockfiles, gerados e vendored.
 
-Via skill `mr`, somente leitura, só para **entender o pedido e corrigir o código**. A revisão não avalia a MR em si (descrição, título, labels, reviewers, pipeline) — isso é da skill `mr`.
+## 2. Contexto da MR ou PR
 
-- **Estado:** fechada, mergeada ou já revisada por você sem commit novo depois → avisar e perguntar se segue. Rascunho → seguir normalmente.
-- **Comentários existentes:** leia todas as discussões (gerais e de linha), com autor e se estão resolvidas:
-  - achado novo igual a comentário já feito → **não repetir**;
-  - comentário marcado resolvido → conferir no código atual se foi resolvido de verdade;
-  - comentário aberto → conferir se ainda vale.
-- **Revisão incremental:** se já revisou antes, revise o diff inteiro, mas destaque o que mudou desde a revisão anterior (`git log <sha-revisado>..HEAD`).
+Use a skill `mr` ou a integração disponível em leitura. Confira pedido e discussões gerais e de linha, inclusive resolvidas. Se a MR estiver fechada ou mergeada, avise e pergunte se continua. Rascunho ou nova chamada sem commit novo segue normalmente. Sem acesso, informe a limitação e prossiga com os dados locais.
+
+Siga `memoria.md` antes de analisar o código. O coordenador consulta o histórico local mesmo sem MR aberta. Se houver discussões, aproveite a leitura para aprender com as notas do Clayton. Não repita as chamadas por agente.
 
 ## 3. Preparar o contexto (uma vez)
 
-1. **Guias do repo:** `AGENTS.md`, `CLAUDE.md` e `REVIEW.md` da raiz e de cada pasta de arquivo tocado. Regra só vale para arquivo cujo caminho começa pela pasta do guia. `REVIEW.md` calibra severidade.
+1. **Guias do repo:** `AGENTS.md`, `CLAUDE.md` e `REVIEW.md` da raiz e de todos os diretórios ancestrais até a pasta de cada arquivo tocado. Regra só vale para arquivo cujo caminho começa pela pasta do guia. `REVIEW.md` calibra severidade.
 2. **Preferências globais do usuário:** `~/.claude/CLAUDE.md` e `~/.codex/AGENTS.md` (se existirem), em especial seções por projeto. Achado só de área declarada descontinuada → menção breve, nunca `bloqueia`/`importante`.
 3. **Dor da mudança:** descrição da MR, commits, ticket citado (skill `chamado-tomticket` para `tt-XXXX`) e spec em `docs/`/`openspec/`.
-4. **Resumo:** 1-2 frases do que o diff faz.
-5. **Tipos tocados:** marque se há frontend (`.js/.ts/.vue/.jsx/.tsx/.css`, templates com JS), manifesto de dependência e regra de negócio/fiscal (pedido, estoque, pagamento, nota, imposto, preço, cadastro). Isso liga as seções condicionais do checklist.
-6. **Leitura:** abra por inteiro os arquivos tocados (o diff esconde o método irmão).
+4. **Leitura:** cubra todos os trechos alterados e os arquivos novos inteiros. Em arquivos existentes, leia a unidade afetada completa, as guardas, os chamadores e o método irmão. Amplie até o arquivo inteiro quando houver dependência implícita, contexto insuficiente ou impacto transversal.
 
-## 4. Gates e testes
+## 4. Testes
 
-- Aplicar `gates.md` (gates do código).
-- **Rodar a suíte completa**, sempre dentro do container do projeto quando houver. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar → aviso de testes não executados de `saida.md`.
+Só o coordenador roda a suíte completa, uma vez por chamada em ambiente de teste isolado, no container do projeto quando houver. Na retomada do mesmo dispatch e versão, reutilize o resultado disponível. Confira o código de saída, resumo e detalhes das falhas sem enviar logs completos aos agentes. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar com segurança na versão em análise → aviso de testes não executados de `saida.md`.
 
 ## 5. Revisar e pesquisar
 
-1. Percorra **todo** o `checklist.md` na ordem, contra o diff, com busca global onde o item pede, anotando achados no formato de lá.
-2. Junte as dúvidas que surgirem e pesquise **uma vez cada** (repo, `context7`, internet; fonte primária). Resolveu → achado com fonte ou descarte com motivo. Depende de decisão interna da empresa → fica fora do relatório.
+Na etapa contexto, execute os itens abaixo. Nas etapas independente e adversarial, delegue conforme `ciclo.md`. Na final, siga `orca.md`. Na primeira etapa executada na chamada, some os achados do passo 4. Em todas, reconfira as pendências anteriores no código atual e confira as evidências antes de validar.
+
+1. Siga `roteiro.md` por fluxo. Em cada lote, confira os itens aplicáveis de `checklist.md`, com busca global onde o item pede. Se faltou evidência, aplique `lote.md` especificamente à lacuna antes de encerrar. Ao final, confira a cobertura do checklist inteiro e converta as suspeitas em achados no formato de lá.
+2. Junte as dúvidas que surgirem e verifique no código e em fontes primárias quando necessário. Registre a prova ou motivo do descarte. Decisão interna fica fora do relatório. Uma lacuna técnica que impeça a verificação mantém a etapa pendente.
 3. Confira você mesmo cada achado no código atual antes de mantê-lo (exceto `bloqueia`/`importante`, que vão ao validador).
 
 ## 6. Validador
 
-Lance **um único** validador por passada, com a `Agent` tool (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + o diff (ou o comando para obtê-lo; no modo git, também a lista de arquivos novos) + a dor da mudança. Não envie os achados `menor`; você mesmo já os conferiu.
+Lance **um único** validador por passada, com a delegação nativa disponível (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + comandos de leitura das camadas afetadas, símbolos, locais e requisitos relevantes. O validador consulta o código diretamente. Evite copiar o diff inteiro. Não envie os achados `menor`; você mesmo já os conferiu.
 
 - `descartado` → sai do relatório.
 - `pergunta` → fica fora do relatório.
-- Sem achado `bloqueia`/`importante` → não lance. Validador indisponível → não repita a chamada; confira você mesmo cada achado.
+- Sem achado `bloqueia`/`importante` → não lance. Validador indisponível ou resposta parcial → não repita a chamada; confira você mesmo cada achado.
 
-## 7. Comentários e incremental
+## 7. Comentários anteriores
 
-Aplique o que o passo 2 levantou: remova achados repetidos de comentários existentes.
+Não repita o mesmo diagnóstico em discussão aberta. Se ele continuar válido, mantenha-o como achado para bloquear o avanço e use o aviso de `saida.md`. Se uma discussão foi resolvida, confira o código. Reporte o problema se persistir ou tiver voltado. Trate cada nova causa ou consequência distinta por seu próprio mérito.
 
-## 8. Filtrar, deduplicar e ordenar
+## 8. Filtrar e ordenar
 
-Descarte:
-- pré-existente ou fora do diff sem relação com a mudança (o relacionado entra marcado `(já existia)`, ver `checklist.md` › Escopo);
-- parece bug mas está correto;
-- o que linter/formatador já pega;
-- silenciado por `lint-ignore`/`eslint-disable`;
-- gosto pessoal sem regra escrita nem item do checklist que o cubra;
-- igual a comentário já existente na MR.
+Aplique os critérios de evidência e escopo de `checklist.md`. Exclua preferências pessoais e alertas de estilo já cobertos pelo formatador sem impacto. Una ocorrências da mesma causa preservando os locais afetados. Inclua todo achado confirmado, inclusive menor, em ordem de severidade.
 
-**Não** descarte por ser pequeno: achado `menor` confirmado entra.
+## 9. Decidir a próxima etapa
 
-Mesma causa no mesmo trecho → fica o de maior confiança.
-
-Ordem: `bloqueia` > `importante` > `menor`. Todo achado validado entra, sem teto e sem agrupar à força.
-
-## 9. Segunda passada (se não sobrou nenhum achado)
-
-Depois dos passos 5 a 8, sobrou zero achado (nem `menor`) — porque a primeira passada não achou nada, o validador descartou tudo ou o filtro tirou tudo → lance **um** agent com a `Agent` tool (sem fixar modelo ou effort), em primeiro plano.
-
-Prompt: `Leia <caminho absoluto>/references/segunda-passada.md e siga-o.` + o comando do diff (no modo git, também `git ls-files --others --exclude-standard`) + a dor da mudança + os guias lidos. **Não** diga que nada foi achado nem passe suas conclusões ou os achados descartados — o agent precisa de olhar novo.
-
-- Achados que voltarem: confira cada um no código atual. Mesma causa e mesmo trecho de um achado que você já descartou (validador, filtro ou comentário da MR) → descarte direto, sem revalidar.
-- Os realmente novos passam pelos passos 6 a 8 só eles: `bloqueia`/`importante` vão a **um** validador da segunda passada (no máximo 2 validadores na revisão toda).
-- A segunda passada roda **no máximo uma vez** por revisão. Voltou sem achado, agent indisponível ou todos os achados dela caíram nos passos 6 a 8 → `Nenhum achado.` Não lance outra.
+Releia as divergências observadas que ficaram de fora. Procure evidência independente antes de aceitar um descarte baseado só em comentário ou teste da própria implementação. Compare os registros de cada lote com os achados filtrados conforme `roteiro.md`, seção 3. Suspeita sem destino exige conferência antes de concluir. Se uma nova evidência mudar o diagnóstico, confira o caso antes de aplicar `ciclo.md` ao resultado filtrado. Se avançar, volte ao passo 5 com o novo revisor, sem repetir a preparação nem os testes. Se parar, entregue pelo passo 10.
 
 ## 10. Entregar
 
 Formato em `saida.md`.
 
-## Regras rígidas
+## Limites da revisão
 
-- **Somente leitura:** nunca `Write`/`Edit`, nunca script que altere arquivo, nunca commit, nunca aplicar correção.
-- **Nunca ficar com dúvida:** dúvida técnica, de framework, de legislação ou de mercado se resolve pesquisando (repo, docs oficiais, internet). Só decisão interna da empresa vira pergunta.
-- **Achado provisório não é comunicado** antes de ser conferido (por você ou pelo validador).
-- **Achados fiéis:** nunca dizer que um problema já está corrigido.
-- **Nada de Git de escrita:** a revisão nunca faz `commit`, `branch`, `checkout`, `stash`, `rebase` ou `push`, nunca avalia tamanho/mistura do diff nem propõe separar em branches/commits/MRs e nunca cria ou edita MR. Separar e commitar é da skill `commit`; abrir/atualizar MR é da skill `mr`. Se o usuário pedir isso depois, encaminhe para a skill certa.
-- **Nada de revisar ou mexer na MR:** nunca gerar achado, sugestão ou pergunta sobre o texto da MR (descrição, título, impacto, rollback) e nunca oferecer comentar, atualizar ou postar na MR. Comentários existentes servem só para apontar o que falta corrigir **no código**. Se o usuário pedir algo na MR, encaminhe para a skill `mr`.
+Somente leitura no projeto e nas integrações. Sem correções, escrita Git ou publicação. Só o coordenador grava o estado do ciclo e a memória de revisão fora do projeto, via `scripts/ciclo.py` e `scripts/memoria.py`. Não avalie o texto da MR, tamanho da mudança ou divisão de commits e branches. Não divulgue achados provisórios.

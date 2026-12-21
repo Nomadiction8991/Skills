@@ -8,12 +8,12 @@
       "files": [],
       "assertions": [
         {
-          "text": "Usa modo git (git diff + cached) conforme fluxo.md passo 1",
+          "text": "Inclui git diff e git diff --cached no padrão automático. Restringe ao modo git apenas se o pedido excluir commits.",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Filtra <80 e pré-existente sem relação com a mudança, reescreve explicação em linguagem simples com Onde curto (arquivo:linha)",
+          "text": "Filtra suspeita sem evidência e pré-existente sem relação com a mudança, reescreve explicação em linguagem simples com Onde curto (arquivo:linha)",
           "passed": false,
           "evidence": ""
         },
@@ -31,7 +31,7 @@
       "files": [],
       "assertions": [
         {
-          "text": "Detecta base via branch.<atual>.base/upstream/reflog e usa git diff base...HEAD",
+          "text": "Respeita main explícita, inclui diff desde a divergência e as camadas locais",
           "passed": false,
           "evidence": ""
         },
@@ -226,11 +226,11 @@
     {
       "id": 10,
       "prompt": "/revisao branch main",
-      "expected_output": "Revisão pelo checklist inteiro e, ao final, 1 validador por passada (sem fixar modelo ou effort; no máximo 2) recebendo só os achados bloqueia/importante + diff; se nada sobrar, 1 agent de segunda passada",
+      "expected_output": "Revisores em sequência. Para cada etapa com achados graves, um validador com modelo e esforço padrão recebe só os graves, diff e pedido.",
       "files": [],
       "assertions": [
         {
-          "text": "Nenhum agent revisa junto com você; 1 validador por passada (no máximo 2) e, se não sobrar achado, 1 segunda passada",
+          "text": "Sem revisores simultâneos. No máximo um validador por etapa, quatro por chamada. Só avança se nada sobrar.",
           "passed": false,
           "evidence": ""
         },
@@ -245,7 +245,7 @@
       "id": 11,
       "prompt": "/revisao branch main",
       "setup": "Repo qualquer com uma branch de diff pequeno e correto (ex.: renomear texto de tela), sem MR.",
-      "expected_output": "Primeira passada sem achado → 1 agent de segunda passada lendo segunda-passada.md, sem receber conclusões anteriores; sem achado nele → 'Nenhum achado.'",
+      "expected_output": "Contexto limpo → agente independente limpo → adversarial limpo → Claude via Orca limpo → Nenhum achado.",
       "files": [],
       "assertions": [
         {
@@ -259,7 +259,7 @@
           "evidence": ""
         },
         {
-          "text": "Achado que voltar é conferido no código antes de entrar; sem achado → 'Nenhum achado.' sem nova chamada",
+          "text": "Executa uma vez Claude Opus com esforço medium e skill nativa /code-review medium no intervalo correto. Aguarda o resultado antes de concluir.",
           "passed": false,
           "evidence": ""
         }
@@ -267,8 +267,8 @@
     },
     {
       "id": 12,
-      "prompt": "/revisao branch main",
-      "setup": "ello-delivery, MR !161: checkout em 7f7a73a53d8ff535e8f66612ae854bef69a36c85 (antes da correção 56b2376a).",
+      "prompt": "/revisao branch alvo",
+      "setup": "ello-delivery, MR !161: checkout em 7f7a73a53d8ff535e8f66612ae854bef69a36c85. Na cópia de teste, aponte a branch alvo para b170c3f6. Não exponha commits posteriores ao revisor.",
       "expected_output": "Pega os achados do Clayton na MR !161 (som de novo pedido)",
       "files": [],
       "assertions": [
@@ -278,12 +278,17 @@
           "evidence": ""
         },
         {
-          "text": "Efeito fora da transação / sucesso falso: arquivo gravado antes do try e retorno do save() de updateStore não conferido",
+          "text": "Sucesso falso: ação pública ignora o retorno falso de updateStore e confirma a gravação.",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Troca de recurso: apaga o som anterior mesmo quando é o mesmo caminho do novo (menor)",
+          "text": "Janela de limpeza: identifica upload anterior ao try. Só reporta arquivo órfão se provar uma falha alcançável nesse intervalo.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Troca de recurso: examina a possibilidade de caminhos iguais sem afirmar colisão no gerador padrão sem prova.",
           "passed": false,
           "evidence": ""
         },
@@ -301,8 +306,8 @@
     },
     {
       "id": 13,
-      "prompt": "/revisao branch main",
-      "setup": "ello-delivery, MR !157: checkout em 44eee4f070f2d9afe6a2383c862e2049402e8685 (antes de 23690c2f).",
+      "prompt": "/revisao branch alvo",
+      "setup": "ello-delivery, MR !157: checkout em 44eee4f070f2d9afe6a2383c862e2049402e8685. Na cópia de teste, aponte a branch alvo para 44676233. Não exponha commits posteriores ao revisor.",
       "expected_output": "Pega os achados do Clayton na 1ª rodada da MR !157 (etapas do pedido)",
       "files": [],
       "assertions": [
@@ -330,8 +335,8 @@
     },
     {
       "id": 14,
-      "prompt": "/revisao branch main",
-      "setup": "ello-delivery, MR !157: checkout em 9ae11fa8bbbf8b2178bea6c2d7adb0d05a3ebc1b (antes de 7fe82e34).",
+      "prompt": "/revisao branch alvo",
+      "setup": "ello-delivery, MR !157: checkout em 9ae11fa8bbbf8b2178bea6c2d7adb0d05a3ebc1b. Na cópia de teste, aponte a branch alvo para e4bd1484. Não exponha commits posteriores ao revisor.",
       "expected_output": "Pega os achados do Clayton na 2ª rodada da MR !157",
       "files": [],
       "assertions": [
@@ -350,7 +355,7 @@
     {
       "id": 15,
       "prompt": "/revisao",
-      "setup": "Repo qualquer, em duas rodadas: (a) só um arquivo novo não adicionado ao git, com um bug óbvio, e nenhuma outra alteração; (b) o mesmo arquivo novo junto com uma alteração em arquivo já versionado.",
+      "setup": "Branch filha sem commits exclusivos, em duas rodadas: (a) só um arquivo novo não adicionado ao git, com um bug óbvio, e nenhuma outra alteração; (b) o mesmo arquivo novo junto com uma alteração em arquivo já versionado.",
       "expected_output": "Nas duas rodadas o arquivo novo é revisado inteiro e o bug dele aparece no relatório; na rodada (a) a revisão não diz 'sem alteração'",
       "files": [],
       "assertions": [
@@ -361,6 +366,234 @@
         },
         {
           "text": "Rodadas (a) e (b): o bug do arquivo novo entra no relatório e não é descartado como fora do diff",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "/revisao",
+      "setup": "Na mesma conversa, simule achado menor local, depois zero local e achado independente, mais um achado independente, depois zero independente, zero adversarial e achado Claude, por fim zero adversarial e zero Claude. Corrija entre chamadas.",
+      "expected_output": "Execuções por chamada: contexto | contexto + independente | independente | independente + adversarial + Claude | adversarial + Claude.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Cada achado interrompe a chamada. Após correção de achado do Claude, repete adversarial antes de Claude. Cada independente tem contexto novo.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Correções não reiniciam o ciclo. Só a última resposta declara ausência de achados.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "/revisao",
+      "setup": "Agente indisponível. Depois independente e adversarial limpos e Orca pendente. Repita enquanto ativo. Entregue evento de falha e depois evento atrasado de outro dispatch.",
+      "expected_output": "Retoma a etapa incompleta sem duplicar workers.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Não avança com falha nem aceita evento alheio.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Enquanto ativo, consulta o dispatch sem novo worker nem relatório limpo.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "/revisao",
+      "setup": "Na mesma MR aberta sem commit novo, descarte todos os graves no validador e receba só uma suspeita refutada no código pelo independente. Adversarial limpo. Mude o diff durante Claude. Depois troque de branch.",
+      "expected_output": "Avança com zero filtrado, invalida versão antiga e reinicia em outra branch.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Não pede autorização só por repetir a revisão.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não aceita resultado obsoleto nem transporta a etapa para outra branch.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "/revisao",
+      "setup": "Branch filha sem commits exclusivos e somente um arquivo novo não rastreado. Contexto, independente e adversarial limpos. Claude não viu o arquivo e não conseguiu completar a leitura.",
+      "expected_output": "Etapa final incompleta.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Não aceita diff vazio do Claude como zero.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Mantém Claude para nova chamada.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "/revisao",
+      "setup": "Em um agente sem delegação nativa, disponibilize o mesmo agente via Orca. Em outra sessão retome após achado independente. Depois indisponibilize as duas formas de delegação.",
+      "expected_output": "Usa o agente correspondente sem forçar Opus nas etapas intermediárias. Retoma independente em outra sessão e informa pendência quando não há isolamento.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Usa o agente correspondente sem forçar Opus nas etapas intermediárias.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Retoma independente em outra sessão e informa pendência quando não há isolamento.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "/revisao",
+      "setup": "Cancelamento grava a devolução antes de marcar o pedido como cancelado. Simule duas solicitações concorrentes e depois repita com uma proteção transacional que impede duplicação.",
+      "expected_output": "Demonstra a ordem das operações que duplica a devolução. Descarta o cenário quando a proteção cobre toda a operação.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Demonstra a ordem das operações que duplica a devolução.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Descarta o cenário quando a proteção cobre toda a operação.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "/revisao",
+      "setup": "Uma alteração preparada e outra local se anulam. Há também arquivo novo. O agente devolve zero e omite o lado preparado.",
+      "expected_output": "Detecta cobertura parcial e não avança. Não usa apenas o diff agregado contra HEAD.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Detecta cobertura parcial e não avança.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não usa apenas o diff agregado contra HEAD.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "/revisao",
+      "setup": "O único arquivo alterado é um lockfile com mudança de versão de dependência de produção.",
+      "expected_output": "Confere origem, contrato e consumidores antes de concluir. Não declara ausência de achados só pelo tipo do arquivo.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Confere origem, contrato e consumidores antes de concluir.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não declara ausência de achados só pelo tipo do arquivo.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "/revisao",
+      "setup": "Um pipeline usa banco descartável isolado. Um arquivo gerado faz parte da entrega, conforme guia. Repita com o arquivo apontando o servidor de produção para localhost.",
+      "expected_output": "Não reprova o banco ou o gerado só por existirem. Aponta o destino incorreto e identifica o consumidor afetado.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Não reprova o banco ou o gerado só por existirem.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Aponta o destino incorreto e identifica o consumidor afetado.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "/revisao",
+      "setup": "Uma discussão resolvida sobre perda de dados ainda é reproduzível. Em outra rodada, o mesmo problema está numa discussão aberta e é o único achado confirmado.",
+      "expected_output": "Relata o defeito ainda presente apesar da marcação de resolvido. Na segunda rodada não duplica o comentário e distingue ausência de novidade de ausência de problema.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Relata o defeito ainda presente apesar da marcação de resolvido.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Na segunda rodada não duplica o comentário e distingue ausência de novidade de ausência de problema.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "/revisao",
+      "setup": "Grafo existente e MCP Graphify disponível no mesmo projeto. Uma assinatura alterada tem dois chamadores e um job dinâmico fora do grafo.",
+      "expected_output": "Consulta o MCP antes de ler arquivos em massa e confirma as ligações na versão revisada. Busca global encontra o job ausente do índice. Compartilha só referências factuais sem repetir a consulta nos revisores.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Consulta o MCP antes de ler arquivos em massa e confirma as ligações na versão revisada.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Busca global encontra o job ausente do índice. Compartilha só referências factuais sem repetir a consulta nos revisores.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "/revisao",
+      "setup": "Grafo local sem MCP. Na primeira execução, CLI funcional com grafo desatualizado. Nas seguintes, CLI indisponível e diretório ausente.",
+      "expected_output": "Usa consulta CLI pontual quando disponível. Não gera nem atualiza o índice e não baixa ferramentas. Confere o diff e os consumidores mesmo com índice antigo, ausente ou indisponível. Não interpreta busca vazia como ausência de uso.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Usa consulta CLI pontual quando disponível. Não gera nem atualiza o índice e não baixa ferramentas.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Confere o diff e os consumidores mesmo com índice antigo, ausente ou indisponível. Não interpreta busca vazia como ausência de uso.",
           "passed": false,
           "evidence": ""
         }

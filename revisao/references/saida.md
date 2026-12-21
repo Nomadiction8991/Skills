@@ -25,12 +25,9 @@ Onde: <tela, ação ou fluxo>
 ```
 
 - **Título:** cabeçalho `###`, número e severidade no fim. Problema que já existia antes da mudança leva `(já existia)` antes do travessão.
-- **Severidade**, só a palavra:
-  - `bloqueia` — quebra build, teste ou função principal; não mergear.
-  - `importante` — comportamento errado; corrigir antes de mergear.
-  - `menor` — risco baixo ou dívida técnica; pode ir no mesmo MR.
+- **Severidade** conforme `checklist.md`.
 - **Ordem:** bloqueia > importante > menor. Todo achado validado entra numerado, sem teto e sem agrupar à força.
-- **Onde:** âncora curta (tela, ação ou fluxo) e, na linha seguinte, `arquivo:linha`. Sem linha conhecida, só o arquivo.
+- **Onde:** âncora curta (tela, ação ou fluxo) e, na linha seguinte, `arquivo:linha`. Sem linha conhecida, só o arquivo. Se o problema depender da camada, indique aqui se ocorre no commit, no stage ou na cópia local.
 - **Fonte:** só quando o achado veio de pesquisa: norma ou doc com URL, em linha própria depois de `Como corrigir`.
 - Uma linha em branco entre um achado e outro.
 
@@ -41,11 +38,13 @@ Uma frase no topo do bloco, só quando se aplicar, sem formato de achado, em lin
 - Pedido sem descrição, ticket ou spec: `Não conferi se a mudança faz o que foi pedido: não achei MR, chamado ou documento descrevendo o pedido.`
 - Testes não executados: `Não rodei os testes: <motivo em palavras simples, ex.: o projeto não tem testes automáticos>.`
 - Correção de relatório anterior: `Correção de relatório anterior: <o que foi corrigido>.`
-- Diff vazio, base indeterminável, MR fechada ou mergeada, ou já revisada por você sem commit novo: o aviso e a pergunta de como seguir, em uma linha. Nesses casos não há achados.
+- Escopo vazio → informe que não há mudanças. Base indeterminável ou MR fechada ou mergeada → avise e faça apenas a pergunta necessária.
+- Limitação de memória, integração ou ferramenta → diga o que não foi possível verificar ou retomar.
+- Etapa pendente ou incompleta → aviso de `ciclo.md`. Nunca declare ausência de achados nesse caso.
 
 ## Sem achados
 
-`Nenhum achado.` dentro do bloco. Diff trivial: `Nenhum achado — diff trivial.`
+Só após concluir o ciclo sem pendências, use `Nenhum achado.` dentro do bloco. Se os únicos problemas confirmados já constarem em discussões abertas, interrompa a rodada e use `Nenhum achado novo. Ainda há problemas em aberto na revisão anterior.`
 
 ## Regras
 
