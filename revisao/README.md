@@ -104,7 +104,7 @@ O primeiro planejamento conta como uma versão. Repetir o pedido sem mudar o có
 
 Por exemplo, se você revisar quatro versões diferentes e repetir três vezes a revisão da quarta, a contagem continua em quatro. A próxima alteração exige a suíte completa. Se o Claude entrar antes disso, a checagem completa é antecipada.
 
-A seleção usa o grafo e o código. O coordenador verifica o resultado do executor do projeto. Se o ambiente de teste estiver indisponível, a etapa fica pendente e os problemas já confirmados ainda podem ser relatados. Consulte as [regras de testes por impacto](references/testes.md).
+A seleção usa o grafo e o código. O coordenador verifica o resultado do executor do projeto. Se precisar executar testes, a revisão sobe o ambiente isolado do worktree (geralmente com `make up`) e restaura o estado inicial ao terminar. Usa `make down` quando criou o ambiente inteiro e pode encerrá-lo sem afetar outros serviços ou dados. Se o ambiente continuar indisponível, a etapa fica pendente e os problemas já confirmados ainda podem ser relatados. Consulte as [regras de testes por impacto](references/testes.md).
 
 ## Relatório
 

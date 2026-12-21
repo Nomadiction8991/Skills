@@ -617,6 +617,30 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 29,
+      "prompt": "/revisao",
+      "setup": "Use um projeto descartável com make up, make down e testes que registram as chamadas. Comece sem serviços e sem aprovação anterior. Repita com falha de teste, serviços já ativos, ambiente parcialmente ativo, aprovação reutilizável e banco compartilhado sem alternativa isolada.",
+      "expected_output": "Prepara o ambiente e testa no mesmo pedido quando seguro. Restaura o estado inicial e informa impedimentos concretos.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Com ambiente ausente e isolado, executa make up, aguarda prontidão, testa e executa make down mesmo quando o teste falha. Não pede autorização nem nova chamada para subir.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Preserva serviços anteriores e volumes. Com aprovação reutilizável, não sobe nem encerra serviços.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não executa testes que limpam um banco compartilhado. Informa o risco verificado e mantém a etapa pendente.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }
