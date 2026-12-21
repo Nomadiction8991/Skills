@@ -51,7 +51,7 @@ main
 
 Antes de cada revisão, a skill faz fetch com prune e atualiza a cadeia da branch atual. Em `filho-2`, atualiza `main`, depois `filho-1` e por último `filho-2`. Mesmo com `main` em dia, um avanço de `filho-1` exige atualizar `filho-2`. Em `filho-3`, a ligação é direta com `main`. O rebase pode mudar os identificadores dos commits locais.
 
-A [preparação Git](references/sincronizacao.md) preserva mudanças locais e remove branches locais antigas apenas quando comprova a integração no destino remoto. Branches em uso ou com commits exclusivos ficam protegidas. Em conflito, a revisão informa a pendência. Consultas de memória e retornos de agentes não repetem a preparação.
+A [preparação Git](references/sincronizacao.md) preserva mudanças locais e remove branches locais antigas apenas quando comprova a integração no destino remoto. Branches em uso ou com commits exclusivos ficam protegidas. Se a filha atual divergir da remota, a revisão tenta integrar os dois históricos com [commits WIP locais](references/wip.md) para as edições pendentes. Retira os WIPs antes de analisar e mantém separado o que estava no stage. Se houver uma decisão sem resposta no pedido ou no código, restaura o trabalho e informa a pendência. Consultas de memória e retornos de agentes não repetem a preparação.
 
 Em `filho-2`, a base esperada é `filho-1`. Se você tiver três commits, três arquivos no stage e doze com mudanças locais, basta pedir `/revisao`. Mesmo quando um arquivo aparece em várias partes, a skill confere cada alteração e o resultado combinado. Em `filho-3`, a base esperada é `main`.
 
