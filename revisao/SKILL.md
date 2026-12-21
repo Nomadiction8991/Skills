@@ -24,4 +24,4 @@ Para `/revisao memoria` siga apenas `references/memoria.md` para consultar ou ad
 
 Leia apenas as referências da etapa ativa. Deixe `orca.md` para quando precisar do Orca, `validador.md` para achados graves e `saida.md` para a entrega. Só o coordenador controla `references/ciclo.md`. Retome a etapa salva. Qualquer achado confirmado, mesmo menor ou já comentado, encerra a rodada. Não antecipe chamadas. Só envie ao Claude a mesma versão que saiu limpa da revisão adversarial. Se a etapa sair limpa, registre o resultado e informe a próxima etapa sem executá-la.
 
-A cada etapa, revise um fluxo por vez com `references/roteiro.md`. Antes de encerrar, confira se as evidências respondem às perguntas de `references/lote.md`. Uma revisão parcial nunca equivale a uma rodada limpa.
+No passo 4, siga `references/testes.md` para selecionar ou reutilizar testes por impacto. A cada etapa, revise um fluxo por vez com `references/roteiro.md`. Antes de encerrar, confira se as evidências respondem às perguntas de `references/lote.md`. Uma revisão parcial nunca equivale a uma rodada limpa.

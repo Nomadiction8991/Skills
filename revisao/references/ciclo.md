@@ -8,7 +8,7 @@ Execute na raiz do worktree com o caminho absoluto do script **desta skill**. Su
 
 ```bash
 python3 "<skill>/scripts/ciclo.py" auto abrir --base "<pai>"
-python3 "<skill>/scripts/ciclo.py" auto limpo --base "<pai>" --token "<token>"
+python3 "<skill>/scripts/ciclo.py" auto planejar --base "<pai>" --token "<token>" --impacto restrito --ambiente "<ambiente>" --grupo "<grupo>"
 ```
 
 - Use `auto <ação> --base <pai>`, `git <ação>`, `branch <ação> --base <ref>` ou `ponto <ação> --base <ref>`. Repita os mesmos parâmetros em cada ação. Acrescente `--tarefa <id>` com identificador estável de MR ou ticket quando conhecido. Sem identificador, uma tarefa por branch e modo. Pedido de reinício ou nova tarefa no mesmo escopo → `reiniciar` após resolver trabalho ativo.
@@ -18,6 +18,7 @@ python3 "<skill>/scripts/ciclo.py" auto limpo --base "<pai>" --token "<token>"
 
 ## Antes de chamar qualquer revisor
 
+- Antes de qualquer revisor, aplique `testes.md`. Faça um novo planejamento por pedido, inclusive se a versão for igual. Guarde o token de cada ação. O script exige aprovação para reservar ou encerrar com `limpo`. Ao concluir, preserva o último resultado para reutilização.
 - Não inicie a próxima etapa em paralelo ou por antecipação. Só avance com o resultado de `limpo` da etapa imediatamente anterior. Falha, falta de cobertura ou ausência de resposta nunca autorizam avanço. Valide no próprio contexto.
 - Se os testes já demonstraram falha causada pelo diff ou uma pendência continua comprovada na abertura, registre os achados sem acionar outro revisor. Em contexto, conclua a própria análise. Se a etapa salva for Claude, não reserve o worker enquanto houver problema confirmado. Relate e pare.
 - Se o Claude já encontrou algo nesta versão e a abertura mostra `pendencias`, reconfira localmente e entregue os problemas ainda válidos sem novo envio. Se todos forem refutados com prova sem alteração no código, reinicie o ciclo em contexto na próxima revisão. Com alterações, o script volta ao adversarial e conserva as pendências para rechecagem. Um dispatch obsoleto precisa ser liberado primeiro. Em memória aplique as mesmas condições.

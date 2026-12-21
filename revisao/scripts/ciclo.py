@@ -74,6 +74,49 @@ def reconciliar(estado, args):
     estado["pendencias"] = args.pendencia
 
 
+def planejar(estado, args, versao):
+    if not args.impacto or not args.ambiente.strip():
+        raise ValueError("Informe --impacto e --ambiente")
+    anterior = estado.get("testes", {})
+    mudou = anterior.get("versao") != versao
+    contador = anterior.get("contador", 0) + int(mudou)
+    ambiente = hashlib.sha256(args.ambiente.encode()).hexdigest()
+    grupo = hashlib.sha256(args.grupo.encode()).hexdigest() if args.grupo.strip() else None
+    mesma = not mudou and anterior.get("ambiente") == ambiente
+    obrigatoria = (estado["etapa"] == "claude" or contador >= 5
+                   or args.impacto != "restrito" or not grupo
+                   or (not mudou and anterior.get("tipo") == "completa"))
+    completa = anterior.get("tipo") == "completa"
+    coberto = completa or (not obrigatoria and grupo == anterior.get("grupo"))
+    reutilizar = (mesma and anterior.get("resultado") == "passou"
+                  and coberto and not args.refazer)
+    estado["testes"] = dict(versao=versao, contador=contador, ambiente=ambiente,
+                            tipo="completa" if obrigatoria else "direcionada",
+                            grupo=None if obrigatoria else grupo,
+                            resultado="passou" if reutilizar else "pendente")
+    estado["plano"] = "reutilizar" if reutilizar else "executar"
+
+
+def registrar_testes(estado, acao, versao):
+    testes = estado.get("testes", {})
+    if (estado.get("plano") != "executar" or testes.get("versao") != versao
+            or testes.get("resultado") != "pendente"):
+        raise ValueError("Planeje os testes desta versão antes de registrar")
+    testes["resultado"] = acao
+    estado["plano"] = "registrado"
+    if acao == "passou" and testes["tipo"] == "completa":
+        testes["contador"] = 0
+
+
+def exigir_testes(estado, versao):
+    testes = estado.get("testes", {})
+    if (estado.get("plano") not in ("reutilizar", "registrado")
+            or testes.get("versao") != versao or testes.get("resultado") != "passou"):
+        raise ValueError("Testes pendentes nesta rodada")
+    if estado["etapa"] == "claude" and testes["tipo"] != "completa":
+        raise ValueError("Claude exige suíte completa aprovada nesta versão")
+
+
 def executar(args):
     chave, versao = identidade(args.modo, args.base, args.tarefa)
     pasta = (Path(os.getenv("XDG_STATE_HOME") or Path.home() / ".local/state") / "revisao").resolve()
@@ -99,6 +142,8 @@ def executar(args):
             (acao == "abrir" and not ativo) or acao == "liberar"
         ):
             estado["etapa"] = "adversarial"
+        if acao in ("reservar", "limpo"):
+            exigir_testes(estado, versao)
         if acao == "abrir":
             # Uma alteração após uma etapa limpa invalida a autorização anterior.
             # Correções com pendências continuam na etapa que as encontrou.
@@ -118,6 +163,13 @@ def executar(args):
             estado["dispatch"] = args.dispatch
         elif ativo and (ativo == "reservado" or args.dispatch != ativo):
             raise ValueError("Dispatch pendente ou incorreto")
+        elif acao in ("planejar", "passou", "falhou"):
+            if ativo:
+                raise ValueError("Resolva primeiro o dispatch ativo")
+            if acao == "planejar":
+                planejar(estado, args, versao)
+            else:
+                registrar_testes(estado, acao, versao)
         elif acao == "reservar":
             if not args.revisor or args.revisor != etapa:
                 raise ValueError(f"Reserva exige --revisor correspondente à etapa {etapa}")
@@ -138,14 +190,19 @@ def executar(args):
             estado["dispatch"] = None
             if acao == "limpo":
                 if etapa == ETAPAS[-1]:
-                    db.execute("DELETE FROM ciclos WHERE chave=?", (chave,))
-                    return {"parar": True, "etapa": "concluido"}
-                estado["etapa"] = ETAPAS[ETAPAS.index(etapa) + 1]
+                    # O próximo ciclo pode reutilizar a suíte da mesma versão.
+                    estado["etapa"] = "contexto"
+                else:
+                    estado["etapa"] = ETAPAS[ETAPAS.index(etapa) + 1]
+        if acao in ("limpo", "achado", "reiniciar", "liberar", "abrir"):
+            estado.pop("plano", None)
         estado["token"] = uuid.uuid4().hex
         if acao != "vincular":
             estado["versao"] = versao
         db.execute("INSERT OR REPLACE INTO ciclos VALUES (?, ?)", (chave, json.dumps(estado)))
         # O recibo terminal não entrega a credencial da próxima rodada.
+        if acao == "limpo" and etapa == ETAPAS[-1]:
+            return {"parar": True, "etapa": "concluido"}
         if acao in ("limpo", "achado"):
             return {"parar": True, "etapa": etapa, "proxima": estado["etapa"]}
         return dict(estado, obsoleto=estado["versao"] != versao)
@@ -155,7 +212,12 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("modo", choices=("auto", "git", "branch", "ponto"))
     cli.add_argument("acao", choices=("abrir", "reiniciar", "reservar", "vincular",
-                                      "liberar", "limpo", "achado"))
+                                      "liberar", "limpo", "achado",
+                                      "planejar", "passou", "falhou"))
+    cli.add_argument("--impacto", choices=("restrito", "critico", "incerto"))
+    cli.add_argument("--ambiente", default="")
+    cli.add_argument("--grupo", default="")
+    cli.add_argument("--refazer", action="store_true")
     cli.add_argument("--base", default="")
     cli.add_argument("--tarefa", default="")
     cli.add_argument("--token")

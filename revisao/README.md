@@ -85,10 +85,26 @@ Se o próprio Claude encontrar um problema, repetir o comando com o mesmo códig
 
 ### Como a skill controla o custo
 
-- O coordenador prepara o inventário e executa a suíte do projeto uma vez por chamada, quando houver ambiente seguro. Os revisores recebem o escopo e consultam o código diretamente.
+- O coordenador seleciona os testes por impacto e compartilha o escopo com o revisor da etapa. Os revisores não repetem os testes.
 - Com Graphify, a skill consulta o grafo existente e reaproveita um mapa curto de relações. Confere os caminhos no código. Sem grafo, usa Git e busca textual. A revisão não gera nem atualiza o índice.
 - O coordenador consulta o chamado e a MR e valida todos os achados no próprio contexto. Essas tarefas não abrem agentes auxiliares.
 - Encontrar qualquer problema confirmado, mesmo menor, encerra a rodada. A próxima rodada depende de outro pedido seu.
+
+### Quando a suíte completa roda
+
+| Situação | Testes |
+|---|---|
+| Mudança localizada ou correção | Grupos afetados, consumidores e casos de regressão |
+| Mesma versão e ambiente, com cobertura suficiente | Reutiliza o resultado aprovado |
+| Autorização, banco, código compartilhado ou impacto incerto | Suíte completa |
+| Quinta versão revisada desde a última aprovação completa | Suíte completa |
+| Antes de enviar ao Claude | Exige aprovação completa dessa versão e ambiente |
+
+O primeiro planejamento conta como uma versão. Repetir o pedido sem mudar o código mantém o contador. Uma suíte completa aprovada em qualquer etapa zera a contagem. Uma falha não zera o contador nem libera o próximo revisor.
+
+Por exemplo, se você revisar quatro versões diferentes e repetir três vezes a revisão da quarta, a contagem continua em quatro. A próxima alteração exige a suíte completa. Se o Claude entrar antes disso, a checagem completa é antecipada.
+
+A seleção usa o grafo e o código. O coordenador verifica o resultado do executor do projeto. Se o ambiente de teste estiver indisponível, a etapa fica pendente e os problemas já confirmados ainda podem ser relatados. Consulte as [regras de testes por impacto](references/testes.md).
 
 ## Relatório
 
@@ -139,7 +155,7 @@ O diretório padrão é `~/.local/state/revisao/`. Com `XDG_STATE_HOME` definido
 | Arquivo local | Conteúdo e separação |
 |---|---|
 | `memoria.sqlite3` | Perfil por servidor e sínteses por host e caminho completo de `origin`. Branches e clones SSH e HTTPS do mesmo projeto compartilham o histórico local. |
-| `ciclos.sqlite3` | Etapa, versão, identificador de trabalho e referências curtas às pendências. O ciclo distingue worktree, branch, modo, base e tarefa. |
+| `ciclos.sqlite3` | Etapa, versão, identificador de trabalho, referências curtas às pendências, contador e último resultado dos testes por escopo. O ciclo distingue worktree, branch, modo, base e tarefa. |
 
 As sínteses guardam referências e evidências curtas. Evite incluir código, comentários integrais, dados pessoais ou credenciais. Os bancos ficam na máquina do usuário, fora do Git.
 

@@ -45,6 +45,17 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
+    def planejar(self, atual, impacto="restrito", grupo="pedidos", ambiente="teste", *extra):
+        return self.chamar("planejar", atual, "--impacto", impacto, "--grupo", grupo,
+                           "--ambiente", ambiente, *extra)
+
+    def com_testes(self, atual, *base, modo="git"):
+        plano = self.chamar("planejar", atual, *base, "--impacto", "restrito",
+                            "--ambiente", "teste", "--grupo", "pedidos", modo=modo)
+        if plano["plano"] == "executar":
+            return self.chamar("passou", plano, *base, modo=modo)
+        return plano
+
     def escopo(self, *args):
         cmd = [sys.executable, str(SCRIPT.with_name("escopo.py")), *args]
         env = {k: v for k, v in self.env.items() if not k.startswith("ORCA_")}
@@ -154,18 +165,96 @@ class Ciclo(unittest.TestCase):
         self.git("checkout", "-q", "main")
         self.assertIsNone(self.escopo()["pai"])
 
+    def test_quinta_versao_e_falha(self):
+        for n in range(1, 6):
+            self.arquivo.write_text(str(n))
+            plano = self.planejar(self.chamar())
+            self.assertEqual(plano["testes"]["contador"], n)
+            self.assertEqual(plano["testes"]["tipo"], "completa" if n == 5 else "direcionada")
+            self.assertEqual(plano["plano"], "executar")
+            if n < 5:
+                pronto = self.chamar("passou", plano)
+                rever = ["--rechecagem", "mantido"] if n > 1 else []
+                self.chamar("achado", pronto, "--pendencia", "a:1 falta rota", *rever)
+                repetido = self.planejar(self.chamar())
+                self.assertEqual(repetido["plano"], "reutilizar")
+                self.assertEqual(repetido["testes"]["contador"], n)
+        falhou = self.chamar("falhou", plano)
+        self.chamar("limpo", falhou, "--rechecagem", "resolvido", erro=True)
+        repetido = self.planejar(self.chamar())
+        self.assertEqual(repetido["plano"], "executar")
+        self.assertEqual(repetido["testes"]["contador"], 5)
+        self.arquivo.write_text("corrigido")
+        completa = self.planejar(self.chamar())
+        self.assertEqual(completa["testes"]["tipo"], "completa")
+        ok = self.chamar("passou", completa)
+        self.assertEqual(ok["testes"]["contador"], 0)
+        self.arquivo.write_text("outro")
+        primeira = self.planejar(self.chamar())
+        self.assertEqual(primeira["testes"]["contador"], 1)
+        self.assertEqual(primeira["testes"]["tipo"], "direcionada")
+
+    def test_cache_grupo_ambiente_e_risco(self):
+        ok = self.com_testes(self.chamar())
+        for grupo, ambiente in [("lojas", "teste"), ("lojas", "teste2")]:
+            plano = self.planejar(ok, "restrito", grupo, ambiente)
+            self.assertEqual(plano["plano"], "executar")
+            self.assertEqual(plano["testes"]["contador"], 1)
+            ok = self.chamar("passou", plano)
+        completo = self.planejar(ok, "critico", "lojas", "teste2")
+        self.assertEqual(completo["testes"]["tipo"], "completa")
+        self.assertEqual(completo["plano"], "executar")
+        ok = self.chamar("passou", completo)
+        self.assertEqual(ok["testes"]["contador"], 0)
+        cache = self.planejar(ok, "restrito", "outro", "teste2")
+        self.assertEqual(cache["plano"], "reutilizar")
+        forcado = self.planejar(cache, "restrito", "outro", "teste2", "--refazer")
+        self.assertEqual(forcado["plano"], "executar")
+        self.assertEqual(forcado["testes"]["tipo"], "completa")
+
+    def test_incerteza_interrupcao_e_mudanca(self):
+        for risco, grupo in [("incerto", "pedidos"), ("restrito", "")]:
+            self.arquivo.write_text(risco)
+            plano = self.planejar(self.chamar(), risco, grupo)
+            self.assertEqual(plano["testes"]["tipo"], "completa")
+            self.chamar("limpo", plano, erro=True)
+            novo = self.planejar(self.chamar())
+            self.assertEqual(novo["plano"], "executar")
+            self.assertEqual(novo["testes"]["tipo"], "completa")
+            self.chamar("passou", plano, erro=True)
+            self.arquivo.write_text("mudou")
+            self.chamar("passou", novo, erro=True)
+
+    def test_claude_exige_completa_e_reutiliza_apos_conclusao(self):
+        for _ in range(3):
+            self.chamar("limpo", self.com_testes(self.chamar()))
+        final = self.chamar()
+        self.chamar("reservar", final, "--revisor", "claude", erro=True)
+        plano = self.planejar(final)
+        self.assertEqual(plano["plano"], "executar")
+        self.assertEqual(plano["testes"]["tipo"], "completa")
+        self.chamar("reservar", plano, "--revisor", "claude", erro=True)
+        ok = self.chamar("passou", plano)
+        reserva = self.chamar("reservar", ok, "--revisor", "claude")
+        ativo = self.chamar("vincular", reserva, "--dispatch", "final")
+        self.chamar("limpo", ativo, "--dispatch", "final")
+        novo = self.planejar(self.chamar())
+        self.assertEqual(novo["etapa"], "contexto")
+        self.assertEqual(novo["plano"], "reutilizar")
+        self.assertEqual(novo["testes"]["contador"], 0)
+
     def test_recibo_nao_autoriza_outro_agente(self):
         for etapa, proxima in zip(("contexto", "independente", "adversarial"),
                                   ("independente", "adversarial", "claude")):
             atual = self.chamar()
-            recibo = self.chamar("limpo", atual)
+            recibo = self.chamar("limpo", self.com_testes(atual))
             self.assertEqual(recibo, dict(parar=True, etapa=etapa, proxima=proxima))
             self.chamar("reservar", atual, "--revisor", proxima, erro=True)
             self.chamar("reservar", None, "--revisor", proxima, erro=True)
             self.chamar("limpo", atual, erro=True)
 
     def test_correcao_nao_libera_proxima_etapa(self):
-        self.chamar("limpo", self.chamar())
+        self.chamar("limpo", self.com_testes(self.chamar()))
         atual = self.chamar()
         recibo = self.chamar("achado", atual, "--pendencia", "stage a:1 falta rota")
         self.assertEqual(recibo, dict(parar=True, etapa="independente", proxima="independente"))
@@ -181,6 +270,7 @@ class Ciclo(unittest.TestCase):
             for resultado in (["limpo"] if etapa == "claude" else ["achado", "limpo"]):
                 atual = self.chamar()
                 self.assertEqual(atual["etapa"], etapa)
+                atual = self.com_testes(atual)
                 opcoes = []
                 if etapa == "claude":
                     self.chamar("limpo", atual, erro=True)
@@ -202,7 +292,7 @@ class Ciclo(unittest.TestCase):
         for etapa in ("contexto", "independente", "adversarial"):
             self.chamar("reservar", atual, "--revisor", "claude", erro=True)
             self.chamar("achado", atual, "--pendencia", "menor a:1")
-            parado = self.chamar()
+            parado = self.com_testes(self.chamar())
             self.assertEqual(self.chamar()["etapa"], etapa)
             self.chamar("reservar", parado, "--revisor", "claude", erro=True)
             self.chamar("limpo", parado, "--rechecagem", "mantido", erro=True)
@@ -211,7 +301,7 @@ class Ciclo(unittest.TestCase):
             atual = self.chamar()
         self.assertEqual(atual["etapa"], "claude")
         self.chamar("reservar", atual, erro=True)
-        reserva = self.chamar("reservar", atual, "--revisor", "claude")
+        reserva = self.chamar("reservar", self.com_testes(atual), "--revisor", "claude")
         ativo = self.chamar("vincular", reserva, "--dispatch", "final1")
         self.chamar("achado", ativo, "--dispatch", "final1", "--pendencia", "a:1 saldo")
         self.chamar("reservar", self.chamar(), "--revisor", "claude", erro=True)
@@ -220,15 +310,15 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(revisao["etapa"], "adversarial")
         self.assertEqual(revisao["pendencias"], ["a:1 saldo"])
         self.chamar("reservar", revisao, "--revisor", "claude", erro=True)
-        self.chamar("limpo", revisao, "--rechecagem", "resolvido")
+        self.chamar("limpo", self.com_testes(revisao), "--rechecagem", "resolvido")
         liberado = self.chamar()
         self.assertEqual(liberado["etapa"], "claude")
-        self.chamar("reservar", liberado, "--revisor", "claude")
+        self.chamar("reservar", self.com_testes(liberado), "--revisor", "claude")
 
     def test_falha_local_antes_da_reserva_final(self):
         atual = self.chamar()
         for _ in range(3):
-            self.chamar("limpo", atual)
+            self.chamar("limpo", self.com_testes(atual))
             atual = self.chamar()
         self.chamar("achado", atual, "--pendencia", "teste falhou")
         parado = self.chamar()
@@ -239,9 +329,9 @@ class Ciclo(unittest.TestCase):
     def test_dispatch_claude_obsoleto(self):
         atual = self.chamar()
         for _ in range(3):
-            self.chamar("limpo", atual)
+            self.chamar("limpo", self.com_testes(atual))
             atual = self.chamar()
-        reserva = self.chamar("reservar", atual, "--revisor", "claude")
+        reserva = self.chamar("reservar", self.com_testes(atual), "--revisor", "claude")
         ativo = self.chamar("vincular", reserva, "--dispatch", "velho")
         self.arquivo.write_text("outra versao")
         self.assertTrue(self.chamar()["obsoleto"])
@@ -254,11 +344,11 @@ class Ciclo(unittest.TestCase):
         self.chamar("achado", primeiro, erro=True)
         refs = ["local a:1 entrada ignorada", "local a:2 retorno falso"]
         self.chamar("achado", primeiro, "--pendencia", refs[0], "--pendencia", refs[1])
-        nova = self.chamar()
+        nova = self.com_testes(self.chamar())
         self.assertEqual(nova["pendencias"], refs)
         self.chamar("limpo", nova, erro=True)
         self.arquivo.write_text("correcao parcial")
-        nova = self.chamar()
+        nova = self.com_testes(self.chamar())
         self.assertEqual(nova["pendencias"], refs)
         revisao = ["--rechecagem", "resolvido", "--rechecagem", "mantido"]
         self.chamar("limpo", nova, *revisao, erro=True)
@@ -267,14 +357,14 @@ class Ciclo(unittest.TestCase):
         parcial = self.chamar()
         self.assertEqual(parcial["pendencias"], refs[1:])
         self.assertEqual(parcial["etapa"], "contexto")
-        self.chamar("limpo", parcial, "--rechecagem", "refutado")
+        self.chamar("limpo", self.com_testes(parcial), "--rechecagem", "refutado")
         fim = self.chamar()
         self.assertEqual(fim["pendencias"], [])
         self.assertEqual(fim["etapa"], "independente")
 
     def test_alteracao_durante_analise(self):
         novo = self.repo / "arquivo novo"
-        self.chamar("limpo", self.chamar())
+        self.chamar("limpo", self.com_testes(self.chamar()))
         atual = self.chamar()
         for mudar in [lambda: novo.write_text("1"), lambda: novo.write_text("2"),
                       lambda: self.git("add", "a"), lambda: self.arquivo.write_text("3"),
@@ -289,7 +379,7 @@ class Ciclo(unittest.TestCase):
         self.commit()
         base = ["--base", "main"]
         inicio = self.chamar("abrir", None, *base, modo="branch")
-        self.chamar("limpo", inicio, *base, modo="branch")
+        self.chamar("limpo", self.com_testes(inicio, *base, modo="branch"), *base, modo="branch")
         etapa = self.chamar("abrir", None, *base, modo="branch")
         self.arquivo.write_text("local")
         self.assertEqual(self.chamar("abrir", None, *base, modo="branch"), etapa)
@@ -301,8 +391,8 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(self.chamar("abrir", None, *base, modo="branch")["etapa"], "contexto")
 
     def test_dispatch_obsoleto(self):
-        self.chamar("limpo", self.chamar())
-        etapa = self.chamar()
+        self.chamar("limpo", self.com_testes(self.chamar()))
+        etapa = self.com_testes(self.chamar())
         reserva = self.chamar("reservar", etapa, "--revisor", "independente")
         self.arquivo.write_text("mudou")
         ativo = self.chamar("vincular", reserva, "--dispatch", "123")
@@ -314,8 +404,8 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(livre["etapa"], "independente")
 
     def test_reserva_concorrente(self):
-        self.chamar("limpo", self.chamar())
-        etapa = self.chamar()
+        self.chamar("limpo", self.com_testes(self.chamar()))
+        etapa = self.com_testes(self.chamar())
         cmd = [sys.executable, str(SCRIPT), "git", "reservar", "--revisor", "independente", "--token", etapa["token"]]
         with ThreadPoolExecutor(2) as pool:
             codigos = pool.map(lambda _: subprocess.run(cmd, cwd=self.repo, env=self.env,

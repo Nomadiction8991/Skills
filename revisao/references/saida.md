@@ -36,7 +36,8 @@ Onde: <tela, ação ou fluxo>
 Uma frase no topo do bloco, só quando se aplicar, sem formato de achado, em linguagem simples (sem siglas como spec, suíte ou eval):
 
 - Pedido sem descrição, ticket ou spec: `Não conferi se a mudança faz o que foi pedido: não achei MR, chamado ou documento descrevendo o pedido.`
-- Testes não executados: `Não rodei os testes: <motivo em palavras simples, ex.: o projeto não tem testes automáticos>.`
+- Testes direcionados ou reutilizados → informe em uma linha o grupo ou a suíte completa e se executou agora ou reaproveitou aprovação da mesma versão. Indique se os testes locais não representam uma camada separada.
+- Testes não executados e sem aprovação reutilizável: `Não rodei os testes: <motivo em palavras simples, ex.: o projeto não tem testes automáticos>.`
 - Correção de relatório anterior: `Correção de relatório anterior: <o que foi corrigido>.`
 - Escopo vazio → informe que não há mudanças. Base indeterminável ou MR fechada ou mergeada → avise e faça apenas a pergunta necessária.
 - Limitação de memória, integração ou ferramenta → diga o que não foi possível verificar ou retomar.

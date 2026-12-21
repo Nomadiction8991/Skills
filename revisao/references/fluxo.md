@@ -38,7 +38,7 @@ Siga `memoria.md` antes de analisar o código. O coordenador consulta o históri
 
 ## 4. Testes
 
-Só o coordenador roda a suíte completa, uma vez por chamada em ambiente de teste isolado, no container do projeto quando houver. Na retomada do mesmo dispatch e versão, reutilize o resultado disponível. Confira o código de saída, resumo e detalhes das falhas sem enviar logs completos aos agentes. Comando, nesta ordem: `Makefile`, `AGENTS.md`/`CLAUDE.md`/`README.md`, `package.json`, `composer.json`, `pyproject.toml`, `cargo`, `test.sh`. Falha causada pelo diff = achado `bloqueia`. Sem como rodar com segurança na versão em análise → aviso de testes não executados de `saida.md`.
+Siga `testes.md`. O coordenador usa o Graphify e o código para selecionar os testes afetados. Planeje com `ciclo.py` antes de executar. Só reutilize aprovações válidas. Risco crítico, impacto incerto, quinta versão ou etapa Claude exigem a suíte completa. Sem aprovação do plano, não declare a etapa limpa nem delegue. Continue a análise local possível e entregue achados ou aviso de pendência.
 
 ## 5. Revisar e pesquisar
 
