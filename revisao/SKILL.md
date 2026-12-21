@@ -1,6 +1,6 @@
 ---
 name: revisao
-description: "Revisão de código somente leitura antes do merge. Use para /revisao, review, revisar branch, diff ou commits, conferir o que vai para o MR ou avaliar se pode mergear. Não cria commits ou MRs."
+description: "Sincroniza a cadeia de branches e revisa o código antes do merge. Use para /revisao, review, revisar branch, diff ou commits, conferir o que vai para o MR ou avaliar se pode mergear. Não publica alterações nem cria MRs."
 argument-hint: "[git | branch [base] | <sha|tag> | memoria]"
 allowed-tools: Read Bash Grep Glob Agent WebSearch WebFetch mcp__gitlab__* mcp__tomticket__ver_chamado
 ---
@@ -12,7 +12,7 @@ allowed-tools: Read Bash Grep Glob Agent WebSearch WebFetch mcp__gitlab__* mcp__
 - Contexto inicial ou repetido com achados → zero agentes. O coordenador consulta chamado e MR, testa, revisa e valida pessoalmente.
 - Independente, adversarial ou Claude → no máximo um revisor da etapa salva por pedido. Sem auxiliares, delegação aninhada ou substitutos. Se o revisor nativo devolver uma análise parcial, continue com o mesmo agente neste pedido conforme `references/ciclo.md`. A próxima etapa fica para outra chamada.
 
-Para `/revisao memoria` siga apenas `references/memoria.md` para consultar ou administrar o histórico. Para revisão, comece por `references/fluxo.md` e use a memória do projeto no passo 2. Se existir `graphify-out/`, consulte o Graphify conforme `references/graphify.md` antes de ler muitos arquivos. Use o modelo e o esforço da sessão. Só a etapa final tem configuração própria, Claude Opus via Orca.
+Para `/revisao memoria` siga apenas `references/memoria.md` para consultar ou administrar o histórico. Em cada novo pedido de revisão, execute primeiro o passo 0 de `references/fluxo.md` conforme `references/sincronizacao.md`. Faça fetch com prune, atualize a principal e a cadeia até a branch atual e limpe branches locais integradas. Use a memória do projeto no passo 2. Se existir `graphify-out/`, consulte o Graphify conforme `references/graphify.md` antes de ler muitos arquivos. Use o modelo e o esforço da sessão. Só a etapa final tem configuração própria, Claude Opus via Orca.
 
 | Pedido | Escopo |
 |---|---|

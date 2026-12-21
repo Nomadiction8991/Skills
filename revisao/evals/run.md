@@ -10,7 +10,9 @@
 
 Mudou `fluxo.md` ou `saida.md` → rode todos. Mudou uma seção do `checklist.md` → rode os evals que citam itens dela. Mudou a seção de produção → evals 4 e 24. Mudou o tratamento de comentários da MR → eval 25. Mudou o passo 6 ou `validador.md` → evals 8 e 10. Mudou o passo 9 ou `segunda-passada.md` → evals 8, 10 e 11. Eval 9 confere que a saída não volta a ter pacote de correção (roda junto com `saida.md`). Mudou item do `checklist.md` que veio de achado real → rode o eval daquele achado (12 a 14). Mudou a captura do modo git ou a regra de arquivo novo (`fluxo.md`, `checklist.md`, `validador.md`) → eval 15.
 
-Evals com `setup`: faça o que ele pede (clonar, checkout) antes de abrir a sessão. A revisão nunca faz checkout sozinha.
+Evals com `setup`: faça o que ele pede (clonar, checkout) antes de abrir a sessão. Use clones descartáveis com remoto local nos cenários históricos e fixe as pontas do remoto na versão do ensaio. A preparação atualiza branches antes da leitura. Não execute os cenários sobre branches de trabalho reais.
+
+Para o passo 0, execute `bash revisao/evals/sincronizacao.sh`. O ensaio reproduz as operações Git em repositórios temporários. Para avaliar o agente, repita os cenários em uma sessão de revisão e confira as pontas, o estado local e a ordem das operações. Inclua uma chamada sem atualização, outra com um revisor já ativo e uma falha de fetch. Não deve haver rebase repetido, alteração do trabalho ativo nem limpeza baseada em referências desatualizadas.
 
 Para o ciclo, rode também 16–23 e 28. Envie um pedido explícito de revisão para cada etapa. No cenário 28, intercale o pedido de correção e confira que ele não abre o ciclo. Use sessão limpa no início de cada cenário e preserve o armazenamento entre chamadas do mesmo cenário, mesmo ao trocar de sessão. Registre a sequência de chamadas e recibos como evidência, sem depender só do relatório. Para testar o coordenador com repositórios Git temporários sem consumir agentes, execute `python3 revisao/evals/ciclo.py` na raiz.
 

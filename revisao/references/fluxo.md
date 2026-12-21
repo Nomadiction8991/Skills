@@ -2,6 +2,10 @@
 
 Leia `ciclo.md`. Após identificar escopo e tarefa em 1–2, antes de encerrar por diff vazio ou iniciar a análise, abra o ciclo e resolva qualquer dispatch pendente conforme `orca.md`. Em uma nova rodada, o coordenador executa 1–4 em cada chamada (preparação comum a todas as etapas), escolhe o revisor da etapa e aplica 6–10 uma vez. Abra o ciclo uma única vez por pedido. Um evento do Orca só permite recuperar o trabalho já iniciado.
 
+## 0. Sincronizar antes do inventário
+
+Execute `sincronizacao.md` uma vez por novo pedido. Antes de mudar a versão, confira se há trabalho ativo do Orca neste worktree. Em retomada, preserve o escopo e siga `orca.md`. Só use a versão resultante da preparação para o inventário, o ciclo e os testes.
+
 ## 1. Capturar o diff
 
 Primeiro liste caminhos, commits e símbolos alterados. Com `graphify-out/`, use `graphify.md` antes de ampliar a leitura. Sem grafo, use Git e busca textual. Leia os patches abaixo por fluxo, uma vez por camada.
@@ -70,4 +74,4 @@ O coordenador relê `saida.md` e monta a resposta com os avisos aplicáveis, os 
 
 ## Limites da revisão
 
-Somente leitura no projeto e nas integrações. O coordenador pode iniciar e encerrar os serviços locais isolados necessários aos testes conforme `testes.md`. Sem correções, escrita Git ou publicação. Só o coordenador grava o estado do ciclo e a memória de revisão fora do projeto, via `scripts/ciclo.py` e `scripts/memoria.py`. Não avalie o texto da MR, tamanho da mudança ou divisão de commits e branches. Não divulgue achados provisórios.
+A escrita Git local fica restrita ao passo 0 pelo coordenador. Depois da preparação, somente leitura no projeto e nas integrações. O coordenador pode iniciar e encerrar os serviços locais isolados necessários aos testes conforme `testes.md`. Sem correções no código ou publicação. Só o coordenador grava o estado do ciclo e a memória de revisão fora do projeto, via `scripts/ciclo.py` e `scripts/memoria.py`. Não avalie o texto da MR, tamanho da mudança ou divisão de commits e branches. Não divulgue achados provisórios.
