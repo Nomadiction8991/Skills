@@ -108,7 +108,7 @@ Se o próprio Claude encontrar um problema, repetir o comando com o mesmo códig
 | Mesma versão e ambiente, com cobertura suficiente | Reutiliza o resultado aprovado |
 | Autorização, banco, código compartilhado ou impacto incerto | Suíte completa |
 | Quinta versão revisada desde a última aprovação completa | Suíte completa |
-| Antes de enviar ao Claude | Exige aprovação completa dessa versão e ambiente |
+| Antes de enviar ao Claude | Reutiliza a aprovação completa da mesma versão e ambiente. Sem aprovação válida, roda a suíte completa. |
 
 O primeiro planejamento conta como uma versão. Repetir o pedido sem mudar o código mantém o contador. Uma suíte completa aprovada em qualquer etapa zera a contagem. Uma falha não zera o contador nem libera o próximo revisor.
 

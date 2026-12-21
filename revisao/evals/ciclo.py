@@ -227,6 +227,21 @@ class Ciclo(unittest.TestCase):
             self.arquivo.write_text("mudou")
             self.chamar("passou", novo, erro=True)
 
+    def test_claude_reserva_com_aprovacao_completa_do_contexto(self):
+        inicial = self.planejar(self.chamar(), "critico")
+        self.assertEqual(inicial["plano"], "executar")
+        self.chamar("limpo", self.chamar("passou", inicial))
+        for etapa in ("independente", "adversarial", "claude"):
+            plano = self.planejar(self.chamar(), "restrito", etapa)
+            self.assertEqual(plano["etapa"], etapa)
+            self.assertEqual(plano["plano"], "reutilizar")
+            self.assertEqual(plano["testes"]["tipo"], "completa")
+            self.chamar("passou", plano, erro=True)
+            if etapa != "claude":
+                self.chamar("limpo", plano)
+        reserva = self.chamar("reservar", plano, "--revisor", "claude")
+        self.assertEqual(reserva["dispatch"], "reservado")
+
     def test_claude_exige_completa_e_reutiliza_apos_conclusao(self):
         for _ in range(3):
             self.chamar("limpo", self.com_testes(self.chamar()))

@@ -42,7 +42,7 @@ Siga `memoria.md` antes de analisar o código. O coordenador consulta o históri
 
 ## 4. Testes
 
-Siga `testes.md`. O coordenador usa o Graphify e o código para selecionar os testes afetados. Planeje com `ciclo.py` antes de executar. Só reutilize aprovações válidas. Com plano `executar`, prepare o ambiente conforme `testes.md` na própria chamada. Container desligado por si só não justifica pendência. Risco crítico, impacto incerto, quinta versão ou etapa Claude exigem a suíte completa. Sem aprovação do plano, não declare a etapa limpa nem delegue. Continue a análise local possível e entregue achados ou aviso de pendência.
+Siga `testes.md`. O coordenador usa o Graphify e o código para selecionar os testes afetados. Planeje com `ciclo.py` antes de executar. Só reutilize aprovações válidas. Com plano `executar`, prepare o ambiente conforme `testes.md` na própria chamada. Container desligado por si só não justifica pendência. Risco crítico, impacto incerto, quinta versão ou etapa Claude exigem aprovação da suíte completa. Com plano `reutilizar`, siga para a etapa salva sem executar testes de novo. Sem aprovação do plano, não declare a etapa limpa nem delegue. Continue a análise local possível e entregue achados ou aviso de pendência.
 
 ## 5. Revisar e pesquisar
 

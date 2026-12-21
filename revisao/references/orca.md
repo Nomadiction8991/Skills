@@ -11,6 +11,8 @@ Leia `orca skills get orchestration` e siga o protocolo da versão instalada. Co
 
 ## Etapa final
 
+Se o plano da etapa Claude retornar `reutilizar` com `testes.tipo=completa` e `testes.resultado=passou`, use o token desse plano para reservar o Opus na mesma chamada. Não peça nova autorização, não suba o ambiente, não repita testes nem registre outro `passou`. Uma aprovação apenas direcionada não basta.
+
 Use o comando abaixo somente após `reservar --revisor claude` bem-sucedido, com a mesma versão aprovada pelo adversarial e sem achados. Na retomada de um envio ativo, consulte o resultado sem executar o comando novamente.
 
 ```bash

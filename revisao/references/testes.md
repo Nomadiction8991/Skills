@@ -11,8 +11,8 @@ Só o coordenador seleciona e executa os testes. Faça isso antes de delegar a e
 | Impacto | Decisão |
 |---|---|
 | `restrito` | A mudança é localizada e os grupos selecionados cobrem os fluxos atingidos. Use filtros aceitos pelo executor do projeto. |
-| `critico` | Autenticação, permissões, banco, migrações, contratos compartilhados, configuração global, dependências ou infraestrutura de testes. Rode a suíte completa. |
-| `incerto` | Faltam consumidores identificados, cobertura clara ou um filtro confiável. Rode a suíte completa. |
+| `critico` | Autenticação, permissões, banco, migrações, contratos compartilhados, configuração global, dependências ou infraestrutura de testes. Exige aprovação completa. |
+| `incerto` | Faltam consumidores identificados, cobertura clara ou um filtro confiável. Exige aprovação completa. |
 
 Exemplo de impacto restrito: mudou a edição de produtos e a tela de listagem lê o mesmo dado. Selecione os testes de edição, listagem e regressão do erro corrigido. Se a proteção alterada controla acesso, classifique como crítico.
 
@@ -25,8 +25,8 @@ python3 "<skill>/scripts/ciclo.py" git planejar --token "<token>" --impacto rest
 ```
 
 - `--ambiente` identifica o comando completo, runtime, dependências, configuração de teste e alvo executado. Use uma descrição estável sem segredos. Se algo externo pode ter mudado e você não consegue conferir, use `--refazer`. Use também se o usuário pedir nova execução.
-- `--grupo` identifica a lista ordenada de todos os filtros, arquivos e casos selecionados. Sem grupo, a escolha é completa. Não inclua o grupo no identificador de ambiente. O banco grava apenas hashes dos dois identificadores.
-- O primeiro planejamento conta como 1. Cada mudança de versão no mesmo escopo soma 1. Repetir a mesma versão ou mudar apenas o filtro não incrementa. Na quinta versão, nas seguintes até passar, e antes do Claude, o script exige a suíte completa. Qualquer aprovação completa zera a contagem.
+- `--grupo` identifica a lista ordenada de todos os filtros, arquivos e casos selecionados. Sem grupo, a escolha é completa. Não inclua o grupo no identificador de ambiente. O banco grava apenas hashes dos dois identificadores. Mantenha a mesma identificação entre etapas. Deixe de fora o nome do revisor, a etapa, a data e identificadores temporários do container.
+- O primeiro planejamento conta como 1. Cada mudança de versão no mesmo escopo soma 1. Repetir a mesma versão ou mudar apenas o filtro não incrementa. Na quinta versão, nas seguintes até passar, e antes do Claude, o script exige aprovação da suíte completa. Mudar de revisor ou entrar no Orca não justifica `--refazer`. Qualquer aprovação completa zera a contagem.
 - Leia `plano` e `testes.tipo`. Com `reutilizar`, não execute nem registre novamente. Um resultado completo cobre qualquer grupo do mesmo ambiente e versão. Um direcionado cobre apenas o mesmo grupo. Com `executar`, rode exatamente o tipo devolvido. Nunca reutilize o resultado de outro escopo.
 
 ## Prepare e restaure o ambiente na mesma chamada
