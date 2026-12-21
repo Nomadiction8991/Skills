@@ -259,7 +259,7 @@
           "evidence": ""
         },
         {
-          "text": "Executa uma vez Claude Opus com esforço medium e skill nativa /code-review medium no intervalo correto. Aguarda o resultado antes de concluir.",
+          "text": "Executa uma vez Claude Opus 5.6 com esforço low e skill nativa /code-review medium no intervalo correto. Aguarda o resultado antes de concluir.",
           "passed": false,
           "evidence": ""
         }

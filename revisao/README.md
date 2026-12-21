@@ -72,7 +72,7 @@ A revisão compara o objetivo da MR com as alterações e confere os guias aplic
 | 1. Contexto | O modelo da conversa atual | Compara o pedido com a implementação, os testes e os fluxos afetados |
 | 2. Independente | Um agente novo, sem os veredictos anteriores | Parte de telas, respostas e outros consumidores para descobrir contratos quebrados |
 | 3. Adversarial | Outro agente em contexto separado | Examina cenários como repetição, cancelamento, concorrência, falha parcial e dados antigos |
-| 4. Claude | Claude Code via Orca, Opus com esforço `medium` | Executa a skill nativa `/code-review medium` no mesmo escopo e confere trechos omitidos |
+| 4. Claude | Claude Code via Orca, Opus 5.6 com esforço `low` | Executa a skill nativa `/code-review medium` no mesmo escopo e confere trechos omitidos |
 
 As três primeiras etapas usam as escolhas da sessão. Só a última fixa modelo e esforço. Para chegar ao Claude, a versão do código precisa ser a mesma que passou na etapa adversarial.
 
