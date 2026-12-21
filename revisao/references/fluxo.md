@@ -1,6 +1,6 @@
 # Fluxo da revisão — fonte única
 
-Leia `ciclo.md`. Após identificar escopo e tarefa em 1–2, antes de encerrar por diff vazio ou iniciar a análise, abra o ciclo e resolva qualquer dispatch pendente conforme `orca.md`. Em uma nova rodada, o coordenador executa 1–4 em cada chamada, escolhe o revisor da etapa e aplica 6–10 uma vez. Abra o ciclo uma única vez por pedido. Um evento do Orca só permite recuperar o trabalho já iniciado.
+Leia `ciclo.md`. Após identificar escopo e tarefa em 1–2, antes de encerrar por diff vazio ou iniciar a análise, abra o ciclo e resolva qualquer dispatch pendente conforme `orca.md`. Em uma nova rodada, o coordenador executa 1–4 em cada chamada (preparação comum a todas as etapas), escolhe o revisor da etapa e aplica 6–10 uma vez. Abra o ciclo uma única vez por pedido. Um evento do Orca só permite recuperar o trabalho já iniciado.
 
 ## 1. Capturar o diff
 
@@ -42,7 +42,7 @@ Siga `testes.md`. O coordenador usa o Graphify e o código para selecionar os te
 
 ## 5. Revisar e pesquisar
 
-Na etapa contexto, execute os itens abaixo. Nas etapas independente e adversarial, delegue conforme `ciclo.md`. Na final, siga `orca.md`. Some os achados do passo 4. Reconfira as pendências anteriores no código atual e confira as evidências antes de validar.
+Use a etapa retornada por `abrir`. Só em contexto faça pessoalmente a revisão dos itens abaixo. Nas etapas independente e adversarial, delegue conforme `ciclo.md`. Na final, siga `orca.md`. Some os achados do passo 4. Reconfira as pendências anteriores no código atual e confira as evidências antes de validar.
 
 1. Siga `roteiro.md` por fluxo. Em cada lote, confira os itens aplicáveis de `checklist.md`, com busca global onde o item pede. Se faltou evidência, aplique `lote.md` especificamente à lacuna antes de encerrar. Ao final, confira a cobertura do checklist inteiro e converta as suspeitas em achados no formato de lá.
 2. Junte as dúvidas que surgirem e verifique no código e em fontes primárias quando necessário. Registre a prova ou motivo do descarte. Decisão interna fica fora do relatório. Uma lacuna técnica que impeça a verificação mantém a etapa pendente.

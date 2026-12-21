@@ -12,9 +12,14 @@ python3 "<skill>/scripts/ciclo.py" auto planejar --base "<pai>" --token "<token>
 ```
 
 - Use `auto <ação> --base <pai>`, `git <ação>`, `branch <ação> --base <ref>` ou `ponto <ação> --base <ref>`. Repita os mesmos parâmetros em cada ação. Acrescente `--tarefa <id>` com identificador estável de MR ou ticket quando conhecido. Sem identificador, uma tarefa por branch e modo. Pedido de reinício ou nova tarefa no mesmo escopo → `reiniciar` após resolver trabalho ativo.
+- Mantenha o mesmo identificador entre chamadas, inclusive quando a integração falhar. Se já usou o chamado, conserve-o ao descobrir a MR. Se o ciclo começou sem identificador e confirmou que a MR ou o chamado pertence à mesma tarefa, use, por exemplo, `auto abrir --base "<pai>" --tarefa "!168" --retomar-sem-tarefa`. O script move o registro sem identificador se o destino ainda não existir e aplica as regras de mudança de versão. Nas ações seguintes mantenha apenas `--tarefa "!168"` e o mesmo escopo. Nunca use essa opção para uma tarefa nova ou incerta.
 - Faça `abrir` após identificar a tarefa e antes de iniciar testes ou revisores. Em `abrir` leia `etapa`, `dispatch`, `versao` e `token`. As respostas de `limpo` e `achado` encerram a chamada com `parar=true`, sem token. `proxima` é apenas informativa. Não execute `abrir` de novo nesta chamada. Toda ação exceto abrir exige `--token` da última resposta do próprio coordenador. Nunca use um token novo para aprovar resultado antigo.
 - O script separa worktree, branch, modo, referência, SHA da base e tarefa. Em HEAD destacado cada commit é outro escopo. Guarda só metadados em `$XDG_STATE_HOME/revisao` (padrão `~/.local/state/revisao`). Outra sessão com o mesmo usuário e armazenamento pode retomar. Reconfira achados anteriores quando disponíveis, sem enviá-los aos revisores.
 - Se Python 3.9+, SQLite ou armazenamento externo não estiverem disponíveis, use a mesma tabela em memória e avise da limitação. Sem histórico confiável, comece em contexto. Confira trabalhos ativos no Orca antes de qualquer envio. Erro de versão, conflito, estado corrompido ou dúvida sobre dispatch → pendência, nunca contorne com memória.
+
+## Se a etapa divergir do último recibo
+
+Compare a etapa aberta com a próxima indicada no último recibo disponível. Se voltou a contexto, confira escopo, tarefa, versão e armazenamento. Informe o motivo conhecido ou a limitação. Nunca suponha que uma pergunta autorizou reinício. Se a etapa salva avançou apesar de uma omissão comprovada no contexto, complete as verificações que faltaram antes de delegar. Se aparecer um problema, aplique a regra de achados antes da delegação. Se a lacuna persistir, mantenha a etapa pendente. Se foi sanada sem achados, siga a etapa aberta no mesmo pedido.
 
 ## Antes de chamar qualquer revisor
 
@@ -55,5 +60,5 @@ A resposta de `abrir` inclui `pendencias`. Guarde apenas camada, caminho relativ
 
 1. Confira versão e cobertura. Rejeite resultado vazio, parcial, de outro escopo ou sem prova. Se faltou acesso, houve erro ou interrupção, mantenha a etapa e avise `Revisão incompleta — <etapa e motivo>.` Entregue só achados válidos. Testes indisponíveis e pedido ausente seguem os avisos de `saida.md`.
 2. Sobrou qualquer achado, inclusive menor ou já comentado → ação `achado`, entregue e pare. A próxima chamada repete essa etapa com análise nova.
-3. Zero problemas confirmados, sem pendências e com cobertura completa → ação `limpo`. Com `proxima`, entregue o aviso de etapa concluída de `saida.md` e pare. Com `etapa=concluido`, entregue a mensagem final de ausência de achados e encerre o ciclo.
+3. Zero problemas confirmados, sem pendências e com cobertura completa → ação `limpo --cobertura-completa <etapa>` com a etapa de `abrir`. Antes de confirmar, confira o inventário, as consultas de MR, chamado e memória ou limitações registradas, o plano de testes, as evidências de roteiro, checklist e lote e o formato de `saida.md`. Só anuncie conclusão após receber `parar=true`. Com `proxima`, entregue o aviso de etapa concluída de `saida.md` e pare. Com `etapa=concluido`, entregue a mensagem final de ausência de achados e encerre o ciclo.
 4. Mesmo sem persistência, encerre após uma etapa. Para resultados do Orca inclua `--dispatch <id>` em achado ou limpo. Em erro do script pare sem avançar. Nunca repita a mesma etapa automaticamente.

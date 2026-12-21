@@ -22,6 +22,8 @@ Para `/revisao memoria` siga apenas `references/memoria.md` para consultar ou ad
 | Apenas commits da branch | `branch` — do ancestral comum até HEAD |
 | SHA, tag ou `HEAD~N` | `ponto` — comparação desse ponto com HEAD |
 
+**A etapa vem de `ciclo.py abrir` em cada pedido.** Se retornar `independente`, prepare o pedido do agente novo mesmo que a conversa anterior sugira refazer o contexto. Se a etapa anterior ficou incompleta, siga a recuperação de `references/ciclo.md`. Perguntas sobre o resultado ou o andamento não iniciam uma revisão.
+
 Leia apenas as referências da etapa ativa. Deixe `orca.md` para quando precisar do Orca, `validador.md` para achados graves e `saida.md` para a entrega. Só o coordenador controla `references/ciclo.md`. Retome a etapa salva. Qualquer achado confirmado, mesmo menor ou já comentado, encerra a rodada. Não antecipe chamadas. Só envie ao Claude a mesma versão que saiu limpa da revisão adversarial. Se a etapa sair limpa, registre o resultado e informe a próxima etapa sem executá-la.
 
-No passo 4, siga `references/testes.md` para selecionar ou reutilizar testes por impacto. A cada etapa, revise um fluxo por vez com `references/roteiro.md`. Antes de encerrar, confira se as evidências respondem às perguntas de `references/lote.md`. Uma revisão parcial nunca equivale a uma rodada limpa.
+No passo 4, siga `references/testes.md` para selecionar ou reutilizar testes por impacto. A cada etapa, revise um fluxo por vez com `references/roteiro.md`. Antes de encerrar, confira se as evidências respondem às perguntas de `references/lote.md`. Antes de declarar a etapa limpa, confirme a cobertura com `limpo --cobertura-completa <etapa>` e confira o recibo. Uma revisão parcial nunca equivale a uma rodada limpa.

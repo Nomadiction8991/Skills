@@ -162,6 +162,7 @@ As sínteses guardam referências e evidências curtas. Evite incluir código, c
 ## Retomada
 
 - **Fechou a sessão?** Abra o mesmo worktree com o mesmo usuário, armazenamento e escopo. Peça `/revisao` novamente. Se mudou de modo ou de base, a skill pode abrir outro ciclo.
+- **A MR só apareceu depois?** A skill pode vincular o ciclo sem identificador à mesma tarefa e retomar a etapa salva. Se a MR já tiver ciclo próprio, ele prevalece. Uma pergunta sobre o resultado não reinicia a revisão.
 - **O código mudou durante a análise?** O resultado antigo perde a validade. Repita a revisão com a versão atual.
 - **O Orca já está trabalhando?** Aguarde o resultado. Em outra chamada, a skill procura o trabalho anterior antes de enviar qualquer novo pedido.
 - **Faltou um agente ou o Claude?** A etapa fica pendente. Confira a delegação, o acesso ao Orca e a disponibilidade da skill nativa no Claude Code.

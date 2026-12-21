@@ -54,8 +54,10 @@ def identidade(modo, base, tarefa):
             else:
                 raise ValueError("Arquivo novo não suportado")
             versao.update(b"\0")
-    partes = (os.fsencode(raiz), branch, modo.encode(), base.encode(), origem, tarefa.encode())
-    return hashlib.sha256(b"\0".join(partes)).hexdigest(), versao.hexdigest()
+    partes = (os.fsencode(raiz), branch, modo.encode(), base.encode(), origem)
+    prefixo = b"\0".join(partes) + b"\0"
+    return (hashlib.sha256(prefixo + tarefa.encode()).hexdigest(),
+            hashlib.sha256(prefixo).hexdigest(), versao.hexdigest())
 
 
 def reconciliar(estado, args):
@@ -118,7 +120,9 @@ def exigir_testes(estado, versao):
 
 
 def executar(args):
-    chave, versao = identidade(args.modo, args.base, args.tarefa)
+    if args.retomar_sem_tarefa and (args.acao != "abrir" or not args.tarefa.strip()):
+        raise ValueError("Use --retomar-sem-tarefa apenas em abrir com --tarefa")
+    chave, sem_tarefa, versao = identidade(args.modo, args.base, args.tarefa)
     pasta = (Path(os.getenv("XDG_STATE_HOME") or Path.home() / ".local/state") / "revisao").resolve()
     if Path.cwd() in (pasta, *pasta.parents):
         raise ValueError("Estado precisa ficar fora do projeto")
@@ -127,6 +131,9 @@ def executar(args):
     with sqlite3.connect(pasta / "ciclos.sqlite3") as db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS ciclos (chave TEXT PRIMARY KEY, dados TEXT)")
+        if args.retomar_sem_tarefa:
+            # Mova o registro uma vez. Se o destino existe, preserve os dois ciclos.
+            db.execute("UPDATE OR IGNORE ciclos SET chave=? WHERE chave=?", (chave, sem_tarefa))
         linha = db.execute("SELECT dados FROM ciclos WHERE chave=?", (chave,)).fetchone()
         estado = json.loads(linha[0]) if linha else dict(etapa="contexto", dispatch=None)
         estado.setdefault("pendencias", [])
@@ -186,6 +193,8 @@ def executar(args):
         elif acao in ("limpo", "achado"):
             if bool(args.dispatch) != bool(ativo) or (etapa == "claude" and acao == "limpo" and not ativo):
                 raise ValueError("Resultado sem dispatch correspondente")
+            if acao == "limpo" and args.cobertura_completa != etapa:
+                raise ValueError(f"Confirme a cobertura da etapa com --cobertura-completa {etapa}")
             reconciliar(estado, args)
             estado["dispatch"] = None
             if acao == "limpo":
@@ -220,6 +229,8 @@ if __name__ == "__main__":
     cli.add_argument("--refazer", action="store_true")
     cli.add_argument("--base", default="")
     cli.add_argument("--tarefa", default="")
+    cli.add_argument("--retomar-sem-tarefa", action="store_true")
+    cli.add_argument("--cobertura-completa", choices=ETAPAS)
     cli.add_argument("--token")
     cli.add_argument("--dispatch")
     cli.add_argument("--revisor", choices=ETAPAS[1:])

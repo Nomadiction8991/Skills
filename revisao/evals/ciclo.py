@@ -33,8 +33,10 @@ class Ciclo(unittest.TestCase):
         self.git("-c", "user.name=Teste", "-c", "user.email=t@example.org",
                  "commit", "--no-gpg-sign", "-qm", "teste")
 
-    def chamar(self, acao="abrir", anterior=None, *opcoes, modo="git", erro=False):
+    def chamar(self, acao="abrir", anterior=None, *opcoes, modo="git", erro=False, confirmar=True):
         cmd = [sys.executable, str(SCRIPT), modo, acao, *opcoes]
+        if acao == "limpo" and anterior and confirmar:
+            cmd += ["--cobertura-completa", anterior["etapa"]]
         if anterior:
             cmd += ["--token", anterior["token"]]
         proc = subprocess.run(cmd, cwd=self.repo, env=self.env, capture_output=True, text=True)
@@ -374,6 +376,36 @@ class Ciclo(unittest.TestCase):
             atual = self.chamar()
             self.assertEqual(atual["etapa"], "contexto")
         self.assertEqual(self.chamar("reiniciar", atual)["etapa"], "contexto")
+
+    def test_mr_descoberta_na_segunda_chamada(self):
+        base = ("--base", "refs/heads/main")
+        mr = (*base, "--tarefa", "!168")
+        atual = self.chamar("abrir", None, *base, modo="auto")
+        pronto = self.com_testes(atual, *base, modo="auto")
+        self.chamar("limpo", pronto, *base, modo="auto", confirmar=False, erro=True)
+        self.chamar("limpo", pronto, *base, "--cobertura-completa", "independente",
+                    modo="auto", confirmar=False, erro=True)
+        self.chamar("limpo", pronto, *base, modo="auto")
+        nova = self.chamar("abrir", None, *mr, "--retomar-sem-tarefa", modo="auto")
+        self.assertEqual(nova["etapa"], "independente")
+        self.assertEqual(nova, self.chamar("abrir", None, *mr, modo="auto"))
+        self.assertEqual(self.com_testes(nova, *mr, modo="auto")["plano"], "reutilizar")
+        outra = self.chamar("abrir", None, *base, "--tarefa", "!169",
+                            "--retomar-sem-tarefa", modo="auto")
+        self.assertEqual(outra["etapa"], "contexto")
+
+    def test_mr_nao_herda_aprovacao_de_outra_versao(self):
+        self.chamar("limpo", self.com_testes(self.chamar()))
+        self.arquivo.write_text("outra versão")
+        nova = self.chamar("abrir", None, "--tarefa", "!168", "--retomar-sem-tarefa")
+        self.assertEqual(nova["etapa"], "contexto")
+
+    def test_vinculo_nao_substitui_ciclo_da_mr(self):
+        mr = self.chamar("abrir", None, "--tarefa", "!168")
+        self.chamar("limpo", self.com_testes(self.chamar()))
+        nova = self.chamar("abrir", None, "--tarefa", "!168", "--retomar-sem-tarefa")
+        self.assertEqual(nova, mr)
+        self.assertEqual(self.chamar()["etapa"], "independente")
 
     def test_escopos(self):
         self.commit()
