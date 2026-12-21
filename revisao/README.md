@@ -126,7 +126,7 @@ Onde: cancelamento do pedido
 |---|---|
 | `Etapa de contexto concluída sem achados.` | A etapa terminou. Use o mesmo comando de revisão para executar a próxima. |
 | `Nenhum achado.` | O ciclo terminou sem problemas confirmados. Confira também os avisos sobre testes ou requisitos indisponíveis. |
-| `Nenhum achado novo. Ainda há problemas em aberto na revisão anterior.` | O problema continua válido em uma discussão aberta. A rodada parou sem duplicar o comentário. |
+| `(ainda pendente)` | A revisão confirmou novamente o problema e mostra o diagnóstico completo, mesmo sem achados novos. |
 | `Revisão pendente` | Há um trabalho do Orca a acompanhar. A retomada consulta o envio existente. |
 | `Revisão incompleta` | Faltou cobertura, houve falha ou a versão mudou durante a análise. Resolva o motivo indicado e repita o pedido. |
 

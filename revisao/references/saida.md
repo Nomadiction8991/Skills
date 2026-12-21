@@ -4,12 +4,18 @@ Objetivo: entregar só os achados, em linguagem que qualquer leigo entende, dent
 
 ## Regras gerais
 
-- **Só achados.** Nada de cabeçalho, veredicto, resumo, pontos positivos, perguntas para o time, comentários anteriores ou pacote de correção. As exceções estão em "Avisos".
+- **Só achados.** Nada de cabeçalho, veredicto, resumo, pontos positivos, perguntas para o time, transcrições de comentários ou pacote de correção. As exceções estão em "Avisos".
 - **Tudo dentro de um bloco ` ```markdown `.** O bloco mostra cor e separa o relatório da conversa.
 - **Quebra de linha manual.** Cada linha tem no máximo cerca de 70 caracteres, quebrada entre palavras. O bloco não quebra sozinho; linha longa some à direita.
 - **Linguagem simples e resumida.** Escreva para quem não conhece o código: o que acontece, com palavras do dia a dia. Título, explicação e "Como corrigir" não levam nome de função, variável, endpoint, formato de dados, SHA ou número de linha.
 - **Nome de sistema e de canal:** use os termos que os guias do repo usam (`AGENTS.md`, `CLAUDE.md`, `README.md`). Sem termo no guia, descreva pelo papel, sem sigla.
 - **Único lugar com caminho e linha:** `Onde`.
+
+## Achados anteriores
+
+Em toda rodada, mostre cada problema anterior confirmado no código atual, mesmo quando for o único achado ou todos os testes tiverem passado. Acrescente `(ainda pendente)` antes do travessão no título. Use o formato completo abaixo, com severidade, impacto, como corrigir e localização atual. Se ocorrer só nas alterações preparadas, indique isso em `Onde`.
+
+Liste os pendentes junto dos novos, uma vez por causa, em ordem de severidade. Não substitua os detalhes por um aviso genérico. Omita os resolvidos e refutados.
 
 ## Formato do achado
 
@@ -56,7 +62,7 @@ Adapte à etapa e repita o comando com o mesmo escopo. Não declare o ciclo conc
 
 ## Sem achados
 
-Só após concluir o ciclo sem pendências, use `Nenhum achado.` dentro do bloco. Se os únicos problemas confirmados já constarem em discussões abertas, interrompa a rodada e use `Nenhum achado novo. Ainda há problemas em aberto na revisão anterior.`
+Só após concluir o ciclo sem pendências, use `Nenhum achado.` dentro do bloco.
 
 ## Regras
 

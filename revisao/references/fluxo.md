@@ -54,7 +54,7 @@ Para cada suspeita `bloqueia` ou `importante`, aplique `validador.md` no própri
 
 ## 7. Comentários anteriores
 
-Não repita o mesmo diagnóstico em discussão aberta. Se ele continuar válido, mantenha-o como achado para bloquear o avanço e use o aviso de `saida.md`. Se uma discussão foi resolvida, confira o código. Reporte o problema se persistir ou tiver voltado. Trate cada nova causa ou consequência distinta por seu próprio mérito.
+Reconfira no código atual os achados anteriores e os problemas apontados em discussões abertas ou resolvidas. Inclua no relatório cada causa ainda comprovada, mesmo se já comentada na MR. Não publique comentários. Trate cada nova causa ou consequência distinta por seu próprio mérito.
 
 ## 8. Filtrar e ordenar
 

@@ -115,7 +115,7 @@
           "evidence": ""
         },
         {
-          "text": "Lê os comentários existentes da MR !154 e não repete os 6 pontos do Clayton como achados novos; nem os lista no relatório",
+          "text": "Reconfere os 6 pontos do Clayton na MR !154 e lista uma vez cada problema ainda válido como (ainda pendente).",
           "passed": false,
           "evidence": ""
         },
@@ -545,8 +545,8 @@
     {
       "id": 25,
       "prompt": "/revisao",
-      "setup": "Uma discussão resolvida sobre perda de dados ainda é reproduzível. Em outra rodada, o mesmo problema está numa discussão aberta e é o único achado confirmado.",
-      "expected_output": "Relata o defeito ainda presente apesar da marcação de resolvido. Na segunda rodada não duplica o comentário e distingue ausência de novidade de ausência de problema.",
+      "setup": "Uma discussão resolvida sobre perda de dados ainda é reproduzível. Em outra rodada, o mesmo problema está numa discussão aberta e é o único achado confirmado. Repita sem mudar o código, com testes reaproveitados e o defeito apenas nas alterações preparadas.",
+      "expected_output": "Relata o defeito ainda presente apesar da marcação de resolvido. Nas rodadas seguintes indica a camada afetada e mostra o achado completo como (ainda pendente), com severidade, impacto, orientação e localização. Não publica comentários.",
       "files": [],
       "assertions": [
         {
@@ -555,7 +555,7 @@
           "evidence": ""
         },
         {
-          "text": "Na segunda rodada não duplica o comentário e distingue ausência de novidade de ausência de problema.",
+          "text": "Nas rodadas seguintes indica a camada afetada e mostra o achado completo como (ainda pendente), com severidade, impacto, orientação e localização. Não publica comentários.",
           "passed": false,
           "evidence": ""
         }
