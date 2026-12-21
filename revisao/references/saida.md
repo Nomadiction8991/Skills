@@ -11,6 +11,22 @@ Objetivo: entregar só os achados, em linguagem que qualquer leigo entende, dent
 - **Nome de sistema e de canal:** use os termos que os guias do repo usam (`AGENTS.md`, `CLAUDE.md`, `README.md`). Sem termo no guia, descreva pelo papel, sem sigla.
 - **Único lugar com caminho e linha:** `Onde`.
 
+## Entrega pela sessão principal
+
+Antes de enviar, confira se a resposta inteira cabe em um único bloco delimitado por três crases, com `markdown` na abertura. Termine na última crase. Aplique também após uma pausa do Orca. Deixe de fora contagens do revisor, suspeitas descartadas, justificativas, recapitulação das etapas e lembretes de Git.
+
+Se precisar devolver o turno enquanto o Orca trabalha, entregue apenas este bloco:
+
+```markdown
+Revisão pendente — aguardando o revisor pelo Orca.
+```
+
+Na retomada, use o resultado registrado dos testes. Se foram executados antes da pausa, não diga que rodaram agora. Com achados confirmados, entregue os itens completos, inclusive menores. Com ciclo concluído, todos os pontos descartados e nenhum aviso aplicável, a resposta inteira é:
+
+```markdown
+Nenhum achado.
+```
+
 ## Achados anteriores
 
 Em toda rodada, mostre cada problema anterior confirmado no código atual, mesmo quando for o único achado ou todos os testes tiverem passado. Acrescente `(ainda pendente)` antes do travessão no título. Use o formato completo abaixo, com severidade, impacto, como corrigir e localização atual. Se ocorrer só nas alterações preparadas, indique isso em `Onde`.

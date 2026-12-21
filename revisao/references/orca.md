@@ -21,5 +21,11 @@ orca orchestration worker-start --environment local --worktree current --agent c
 - **git** omite o alvo (`/code-review medium`). Confira staged, unstaged e novos não ignorados, mesmo quando só há novos.
 - **branch/ponto** passa o intervalo resolvido `<base>...<HEAD>` após `medium`. Verifique que o retorno corresponde à comparação pedida. Descarte conclusões sobre mudanças locais fora dela.
 - Não envie conclusões anteriores. Não use plugin homônimo, `--fix`, `--post` ou `--comment`. O esforço do worker e o argumento da skill são independentes.
-- Guarde o dispatch do recibo e siga `next`. Se o Orca exigir devolver o turno, avise `Revisão pendente — aguardando o revisor pelo Orca.` Ao receber o evento, reabra o ciclo, confira o inventário, os testes e o resultado da etapa antes do passo 6. Só aceite o resultado completo do dispatch esperado, uma vez e na versão correta.
+- Guarde o dispatch do recibo e siga `next`. Se o Orca exigir devolver o turno, entregue o aviso de espera de `saida.md` e pare.
 - Nova chamada com dispatch pendente → consulte `orca orchestration worker-show --environment local --dispatch <id>` antes de iniciar qualquer trabalho. Se ativo, aguarde sem duplicar. Se já terminou, recupere o resultado. Ignore eventos obsoletos. Em falha siga a recuperação indicada pelo Orca, sem relançar automaticamente. Aplique a regra de pendência de `ciclo.md`.
+
+## Retorno à sessão principal
+
+1. Ao receber um evento de conclusão, reabra o ciclo no mesmo escopo. Se já recuperou o resultado em uma chamada de revisão, use a abertura dessa chamada. Confira o dispatch, a versão, o inventário e os testes registrados. Aceite o resultado uma única vez.
+2. Recupere o relatório completo pelo Orca. A notificação pode trazer só contagens. Se faltarem detalhes para validar os pontos ou a cobertura, siga a regra de revisão incompleta. Não conclua pela ausência de bloqueios.
+3. O coordenador retoma `fluxo.md` no passo 6 e segue até o 10. Valide inclusive os itens menores do Opus. Guarde internamente as justificativas de descarte. Após registrar o resultado, releia `saida.md` e escreva o relatório da sessão principal do zero, sem reproduzir a notificação ou a resposta do revisor.

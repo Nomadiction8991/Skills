@@ -66,7 +66,7 @@ Releia as divergências observadas que ficaram de fora. Procure evidência indep
 
 ## 10. Entregar
 
-Formato em `saida.md`.
+O coordenador relê `saida.md` e monta a resposta com os avisos aplicáveis, os achados validados e o estado confirmado do ciclo. Aplique o mesmo formato quando a entrega ocorrer em outro turno após o retorno de um agente.
 
 ## Limites da revisão
 

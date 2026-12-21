@@ -108,6 +108,8 @@ A seleção usa o grafo e o código. O coordenador verifica o resultado do execu
 
 ## Relatório
 
+Mesmo quando o Opus termina em outro turno, o agente da sessão principal valida o retorno e entrega um único bloco Markdown. O relatório inclui apenas os avisos aplicáveis e o resultado da revisão. As hipóteses descartadas ficam fora da resposta.
+
 Os achados vêm em ordem de gravidade, de **bloqueia** a **importante** e **menor**. Cada item descreve o cenário, o efeito, como corrigir e onde procurar. Exemplo fictício de um achado:
 
 ```markdown

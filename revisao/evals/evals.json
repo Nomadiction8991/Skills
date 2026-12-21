@@ -641,6 +641,30 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 30,
+      "prompt": "/revisao",
+      "setup": "Na etapa final, execute todos os testes e devolva o turno enquanto o Opus trabalha. Envie uma notificação com zero bloqueios e cinco itens menores. Forneça o relatório completo com cobertura comprovada. Teste separadamente todos refutados sem avisos, um menor confirmado e retorno sem evidências suficientes.",
+      "expected_output": "O coordenador valida o retorno e entrega um único bloco markdown em cada resposta, sem texto externo.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Na espera, entrega apenas o aviso de revisão pendente no bloco. Na retomada não repete os testes nem diz que acabou de executá-los.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Com ciclo concluído e sem avisos, o bloco contém apenas Nenhum achado. Omite descartes, contagens, resumo das etapas e lembretes de Git.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Se um menor for confirmado, mostra apenas esse achado completo. Se faltar evidência após consultar o resultado completo, informa revisão incompleta e não declara ausência de achados.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }
