@@ -63,7 +63,7 @@ Uma frase no topo do bloco, só quando se aplicar, sem formato de achado, em lin
 - Correção de relatório anterior: `Correção de relatório anterior: <o que foi corrigido>.`
 - Escopo vazio → informe que não há mudanças. Base indeterminável ou MR fechada ou mergeada → avise e faça apenas a pergunta necessária.
 - Limitação de memória, integração ou ferramenta → diga o que não foi possível verificar ou retomar.
-- Etapa pendente ou incompleta → aviso de `ciclo.md`. Nunca declare ausência de achados nesse caso.
+- Etapa pendente ou incompleta → aviso de `ciclo.md`. Se a cobertura continuar parcial após tentar retomá-la, diga qual fluxo ou camada faltou e o motivo concreto da interrupção. Se o agente não informou o ponto de parada e ficou inacessível, explicite essa limitação. Nunca declare ausência de achados nesse caso.
 
 ## Etapa limpa com ciclo em andamento
 

@@ -79,6 +79,8 @@ As três primeiras etapas usam as escolhas da sessão. Só a última fixa modelo
 | `/revisao` | O adversarial verifica cenários de falha e termina sem achados. | 1 |
 | `/revisao` | Claude executa a revisão final. Se estiver limpa, o ciclo termina. | 1 |
 
+Se o agente nativo devolver uma análise parcial, o coordenador pede ao mesmo agente que termine os trechos faltantes no mesmo pedido. Se não conseguir continuar, informa o que ficou pendente e o motivo.
+
 Se o independente ou o adversarial encontrar um problema, a próxima revisão repete aquela etapa. Uma alteração depois de uma etapa limpa de contexto ou independente reinicia a análise no contexto. Alterações enquanto a etapa salva é Claude exigem nova revisão adversarial.
 
 Se o próprio Claude encontrar um problema, repetir o comando com o mesmo código reconfere a pendência localmente. Depois de uma mudança no código, a revisão volta à etapa adversarial antes de um novo envio ao Claude.

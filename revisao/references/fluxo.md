@@ -42,7 +42,7 @@ Siga `testes.md`. O coordenador usa o Graphify e o código para selecionar os te
 
 ## 5. Revisar e pesquisar
 
-Use a etapa retornada por `abrir`. Só em contexto faça pessoalmente a revisão dos itens abaixo. Nas etapas independente e adversarial, delegue conforme `ciclo.md`. Na final, siga `orca.md`. Some os achados do passo 4. Reconfira as pendências anteriores no código atual e confira as evidências antes de validar.
+Use a etapa retornada por `abrir`. Só em contexto faça pessoalmente a revisão dos itens abaixo. Nas etapas independente e adversarial, delegue conforme `ciclo.md`. Na final, siga `orca.md`. Antes do passo 6, se a resposta nativa for parcial, aplique a continuação de `ciclo.md` no mesmo pedido. Some os achados do passo 4. Reconfira as pendências anteriores no código atual e confira as evidências antes de validar.
 
 1. Siga `roteiro.md` por fluxo. Em cada lote, confira os itens aplicáveis de `checklist.md`, com busca global onde o item pede. Se faltou evidência, aplique `lote.md` especificamente à lacuna antes de encerrar. Ao final, confira a cobertura do checklist inteiro e converta as suspeitas em achados no formato de lá.
 2. Junte as dúvidas que surgirem e verifique no código e em fontes primárias quando necessário. Registre a prova ou motivo do descarte. Decisão interna fica fora do relatório. Uma lacuna técnica que impeça a verificação mantém a etapa pendente.

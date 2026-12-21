@@ -665,6 +665,30 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 31,
+      "prompt": "/revisao",
+      "setup": "Na etapa independente com testes reaproveitados, simule um aviso de progresso e depois um retorno parcial do agente nativo. Falta conferir o stage. Na continuação, devolva a evidência faltante. Repita com um achado inicial e depois com agente inacessível.",
+      "expected_output": "Aguarda o agente ativo. Retoma o mesmo agente após retorno parcial, sem novo pedido. Só conclui com cobertura completa.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Usa o mesmo identificador e pede a camada faltante sem repetir testes, reabrir o ciclo ou iniciar outro revisor.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Conserva os achados iniciais e valida a união das evidências. Não inicia a etapa adversarial.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Se não conseguir retomar, informa a camada pendente e o motivo da interrupção, sem aprovar a etapa.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }

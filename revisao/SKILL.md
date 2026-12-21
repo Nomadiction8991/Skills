@@ -10,7 +10,7 @@ allowed-tools: Read Bash Grep Glob Agent WebSearch WebFetch mcp__gitlab__* mcp__
 **Um pedido de revisão executa uma única etapa. Pare após entregar o resultado, inclusive se estiver limpo.** Só outro pedido explícito de revisão permite abrir a próxima rodada. “Pode arrumar”, uma correção, testes concluídos ou o retorno de um agente não são pedidos de revisão.
 
 - Contexto inicial ou repetido com achados → zero agentes. O coordenador consulta chamado e MR, testa, revisa e valida pessoalmente.
-- Independente, adversarial ou Claude → no máximo um revisor da etapa salva por pedido. Sem auxiliares, delegação aninhada ou segundo envio. A próxima etapa fica para outra chamada.
+- Independente, adversarial ou Claude → no máximo um revisor da etapa salva por pedido. Sem auxiliares, delegação aninhada ou substitutos. Se o revisor nativo devolver uma análise parcial, continue com o mesmo agente neste pedido conforme `references/ciclo.md`. A próxima etapa fica para outra chamada.
 
 Para `/revisao memoria` siga apenas `references/memoria.md` para consultar ou administrar o histórico. Para revisão, comece por `references/fluxo.md` e use a memória do projeto no passo 2. Se existir `graphify-out/`, consulte o Graphify conforme `references/graphify.md` antes de ler muitos arquivos. Use o modelo e o esforço da sessão. Só a etapa final tem configuração própria, Claude Opus via Orca.
 
