@@ -42,6 +42,17 @@ Uma frase no topo do bloco, só quando se aplicar, sem formato de achado, em lin
 - Limitação de memória, integração ou ferramenta → diga o que não foi possível verificar ou retomar.
 - Etapa pendente ou incompleta → aviso de `ciclo.md`. Nunca declare ausência de achados nesse caso.
 
+## Etapa limpa com ciclo em andamento
+
+Entregue no bloco, junto dos avisos aplicáveis, e pare. Exemplo para a primeira etapa:
+
+```text
+Etapa de contexto concluída sem achados.
+Para iniciar a revisão independente, peça /revisao novamente.
+```
+
+Adapte à etapa e repita o comando com o mesmo escopo. Não declare o ciclo concluído.
+
 ## Sem achados
 
 Só após concluir o ciclo sem pendências, use `Nenhum achado.` dentro do bloco. Se os únicos problemas confirmados já constarem em discussões abertas, interrompa a rodada e use `Nenhum achado novo. Ainda há problemas em aberto na revisão anterior.`

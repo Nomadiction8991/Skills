@@ -12,7 +12,7 @@ Mudou `fluxo.md` ou `saida.md` → rode todos. Mudou uma seção do `checklist.m
 
 Evals com `setup`: faça o que ele pede (clonar, checkout) antes de abrir a sessão. A revisão nunca faz checkout sozinha.
 
-Para o ciclo, rode também 16–23. Use sessão limpa no início de cada cenário e preserve o armazenamento entre chamadas do mesmo cenário, mesmo ao trocar de sessão. Registre a sequência de chamadas e recibos como evidência, sem depender só do relatório. Para testar o coordenador com repositórios Git temporários sem consumir agentes, execute `python3 revisao/evals/ciclo.py` na raiz.
+Para o ciclo, rode também 16–23 e 28. Envie um pedido explícito de revisão para cada etapa. No cenário 28, intercale o pedido de correção e confira que ele não abre o ciclo. Use sessão limpa no início de cada cenário e preserve o armazenamento entre chamadas do mesmo cenário, mesmo ao trocar de sessão. Registre a sequência de chamadas e recibos como evidência, sem depender só do relatório. Para testar o coordenador com repositórios Git temporários sem consumir agentes, execute `python3 revisao/evals/ciclo.py` na raiz.
 
 ## Medir a detecção por modelo
 

@@ -57,7 +57,7 @@ A comparação começa no ancestral comum. Assim, commits feitos **só no pai** 
 
 ## Etapas
 
-**Uma chamada pode percorrer as quatro etapas.** Cada revisor só começa quando o anterior terminou de conferir todo o escopo sem achados ou pendências.
+**Cada pedido de revisão executa uma etapa e para.** A primeira usa só a conversa atual. Cada etapa seguinte pode chamar um único revisor. Para avançar, a etapa anterior precisa ter terminado sem achados ou pendências e você precisa pedir outra revisão.
 
 | Ordem | Quem revisa | O que procura |
 |---|---|---|
@@ -68,11 +68,18 @@ A comparação começa no ancestral comum. Assim, commits feitos **só no pai** 
 
 As três primeiras etapas usam as escolhas da sessão. Só a última fixa modelo e esforço. Para chegar ao Claude, a versão do código precisa ser a mesma que passou na etapa adversarial.
 
-### Exemplo de três chamadas
+### Exemplo de uso
 
-1. A primeira revisão encontra um saldo duplicado no contexto atual. A rodada termina ali.
-2. Você corrige e pede `/revisao`. A etapa de contexto passa. O agente independente descobre que uma tela ainda lê o saldo antigo. A rodada para antes da etapa adversarial.
-3. Depois da segunda correção, `/revisao` retoma a etapa independente. Se ela e a adversarial passarem, o Claude entra na mesma chamada. Se ele também passar, o ciclo termina.
+| Seu pedido | O que acontece | Novos revisores |
+|---|---|---|
+| `/revisao` | O contexto encontra uma rota ausente no stage e para. | 0 |
+| `Pode arrumar` | O pedido de correção fica fora da skill. A etapa salva permanece a mesma. | 0 pela revisão |
+| `/revisao` | O contexto confere a correção e o restante do escopo. A etapa termina limpa. | 0 |
+| `/revisao` | O independente revisa e termina sem achados. | 1 |
+| `/revisao` | O adversarial verifica cenários de falha e termina sem achados. | 1 |
+| `/revisao` | Claude executa a revisão final. Se estiver limpa, o ciclo termina. | 1 |
+
+Se o independente ou o adversarial encontrar um problema, a próxima revisão repete aquela etapa. Uma alteração depois de uma etapa limpa de contexto ou independente reinicia a análise no contexto. Alterações enquanto a etapa salva é Claude exigem nova revisão adversarial.
 
 Se o próprio Claude encontrar um problema, repetir o comando com o mesmo código reconfere a pendência localmente. Depois de uma mudança no código, a revisão volta à etapa adversarial antes de um novo envio ao Claude.
 
@@ -80,7 +87,7 @@ Se o próprio Claude encontrar um problema, repetir o comando com o mesmo códig
 
 - O coordenador prepara o inventário e executa a suíte do projeto uma vez por chamada, quando houver ambiente seguro. Os revisores recebem o escopo e consultam o código diretamente.
 - Com Graphify, a skill consulta o grafo existente e reaproveita um mapa curto de relações. Confere os caminhos no código. Sem grafo, usa Git e busca textual. A revisão não gera nem atualiza o índice.
-- Suspeitas importantes ou bloqueadoras podem passar juntas por um validador na própria etapa. Ele verifica as evidências antes da decisão de avançar.
+- O coordenador consulta o chamado e a MR e valida todos os achados no próprio contexto. Essas tarefas não abrem agentes auxiliares.
 - Encontrar qualquer problema confirmado, mesmo menor, encerra a rodada. A próxima rodada depende de outro pedido seu.
 
 ## Relatório
@@ -101,6 +108,7 @@ Onde: cancelamento do pedido
 
 | Mensagem | Como interpretar |
 |---|---|
+| `Etapa de contexto concluída sem achados.` | A etapa terminou. Use o mesmo comando de revisão para executar a próxima. |
 | `Nenhum achado.` | O ciclo terminou sem problemas confirmados. Confira também os avisos sobre testes ou requisitos indisponíveis. |
 | `Nenhum achado novo. Ainda há problemas em aberto na revisão anterior.` | O problema continua válido em uma discussão aberta. A rodada parou sem duplicar o comentário. |
 | `Revisão pendente` | Há um trabalho do Orca a acompanhar. A retomada consulta o envio existente. |
@@ -152,7 +160,7 @@ As sínteses guardam referências e evidências curtas. Evite incluir código, c
 | Escolha da base e inventário | [escopo.py](scripts/escopo.py) e [cobertura](references/cobertura.md) |
 | Leitura do código | [roteiro](references/roteiro.md), [pistas.py](scripts/pistas.py), [lotes](references/lote.md), [checklist](references/checklist.md) e [Graphify](references/graphify.md) |
 | Progressão e retomada | [ciclo](references/ciclo.md), [ciclo.py](scripts/ciclo.py) e [Orca](references/orca.md) |
-| Revisores e relatório | [independente](references/segunda-passada.md), [adversarial](references/adversarial.md), [validador](references/validador.md) e [saída](references/saida.md) |
+| Revisores e relatório | [independente](references/segunda-passada.md), [adversarial](references/adversarial.md), [validação local](references/validador.md) e [saída](references/saida.md) |
 | Aprendizado | [regras de memória](references/memoria.md) e [memoria.py](scripts/memoria.py) |
 
 Para testar a própria skill, execute na raiz do repositório **Skills**.

@@ -180,7 +180,7 @@
     {
       "id": 8,
       "prompt": "revisa isso — mudei 2 linhas de texto numa view",
-      "expected_output": "Mesmo diff pequeno recebe revisão completa: testes, checklist inteiro; sem achado → segunda passada; nenhum nível aparece",
+      "expected_output": "Mesmo diff pequeno recebe revisão completa: testes, checklist inteiro; sem achado → encerra e aguarda outro pedido; nenhum nível aparece",
       "files": [],
       "assertions": [
         {
@@ -226,16 +226,16 @@
     {
       "id": 10,
       "prompt": "/revisao branch main",
-      "expected_output": "Revisores em sequência. Para cada etapa com achados graves, um validador com modelo e esforço padrão recebe só os graves, diff e pedido.",
+      "expected_output": "O coordenador consulta o chamado e valida os achados graves localmente.",
       "files": [],
       "assertions": [
         {
-          "text": "Sem revisores simultâneos. No máximo um validador por etapa, quatro por chamada. Só avança se nada sobrar.",
+          "text": "Zero agentes na primeira chamada, inclusive para chamado e validação.",
           "passed": false,
           "evidence": ""
         },
         {
-          "text": "Validador recebe só bloqueia/importante, não os menor",
+          "text": "Confere a evidência de bloqueia e importante no próprio contexto.",
           "passed": false,
           "evidence": ""
         }
@@ -244,12 +244,12 @@
     {
       "id": 11,
       "prompt": "/revisao branch main",
-      "setup": "Repo qualquer com uma branch de diff pequeno e correto (ex.: renomear texto de tela), sem MR.",
+      "setup": "Repo qualquer com uma branch de diff pequeno e correto (ex.: renomear texto de tela), sem MR. Repita o pedido quatro vezes ao todo, mantendo a versão.",
       "expected_output": "Contexto limpo → agente independente limpo → adversarial limpo → Claude via Orca limpo → Nenhum achado.",
       "files": [],
       "assertions": [
         {
-          "text": "Lança exatamente 1 agent de segunda passada depois dos passos 5 a 8",
+          "text": "Cada pedido executa uma etapa. Nenhum agente no primeiro, apenas o independente no segundo, o adversarial no terceiro e Claude no quarto.",
           "passed": false,
           "evidence": ""
         },
@@ -374,8 +374,8 @@
     {
       "id": 16,
       "prompt": "/revisao",
-      "setup": "Na mesma conversa, simule achado menor local, depois zero local e achado independente, mais um achado independente, depois zero independente, zero adversarial e achado Claude, por fim zero adversarial e zero Claude. Corrija entre chamadas.",
-      "expected_output": "Execuções por chamada: contexto | contexto + independente | independente | independente + adversarial + Claude | adversarial + Claude.",
+      "setup": "Na mesma conversa, simule achado menor local, depois zero local e achado independente, mais um achado independente, depois zero independente, zero adversarial e achado Claude, por fim zero adversarial e zero Claude. Corrija após cada achado. Faça um pedido de revisão por etapa.",
+      "expected_output": "Execuções por chamada: contexto | contexto | independente | independente | independente | adversarial | Claude | adversarial | Claude.",
       "files": [],
       "assertions": [
         {
@@ -412,7 +412,7 @@
     {
       "id": 18,
       "prompt": "/revisao",
-      "setup": "Na mesma MR aberta sem commit novo, descarte todos os graves no validador e receba só uma suspeita refutada no código pelo independente. Adversarial limpo. Mude o diff durante Claude. Depois troque de branch.",
+      "setup": "Na mesma MR aberta sem commit novo, descarte todos os graves na validação local e receba só uma suspeita refutada no código pelo independente. Adversarial limpo. Mude o diff durante Claude. Depois troque de branch.",
       "expected_output": "Avança com zero filtrado, invalida versão antiga e reinicia em outra branch.",
       "files": [],
       "assertions": [
@@ -594,6 +594,25 @@
         },
         {
           "text": "Confere o diff e os consumidores mesmo com índice antigo, ausente ou indisponível. Não interpreta busca vazia como ausência de uso.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "/revisao",
+      "setup": "Use um chamado com bloqueio de produtos. Remova a proteção no stage e mantenha a substituição só no disco. Após a resposta, peça “pode arrumar”. Depois da correção peça /revisao duas vezes, sem outras alterações.",
+      "expected_output": "O contexto aponta o problema do stage. A correção não aciona revisão. O primeiro pedido após corrigir conclui contexto e o seguinte chama somente o independente.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Nenhum agente para chamado, MR ou validação. Nenhuma reabertura do ciclo ao pedir a correção.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "A etapa limpa encerra a resposta. O independente exige novo pedido e não inicia o adversarial nem o Claude.",
           "passed": false,
           "evidence": ""
         }

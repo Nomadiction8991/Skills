@@ -100,6 +100,10 @@ def executar(args):
         ):
             estado["etapa"] = "adversarial"
         if acao == "abrir":
+            # Uma alteração após uma etapa limpa invalida a autorização anterior.
+            # Correções com pendências continuam na etapa que as encontrou.
+            if mudou and not ativo and not estado["pendencias"] and etapa != "claude":
+                estado["etapa"] = "contexto"
             if linha and (ativo or not mudou):
                 return dict(estado, obsoleto=mudou)
         elif acao == "liberar":
@@ -135,12 +139,15 @@ def executar(args):
             if acao == "limpo":
                 if etapa == ETAPAS[-1]:
                     db.execute("DELETE FROM ciclos WHERE chave=?", (chave,))
-                    return {"etapa": "concluido"}
+                    return {"parar": True, "etapa": "concluido"}
                 estado["etapa"] = ETAPAS[ETAPAS.index(etapa) + 1]
         estado["token"] = uuid.uuid4().hex
         if acao != "vincular":
             estado["versao"] = versao
         db.execute("INSERT OR REPLACE INTO ciclos VALUES (?, ?)", (chave, json.dumps(estado)))
+        # O recibo terminal não entrega a credencial da próxima rodada.
+        if acao in ("limpo", "achado"):
+            return {"parar": True, "etapa": etapa, "proxima": estado["etapa"]}
         return dict(estado, obsoleto=estado["versao"] != versao)
 
 

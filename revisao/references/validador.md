@@ -1,6 +1,6 @@
-# Validador — confirma ou descarta achados
+# Validação local pelo coordenador
 
-Você recebe a lista de achados `bloqueia`/`importante` de uma revisão, o diff e acesso ao repo e à internet. Somente leitura. Confira **cada achado separadamente** — não aprove ou descarte em bloco.
+Aplique esta lista no próprio contexto para achados `bloqueia` e `importante`. Não delegue. Somente leitura. Confira **cada achado separadamente** — não aprove ou descarte em bloco.
 
 Use o mapa de símbolos recebido para localizar o fluxo. Para investigar uma ligação ausente, use `graphify.md` se houver grafo local.
 
@@ -13,7 +13,7 @@ Para cada achado:
 5. Se cita chamadores, confira a lista.
 6. Dúvida técnica, legal ou de mercado → pesquise (repo, doc oficial, internet) e cite a fonte.
 
-Responda, um bloco por achado:
+Registre internamente uma decisão por achado.
 
 ```
 Achado: <título>

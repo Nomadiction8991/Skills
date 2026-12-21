@@ -1,6 +1,6 @@
 # Fluxo da revisão — fonte única
 
-Leia `ciclo.md`. Após identificar escopo e tarefa em 1–2, antes de encerrar por diff vazio ou iniciar a análise, abra o ciclo e resolva qualquer dispatch pendente conforme `orca.md`. Em uma nova rodada, o coordenador executa 1–4 em cada chamada, escolhe o revisor da etapa e aplica 6–9 a cada resultado. Nunca rode revisores em paralelo.
+Leia `ciclo.md`. Após identificar escopo e tarefa em 1–2, antes de encerrar por diff vazio ou iniciar a análise, abra o ciclo e resolva qualquer dispatch pendente conforme `orca.md`. Em uma nova rodada, o coordenador executa 1–4 em cada chamada, escolhe o revisor da etapa e aplica 6–10 uma vez. Abra o ciclo uma única vez por pedido. Um evento do Orca só permite recuperar o trabalho já iniciado.
 
 ## 1. Capturar o diff
 
@@ -25,7 +25,7 @@ Primeiro liste caminhos, commits e símbolos alterados. Com `graphify-out/`, use
 
 ## 2. Contexto da MR ou PR
 
-Use a skill `mr` ou a integração disponível em leitura. Confira pedido e discussões gerais e de linha, inclusive resolvidas. Se a MR estiver fechada ou mergeada, avise e pergunte se continua. Rascunho ou nova chamada sem commit novo segue normalmente. Sem acesso, informe a limitação e prossiga com os dados locais.
+O coordenador consulta diretamente a MR e o chamado em leitura, sem delegar. Use as referências de `mr` e `chamado-tomticket` como guias. Sem acesso direto, informe a limitação. Confira pedido e discussões gerais e de linha, inclusive resolvidas. Se a MR estiver fechada ou mergeada, avise e pergunte se continua. Rascunho ou nova chamada sem commit novo segue normalmente. Sem acesso, informe a limitação e prossiga com os dados locais.
 
 Siga `memoria.md` antes de analisar o código. O coordenador consulta o histórico local mesmo sem MR aberta. Se houver discussões, aproveite a leitura para aprender com as notas do Clayton. Não repita as chamadas por agente.
 
@@ -42,19 +42,15 @@ Só o coordenador roda a suíte completa, uma vez por chamada em ambiente de tes
 
 ## 5. Revisar e pesquisar
 
-Na etapa contexto, execute os itens abaixo. Nas etapas independente e adversarial, delegue conforme `ciclo.md`. Na final, siga `orca.md`. Na primeira etapa executada na chamada, some os achados do passo 4. Em todas, reconfira as pendências anteriores no código atual e confira as evidências antes de validar.
+Na etapa contexto, execute os itens abaixo. Nas etapas independente e adversarial, delegue conforme `ciclo.md`. Na final, siga `orca.md`. Some os achados do passo 4. Reconfira as pendências anteriores no código atual e confira as evidências antes de validar.
 
 1. Siga `roteiro.md` por fluxo. Em cada lote, confira os itens aplicáveis de `checklist.md`, com busca global onde o item pede. Se faltou evidência, aplique `lote.md` especificamente à lacuna antes de encerrar. Ao final, confira a cobertura do checklist inteiro e converta as suspeitas em achados no formato de lá.
 2. Junte as dúvidas que surgirem e verifique no código e em fontes primárias quando necessário. Registre a prova ou motivo do descarte. Decisão interna fica fora do relatório. Uma lacuna técnica que impeça a verificação mantém a etapa pendente.
-3. Confira você mesmo cada achado no código atual antes de mantê-lo (exceto `bloqueia`/`importante`, que vão ao validador).
+3. Confira pessoalmente os achados menores. Separe os graves para a conferência local do passo 6.
 
-## 6. Validador
+## 6. Validação pelo coordenador
 
-Lance **um único** validador por passada, com a delegação nativa disponível (sem fixar modelo ou effort — usa o padrão da sessão), em primeiro plano. Prompt: `Leia <caminho absoluto>/references/validador.md e siga-o.` + a lista de achados `bloqueia`/`importante` (formato do checklist) + comandos de leitura das camadas afetadas, símbolos, locais e requisitos relevantes. O validador consulta o código diretamente. Evite copiar o diff inteiro. Não envie os achados `menor`; você mesmo já os conferiu.
-
-- `descartado` → sai do relatório.
-- `pergunta` → fica fora do relatório.
-- Sem achado `bloqueia`/`importante` → não lance. Validador indisponível ou resposta parcial → não repita a chamada; confira você mesmo cada achado.
+Para cada suspeita `bloqueia` ou `importante`, aplique `validador.md` no próprio contexto, inclusive quando a suspeita vier de um revisor. Confira a camada exata e procure evidência contrária. Nunca abra um agente para validar. Descarte o que foi refutado e deixe decisões internas fora do relatório. Uma lacuna técnica mantém a revisão incompleta.
 
 ## 7. Comentários anteriores
 
@@ -66,7 +62,7 @@ Aplique os critérios de evidência e escopo de `checklist.md`. Exclua preferên
 
 ## 9. Decidir a próxima etapa
 
-Releia as divergências observadas que ficaram de fora. Procure evidência independente antes de aceitar um descarte baseado só em comentário ou teste da própria implementação. Compare os registros de cada lote com os achados filtrados conforme `roteiro.md`, seção 3. Suspeita sem destino exige conferência antes de concluir. Se uma nova evidência mudar o diagnóstico, confira o caso antes de aplicar `ciclo.md` ao resultado filtrado. Se avançar, volte ao passo 5 com o novo revisor, sem repetir a preparação nem os testes. Se parar, entregue pelo passo 10.
+Releia as divergências observadas que ficaram de fora. Procure evidência independente antes de aceitar um descarte baseado só em comentário ou teste da própria implementação. Compare os registros de cada lote com os achados filtrados conforme `roteiro.md`, seção 3. Suspeita sem destino exige conferência antes de concluir. Se uma nova evidência mudar o diagnóstico, confira o caso antes de aplicar `ciclo.md` ao resultado filtrado. Entregue pelo passo 10 e encerre. Nunca volte ao passo 5 nessa chamada.
 
 ## 10. Entregar
 

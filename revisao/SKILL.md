@@ -2,10 +2,15 @@
 name: revisao
 description: "Revisão de código somente leitura antes do merge. Use para /revisao, review, revisar branch, diff ou commits, conferir o que vai para o MR ou avaliar se pode mergear. Não cria commits ou MRs."
 argument-hint: "[git | branch [base] | <sha|tag> | memoria]"
-allowed-tools: Read Bash Grep Glob Agent WebSearch WebFetch mcp__gitlab__*
+allowed-tools: Read Bash Grep Glob Agent WebSearch WebFetch mcp__gitlab__* mcp__tomticket__ver_chamado
 ---
 
 # Revisão de código
+
+**Um pedido de revisão executa uma única etapa. Pare após entregar o resultado, inclusive se estiver limpo.** Só outro pedido explícito de revisão permite abrir a próxima rodada. “Pode arrumar”, uma correção, testes concluídos ou o retorno de um agente não são pedidos de revisão.
+
+- Contexto inicial ou repetido com achados → zero agentes. O coordenador consulta chamado e MR, testa, revisa e valida pessoalmente.
+- Independente, adversarial ou Claude → no máximo um revisor da etapa salva por pedido. Sem auxiliares, delegação aninhada ou segundo envio. A próxima etapa fica para outra chamada.
 
 Para `/revisao memoria` siga apenas `references/memoria.md` para consultar ou administrar o histórico. Para revisão, comece por `references/fluxo.md` e use a memória do projeto no passo 2. Se existir `graphify-out/`, consulte o Graphify conforme `references/graphify.md` antes de ler muitos arquivos. Use o modelo e o esforço da sessão. Só a etapa final tem configuração própria, Claude Opus via Orca.
 
@@ -17,6 +22,6 @@ Para `/revisao memoria` siga apenas `references/memoria.md` para consultar ou ad
 | Apenas commits da branch | `branch` — do ancestral comum até HEAD |
 | SHA, tag ou `HEAD~N` | `ponto` — comparação desse ponto com HEAD |
 
-Leia apenas as referências da etapa ativa. Deixe `orca.md` para quando precisar do Orca, `validador.md` para achados graves e `saida.md` para a entrega. Só o coordenador controla `references/ciclo.md`. Retome a etapa salva. Qualquer achado confirmado, mesmo menor ou já comentado, encerra a rodada. Não antecipe chamadas. Só envie ao Claude a mesma versão que saiu limpa da revisão adversarial. Se a cobertura estiver completa e não sobrar achado, avance na mesma chamada.
+Leia apenas as referências da etapa ativa. Deixe `orca.md` para quando precisar do Orca, `validador.md` para achados graves e `saida.md` para a entrega. Só o coordenador controla `references/ciclo.md`. Retome a etapa salva. Qualquer achado confirmado, mesmo menor ou já comentado, encerra a rodada. Não antecipe chamadas. Só envie ao Claude a mesma versão que saiu limpa da revisão adversarial. Se a etapa sair limpa, registre o resultado e informe a próxima etapa sem executá-la.
 
 A cada etapa, revise um fluxo por vez com `references/roteiro.md`. Antes de encerrar, confira se as evidências respondem às perguntas de `references/lote.md`. Uma revisão parcial nunca equivale a uma rodada limpa.
