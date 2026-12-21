@@ -8,6 +8,14 @@ Use com `roteiro.md`. As perguntas orientam a busca. Para relatar, identifique o
 - Problema anterior confirmado pelo histórico ou pelo lado antigo entra como `(já existia)` se afeta o mesmo fluxo, regra, dado ou tela, ou se a mudança depende dele ou o agrava. Ignore o restante.
 - Em área declarada descontinuada, limite achados restritos a ela a `menor`. Avalie separadamente impactos em áreas ativas.
 
+## Coesão antes dos lotes
+
+Compare o objetivo declarado no título e na descrição da MR com o chamado e o diff. Separe as mudanças da MR das que existem só no stage ou no disco. Para cada grupo, identifique o requisito que ele atende ou a dependência que o torna necessário. Confira especialmente refatorações, renomeações, reformatação, correções paralelas, infraestrutura, configuração, guias, dependências, lockfiles e migrações.
+
+Quando o guia do projeto exigir coesão ou no `ello-delivery`, relate como `importante` cada mudança independente comprovada. Cite o trecho e explique por que a entrega funciona sem ele. Em `Como corrigir`, indique o objetivo da MR separada, sem criar branches ou propor uma divisão de commits. Preserve testes, documentação, configuração e demais ajustes necessários à entrega. Em outros projetos, avalie o impacto funcional conforme a seção 4.
+
+Se o objetivo estiver indefinido, procure o requisito no chamado e nas especificações. Se ainda não houver base para decidir, use o aviso de pedido ausente de `saida.md`. Não deduza falta de coesão pelo número de arquivos ou pela redação da MR.
+
 ## 1. Correção e falhas
 
 - Sintaxe, tipos, imports, assinatura e ordem dos argumentos. Confira argumentos extras ignorados e diferenças entre versão antiga e nova.
@@ -19,6 +27,8 @@ Use com `roteiro.md`. As perguntas orientam a busca. Para relatar, identifique o
 ## 2. Dados, segurança e produção
 
 - Para cada acesso restrito, confira a autorização efetiva, dono e escopo de loja ou organização, inclusive em operações em lote. Siga entrada externa até SQL, HTML, shell e atribuição de campos. Examine credenciais e dados pessoais em código, logs e respostas. Não reproduza segredos.
+- Confira se exceções de desenvolvimento podem desativar autorização ou validação em produção. Siga a configuração efetiva até a rota, incluindo o papel do usuário e o filtro de loja.
+- Em Docker, CI e shell, demonstre qual comando roda, em que ambiente e qual falha produz. Procure commits, pushes e operações destrutivas automáticas sem pedido explícito. Confira os gatilhos e as proteções por leitura, sem executar essas operações.
 - Valide cada transição e operação auxiliar, inclusive repetição do destino com outros campos. Aplique `lote.md` às reversões, migrações, uploads e gravações. Verifique se um novo estado tem saída quando necessária.
 - Simule escritas concorrentes e ordem de locks. Mostre a atualização perdida ou o efeito duplicado. Para filas e webhooks, simule mensagens antigas, duplicadas, fora de ordem e tentativas após falha.
 - Confira validade de objetos e enums, filtros, ordenação, dados derivados duplicados, configuração paralela, certificados e mapeamentos de integrações.
@@ -39,7 +49,7 @@ Use com `roteiro.md`. As perguntas orientam a busca. Para relatar, identifique o
 
 ## 5. Guias do projeto
 
-Confira cada regra escrita aplicável por diretório, inclusive idioma, comentários e cada método de teste alterado. Guarde a regra literal como evidência. Confira comentários que induzem comportamento incorreto.
+No `ello-delivery`, aplique também `ello-delivery.md`. Confira cada regra escrita aplicável por diretório, inclusive idioma, comentários e cada método de teste alterado. Guarde a regra literal como evidência. Confira comentários que induzem comportamento incorreto.
 
 ## 6. Pedido
 
@@ -61,4 +71,4 @@ Confira tela pequena, texto longo, vazio, carregamento, falha, foco, teclado e r
 
 ## Formato do achado interno
 
-Use um registro por causa. Informe severidade, arquivo e linha, camada, entrada, resultado real e esperado, prova, consumidores afetados e direção da correção. Indique um teste que distinguiria os dois resultados. Identifique se foi executado ou apenas proposto. A saída ao usuário segue `saida.md`.
+Para afirmar um comportamento, cite `arquivo:linha` no caminho executável da camada revisada. Nomes de funções ou variáveis sozinhos não provam o efeito. Use um registro por causa. Informe severidade, arquivo e linha, camada, entrada, resultado real e esperado, prova, consumidores afetados e direção da correção. Indique um teste que distinguiria os dois resultados. Identifique se foi executado ou apenas proposto. A saída ao usuário segue `saida.md`.

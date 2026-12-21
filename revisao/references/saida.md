@@ -1,6 +1,6 @@
 # Formato de saída
 
-Objetivo: entregar só os achados, em linguagem que qualquer leigo entende, dentro de um bloco que cabe na tela.
+Responda em PT-BR. Entregue só os achados, em linguagem que qualquer leigo entende, dentro de um bloco que cabe na tela.
 
 ## Regras gerais
 
@@ -49,7 +49,7 @@ Onde: <tela, ação ou fluxo>
 - **Título:** cabeçalho `###`, número e severidade no fim. Problema que já existia antes da mudança leva `(já existia)` antes do travessão.
 - **Severidade** conforme `checklist.md`.
 - **Ordem:** bloqueia > importante > menor. Todo achado validado entra numerado, sem teto e sem agrupar à força.
-- **Onde:** âncora curta (tela, ação ou fluxo) e, na linha seguinte, `arquivo:linha`. Sem linha conhecida, só o arquivo. Se o problema depender da camada, indique aqui se ocorre no commit, no stage ou na cópia local.
+- **Onde:** âncora curta (tela, ação ou fluxo) e, na linha seguinte, `arquivo:linha`. Para comportamento, localize a linha que comprova o efeito. Use apenas o arquivo quando o problema não tiver linha própria, como um binário. Se o problema depender da camada, indique aqui se ocorre no commit, no stage ou na cópia local.
 - **Fonte:** só quando o achado veio de pesquisa: norma ou doc com URL, em linha própria depois de `Como corrigir`.
 - Uma linha em branco entre um achado e outro.
 
@@ -57,6 +57,7 @@ Onde: <tela, ação ou fluxo>
 
 Uma frase no topo do bloco, só quando se aplicar, sem formato de achado, em linguagem simples (sem siglas como spec, suíte ou eval):
 
+- Se há MR ou chamado mas o objetivo permanece indefinido, use `Não consegui conferir se todas as alterações fazem parte do pedido porque o objetivo não está claro.`
 - Pedido sem descrição, ticket ou spec: `Não conferi se a mudança faz o que foi pedido: não achei MR, chamado ou documento descrevendo o pedido.`
 - Testes direcionados ou reutilizados → informe o grupo ou a suíte completa. Com plano `reutilizar`, diga que aproveitou a aprovação anterior. Só diga que rodou agora se executou os testes nesta chamada. Indique se os testes locais não representam uma camada separada.
 - Testes não executados e sem aprovação reutilizável: `Não rodei os testes: <motivo em palavras simples, ex.: o projeto não tem testes automáticos>.`
@@ -83,7 +84,7 @@ Só após concluir o ciclo sem pendências, use `Nenhum achado.` dentro do bloco
 ## Regras
 
 - **Só diagnóstico:** nunca aplique correção, nunca altere arquivo e nunca diga que um problema já está corrigido.
-- **Só código:** achado, `Como corrigir` e `Onde` falam do código. Nunca da descrição, do título ou do texto da MR (isso é da skill `mr`).
+- **Só código:** achado, `Como corrigir` e `Onde` falam do código. Em achado de coesão, indique o destino da mudança independente em `Como corrigir`. Não critique a redação da MR.
 - **Decisão interna da empresa** não vira achado e não aparece no relatório.
 - No relatório, não use `## ...` nem tabelas. Não use blocos `Linguagem simples / Linguagem técnica / Recomendação`.
 - Sem emojis.

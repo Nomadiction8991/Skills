@@ -59,6 +59,10 @@ O Git nem sempre registra de qual branch outra nasceu. A skill procura evidênci
 
 A comparação começa no ancestral comum. Assim, commits feitos **só no pai** depois da separação ficam fora da revisão da filha.
 
+## Regras do projeto
+
+A revisão compara o objetivo da MR com as alterações e confere os guias aplicáveis a cada arquivo. No [ello-delivery](references/ello-delivery.md), verifica também os testes em português, as telas, as filas, a integração e a reversão da migração de imagens. Nesse projeto ou quando o guia exigir coesão, indica mudanças independentes que deveriam ficar em outra MR. Os achados confirmados continuam sem limite numérico.
+
 ## Etapas
 
 **Cada pedido de revisão executa uma etapa e para.** A primeira usa só a conversa atual. Cada etapa seguinte pode chamar um único revisor. Para avançar, a etapa anterior precisa ter terminado sem achados ou pendências e você precisa pedir outra revisão.

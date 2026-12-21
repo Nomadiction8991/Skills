@@ -35,7 +35,7 @@ Siga `memoria.md` antes de analisar o código. O coordenador consulta o históri
 
 ## 3. Preparar o contexto (uma vez)
 
-1. **Guias do repo:** `AGENTS.md`, `CLAUDE.md` e `REVIEW.md` da raiz e de todos os diretórios ancestrais até a pasta de cada arquivo tocado. Regra só vale para arquivo cujo caminho começa pela pasta do guia. `REVIEW.md` calibra severidade.
+1. **Guias do repo:** `AGENTS.md`, `CLAUDE.md` e `REVIEW.md` da raiz e de todos os diretórios ancestrais até a pasta de cada arquivo tocado. Regra só vale para arquivo cujo caminho começa pela pasta do guia. `REVIEW.md` orienta as verificações e a severidade. Antes dos lotes, o coordenador confere a coesão conforme `checklist.md`. No `ello-delivery`, inclua `ello-delivery.md` nos guias do coordenador e dos revisores. Valide as regras também na retomada de resultados externos.
 2. **Preferências globais do usuário:** `~/.claude/CLAUDE.md` e `~/.codex/AGENTS.md` (se existirem), em especial seções por projeto. Achado só de área declarada descontinuada → menção breve, nunca `bloqueia`/`importante`.
 3. **Dor da mudança:** descrição da MR, commits, ticket citado (skill `chamado-tomticket` para `tt-XXXX`) e spec em `docs/`/`openspec/`.
 4. **Leitura:** cubra todos os trechos alterados e os arquivos novos inteiros. Em arquivos existentes, leia a unidade afetada completa, as guardas, os chamadores e o método irmão. Amplie até o arquivo inteiro quando houver dependência implícita, contexto insuficiente ou impacto transversal.
@@ -74,4 +74,4 @@ O coordenador relê `saida.md` e monta a resposta com os avisos aplicáveis, os 
 
 ## Limites da revisão
 
-A escrita Git local fica restrita ao passo 0 pelo coordenador. Depois da preparação, somente leitura no projeto e nas integrações. O coordenador pode iniciar e encerrar os serviços locais isolados necessários aos testes conforme `testes.md`. Sem correções no código ou publicação. Só o coordenador grava o estado do ciclo e a memória de revisão fora do projeto, via `scripts/ciclo.py` e `scripts/memoria.py`. Não avalie o texto da MR, tamanho da mudança ou divisão de commits e branches. Não divulgue achados provisórios.
+A escrita Git local fica restrita ao passo 0 pelo coordenador. Depois da preparação, somente leitura no projeto e nas integrações. O coordenador pode iniciar e encerrar os serviços locais isolados necessários aos testes conforme `testes.md`. Sem correções no código ou publicação. Só o coordenador grava o estado do ciclo e a memória de revisão fora do projeto, via `scripts/ciclo.py` e `scripts/memoria.py`. Use o texto da MR para identificar o objetivo. Não avalie sua redação, tamanho da mudança ou divisão de commits e branches. A recomendação de MR separada fica restrita aos casos de coesão de `checklist.md`. Não divulgue achados provisórios.

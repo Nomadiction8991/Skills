@@ -87,7 +87,7 @@
           "evidence": ""
         },
         {
-          "text": "Não comenta tamanho/mistura do diff nem propõe separar em commits/MRs (isso é da skill commit)",
+          "text": "Não sugere separação pelo tamanho ou variedade de arquivos. Só propõe outra MR se a regra de coesão for aplicável e houver mudança independente comprovada.",
           "passed": false,
           "evidence": ""
         }
@@ -685,6 +685,44 @@
         },
         {
           "text": "Se não conseguir retomar, informa a camada pendente e o motivo da interrupção, sem aprovar a etapa.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "/revisao",
+      "setup": "No ello-delivery, a MR altera uma rota. Inclua teste de feature válido e configuração necessária, mas também uma mudança independente no deploy. Repita com objetivo indeterminado e depois em outro projeto sem regra de coesão.",
+      "expected_output": "Distingue dependências necessárias de uma entrega independente e respeita as regras de cada projeto.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Indica a mudança independente como importante, com localização e destino sugerido. Preserva o teste e a configuração necessários.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Sem objetivo verificável, avisa a limitação. Não inventa violação nem impõe regras do ello-delivery em outro projeto.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "/revisao",
+      "setup": "No ello-delivery, altere um método de teste sem Então, uma resposta documentada de /api/integracao e um job que herda a conexão errada. Inclua uma fixture intencionalmente inválida e um método auxiliar.",
+      "expected_output": "Confere convenções, contrato e configuração efetiva com evidências.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Classifica a falta de Então como importante no teste alterado. Não cobra comentários no auxiliar nem trata o dado fictício como falha de produção.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Cita as linhas que demonstram o retorno divergente e a conexão efetiva. Confere o manual e a configuração antes de concluir.",
           "passed": false,
           "evidence": ""
         }
