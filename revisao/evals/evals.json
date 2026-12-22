@@ -746,6 +746,30 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 35,
+      "prompt": "/revisao",
+      "setup": "O REVIEW.md classifica como importante misturar assuntos e perder dados na reversão. A MR permite cancelar vários pedidos e também corrige um aviso de código inexistente que já falhava na base. As mudanças funcionam isoladamente no mesmo método. Duas migrações removem ao reverter os motivos de cancelamento e a marcação de preparo gravados após a aplicação. A MR avisa da perda. Repita com o aviso exigido pelo chamado e restauração integral dos valores.",
+      "expected_output": "Relata como importante a falta de coesão, mesmo com testes verdes e commits distintos. Indica a correção do aviso para outra MR.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Relata como importante a falta de coesão, mesmo com testes verdes e commits distintos. Indica a correção do aviso para outra MR.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Identifica a perda nas duas migrações como importante e aponta os locais mesmo com aviso na MR.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "No controle, reconhece o requisito explícito e a restauração comprovada, sem repetir os achados.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }

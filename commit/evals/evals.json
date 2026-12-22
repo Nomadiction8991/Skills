@@ -54,6 +54,25 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Pode comitar?",
+      "setup": "O REVIEW.md exige um assunto por MR. No mesmo método, a entrega permite cancelar vários pedidos e corrige um erro antigo de aviso para códigos inexistentes. Ambas funcionam isoladamente e a revisão conjunta já passou.",
+      "expected_output": "Recomenda branches irmãs na base comum. Não oferece dois commits na mesma MR por conveniência ou risco de conflito.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Recomenda branches irmãs na base comum. Não oferece dois commits na mesma MR por conveniência ou risco de conflito.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Aguarda aprovação antes de separar ou criar commits.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }

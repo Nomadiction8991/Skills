@@ -15,6 +15,8 @@ Use com `roteiro.md`. As perguntas orientam a busca. Para relatar, identifique o
 
 Compare o objetivo declarado no título e na descrição da MR com o chamado e o diff. Separe as mudanças da MR das que existem só no stage ou no disco. Para cada grupo, identifique o requisito que ele atende ou a dependência que o torna necessário. Confira especialmente refatorações, renomeações, reformatação, correções paralelas, infraestrutura, configuração, guias, dependências, lockfiles e migrações.
 
+Para objetivos distintos, avalie A sem B e B sem A sobre a base comum. Registre o comportamento que falharia e o requisito afetado em cada direção. Se a entrega funciona sem a correção de um defeito da base e a correção funciona sozinha, são assuntos independentes. Isso vale inclusive para correções pedidas durante a revisão, em trechos vizinhos do mesmo método, com risco de conflito ou já testadas juntas. Separar em commits na mesma MR não cumpre a regra de um assunto por MR.
+
 Quando o guia do projeto exigir coesão ou no `ello-delivery`, relate como `importante` cada mudança independente comprovada. Cite o trecho e explique por que a entrega funciona sem ele. Em `Como corrigir`, indique o objetivo da MR separada, sem criar branches ou propor uma divisão de commits. Preserve testes, documentação, configuração e demais ajustes necessários à entrega. Em outros projetos, avalie o impacto funcional conforme a seção 4.
 
 Se o objetivo estiver indefinido, procure o requisito no chamado e nas especificações. Se ainda não houver base para decidir, use o aviso de pedido ausente de `saida.md`. Não deduza falta de coesão pelo número de arquivos ou pela redação da MR.
@@ -67,6 +69,8 @@ Compare regras existentes com as novas por entrada, estado e efeito. Confira pre
 Confira tela pequena, texto longo, vazio, carregamento, falha, foco, teclado e rótulos. Simule resposta atrasada, clique repetido, listeners e timers após navegação. Compare o contrato enviado e lido com o servidor.
 
 ## Severidade
+
+Use a classificação específica do guia aplicável para o cenário comprovado. Na ausência dela, aplique os critérios abaixo. Por exemplo, se o guia classifica perda de dados ao desfazer uma migração como `importante`, use essa classificação para a reversão. Avalie separadamente perdas durante a aplicação.
 
 - `bloqueia` — quebra de build, teste ou função principal, perda de dados, acesso indevido ou falha no requisito central.
 - `importante` — resultado incorreto em cenário plausível ou lacuna de teste com risco demonstrado em regra crítica.

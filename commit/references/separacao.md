@@ -6,12 +6,14 @@ Fonte única dos critérios do Passo 2.5 de `fluxo.md`. Base: Google eng-practic
 
 **Separa por problema, nunca por tamanho.** Cada MR resolve **uma coisa só** e se sustenta sozinha. Não existe limite de linhas, de arquivos, de commits ou de branches na pilha: 1 linha de outro problema já é motivo para separar; 2000 linhas de um problema só (ex.: rename em todos os usos) ficam juntas. Pilhas de 5–10 MRs são normais quando há 5–10 problemas.
 
+Leia o `REVIEW.md` e os demais guias aplicáveis antes de recomendar a divisão. Compare cada correção com o objetivo da branch, inclusive com mudanças já commitadas. Uma correção pedida durante a revisão pode resolver outro problema.
+
 ## Procedimento (não pular etapa)
 
 1. **Inventário completo:** liste cada arquivo pendente e, dentro dele, cada hunk (`git diff -U0` / `git add -p` como leitura). Arquivo novo, apagado e renomeado também entram.
 2. **Classifique cada hunk** com: (a) qual **problema/objetivo** ele atende (bug X, feature Y, refactor Z, config, dependência, doc, teste de quê); (b) natureza (`feat`, `fix`, `refactor`, `chore`, `test`, `docs`); (c) camada (schema/migration, model/regra, serviço/API, tela, config/infra).
 3. **Agrupe em unidades** = hunks que atendem ao mesmo problema.
-4. **Mapeie dependências** entre unidades: para cada par, "A compila, passa nos testes **e faz sentido** sem B?". Desenhe o grafo (sempre unidirecional).
+4. **Mapeie dependências** entre unidades: para objetivos distintos, avalie A sem B e B sem A sobre a base comum. Identifique o requisito, contrato ou teste necessário que falha em cada sentido. Se ambos funcionam isoladamente, recomende branches irmãs. Código compartilhado, conflito provável, testes já aprovados e custo de repetir a revisão não criam dependência. Se uma direção falhar, demonstre o motivo antes de empilhar.
 5. **Aplique os critérios** abaixo, hunk a hunk e unidade a unidade.
 6. **Confira a cobertura:** todo hunk está em exatamente uma unidade, com o motivo. Nada sobrando, nada duplicado.
 7. **Devolva** o plano com a justificativa de cada separação **e** de cada coisa mantida junto.

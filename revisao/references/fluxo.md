@@ -66,6 +66,8 @@ Aplique o escopo de `checklist.md` a todas as fontes, inclusive testes, memória
 
 ## 9. Decidir a próxima etapa
 
+Antes de registrar o resultado, o coordenador reconcilia cada regra aplicável do `REVIEW.md` com a evidência e o destino do achado, inclusive no retorno de revisores. Confira a coesão do diff atual por objetivo e a reversão de cada migração conforme `lote.md`. Uma correção independente ainda presente no diff pode violar a coesão mesmo que o defeito original já tenha destino na memória. Se faltar evidência, complete a verificação antes de declarar a etapa limpa.
+
 Releia as divergências observadas que ficaram de fora. Procure evidência independente antes de aceitar um descarte baseado só em comentário ou teste da própria implementação. Compare os registros de cada lote com os achados filtrados conforme `roteiro.md`, seção 3. Suspeita sem destino exige conferência antes de concluir. Se uma nova evidência mudar o diagnóstico, confira o caso antes de aplicar `ciclo.md` ao resultado filtrado. Entregue pelo passo 10 e encerre. Nunca volte ao passo 5 nessa chamada.
 
 ## 10. Entregar
