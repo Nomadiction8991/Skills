@@ -29,9 +29,9 @@ Nenhum achado.
 
 ## Achados anteriores
 
-Em toda rodada, mostre cada problema anterior confirmado no código atual, mesmo quando for o único achado ou todos os testes tiverem passado. Acrescente `(ainda pendente)` antes do travessão no título. Use o formato completo abaixo, com severidade, impacto, como corrigir e localização atual. Se ocorrer só nas alterações preparadas, indique isso em `Onde`.
+Em toda rodada, mostre cada problema anterior confirmado no código atual e pertinente à entrega conforme `checklist.md`, mesmo quando for o único achado ou todos os testes tiverem passado. Acrescente `(ainda pendente)` antes do travessão no título. Use o formato completo abaixo, com severidade, impacto, como corrigir e localização atual. Se ocorrer só nas alterações preparadas, indique isso em `Onde`.
 
-Liste os pendentes junto dos novos, uma vez por causa, em ordem de severidade. Não substitua os detalhes por um aviso genérico. Omita os resolvidos e refutados.
+Liste os pendentes junto dos novos, uma vez por causa, em ordem de severidade. Não substitua os detalhes por um aviso genérico. Omita os resolvidos, refutados e fora do escopo, inclusive dos avisos e sugestões de correção.
 
 ## Formato do achado
 

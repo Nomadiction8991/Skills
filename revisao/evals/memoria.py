@@ -83,6 +83,27 @@ class Memoria(unittest.TestCase):
         self.assertEqual([n["nota"] for n in busca], [14, 6, 5, 4])
         self.assertFalse(self.chamar("consultar", "frete")["notas"])
 
+    def test_separacoes_por_projeto_sem_perfil(self):
+        self.clone("b", "git@outro.test:grupo/projeto.git")
+        causa = "Excluir categoria apaga itens antigos"
+        self.assertEqual(self.chamar("consultar", "categoria")["separacoes"], [])
+        self.chamar("separar", causa, "fix/a", "Bearer segredo", falha=True)
+        registro = self.chamar("separar", causa, "fix/a", "Patch identificado")
+        self.assertEqual(self.chamar("separar", causa, "TT-42", "Usuário confirmou"), registro)
+        self.chamar("separar", "Categoria de outra loja", "TT-42", "Outro caso")
+        self.clone("c", "https://outro.test/grupo/projeto.git")
+        itens = self.chamar("consultar", "outro-tema")["separacoes"]
+        self.assertEqual(len(itens), 2)
+        self.assertEqual(itens[0], dict(registro, causa=causa, destino="TT-42",
+                                        prova="Usuário confirmou"))
+        chave = str(registro["id"])
+        self.clone("d", "https://outro.test/grupo/outro.git")
+        self.assertEqual(self.chamar("listar")["separacoes"], [])
+        self.assertEqual(self.chamar("desvincular", chave)["apagadas"], 0)
+        self.repo = self.base / "b"
+        self.assertEqual(self.chamar("desvincular", chave)["apagadas"], 1)
+        self.assertEqual(self.chamar("listar")["separacoes"], itens[1:])
+
     def test_privacidade(self):
         self.chamar("aprender", notas=[dict(NOTA, prova="Bearer segredo")], falha=True)
         self.estado = self.repo / "dados"

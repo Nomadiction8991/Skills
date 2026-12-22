@@ -5,7 +5,10 @@ Use com `roteiro.md`. As perguntas orientam a busca. Para relatar, identifique o
 ## Escopo
 
 - Compare antes e depois, inclusive remoções, arquivos novos inteiros, métodos irmãos, chamadores e testes. Registre a camada em que o problema ocorre.
-- Problema anterior confirmado pelo histórico ou pelo lado antigo entra como `(já existia)` se afeta o mesmo fluxo, regra, dado ou tela, ou se a mudança depende dele ou o agrava. Ignore o restante.
+- Compare o cenário com a base do recorte, inclusive quando uma correção saiu do diff desde a última rodada. Relate o que a mudança introduz, agrava, torna alcançável ou deixa de atender em um requisito da entrega. Isso prevalece sobre qualquer separação anterior.
+- Até a separação, relate como `(já existia)` o problema anterior comprovado que afeta o fluxo, regra, dado ou tela revisados. Uma proposta de separação não encerra a pendência. Ignore problemas sem relação com o recorte.
+- Depois da separação confirmada conforme `memoria.md`, classifique a mesma causa e efeito como `fora-do-escopo` nas demais entregas, mesmo se grave, sem commit ou sem merge. No destino, revise normalmente. Só o coordenador aplica a memória, inclusive aos retornos externos.
+- Não exija integração, ordem de merge nem autorização para mexer no destino de um problema separado. “Pode arrumar” não inclui esses itens. Se a mudança paralela ainda estiver no diff, avalie sua coesão abaixo.
 - Em área declarada descontinuada, limite achados restritos a ela a `menor`. Avalie separadamente impactos em áreas ativas.
 
 ## Coesão antes dos lotes

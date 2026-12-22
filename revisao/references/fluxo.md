@@ -58,11 +58,11 @@ Para cada suspeita `bloqueia` ou `importante`, aplique `validador.md` no própri
 
 ## 7. Comentários anteriores
 
-Reconfira no código atual os achados anteriores e os problemas apontados em discussões abertas ou resolvidas. Inclua no relatório cada causa ainda comprovada, mesmo se já comentada na MR. Não publique comentários. Trate cada nova causa ou consequência distinta por seu próprio mérito.
+Reconfira no código atual os achados anteriores e os problemas apontados em discussões abertas ou resolvidas. Aplique o mesmo filtro do passo 8 a cada causa, mesmo se já comentada na MR. Não publique comentários. Trate cada nova causa ou consequência distinta por seu próprio mérito.
 
 ## 8. Filtrar e ordenar
 
-Aplique os critérios de evidência e escopo de `checklist.md`. Exclua preferências pessoais e alertas de estilo já cobertos pelo formatador sem impacto. Una ocorrências da mesma causa preservando os locais afetados. Inclua todo achado confirmado, inclusive menor, em ordem de severidade.
+Aplique o escopo de `checklist.md` a todas as fontes, inclusive testes, memória, pendências, MR e revisores externos. Registre internamente a evidência da exclusão. Um item fora do escopo não gera aviso, pergunta, bloqueio nem nova pendência. Exclua preferências pessoais e alertas de estilo já cobertos pelo formatador sem impacto. Una ocorrências da mesma causa preservando os locais afetados. Inclua todo achado confirmado, inclusive menor, em ordem de severidade.
 
 ## 9. Decidir a próxima etapa
 

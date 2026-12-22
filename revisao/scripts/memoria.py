@@ -47,6 +47,10 @@ def conectar():
         projeto TEXT, mr INTEGER, nota INTEGER, usuario TEXT, revisao TEXT,
         estado TEXT, termos TEXT, pergunta TEXT, prova TEXT,
         PRIMARY KEY(projeto, mr, nota))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS separacoes(
+        id INTEGER PRIMARY KEY AUTOINCREMENT, projeto TEXT NOT NULL,
+        causa TEXT NOT NULL, destino TEXT NOT NULL, prova TEXT NOT NULL,
+        UNIQUE(projeto, causa))""")
     return db
 
 
@@ -142,6 +146,20 @@ def executar(args):
                              (projeto_id, numero(args.mr), numero(args.nota)))
             return {"apagadas": cur.rowcount}
 
+        if args.acao == "separar":
+            causa = curto(args.causa, 280)
+            db.execute("""INSERT INTO separacoes(projeto, causa, destino, prova)
+                          VALUES (?,?,?,?) ON CONFLICT(projeto, causa) DO UPDATE SET
+                          destino=excluded.destino, prova=excluded.prova""",
+                       (projeto_id, causa, curto(args.destino, 180), curto(args.prova, 280)))
+            registro = db.execute("SELECT id FROM separacoes WHERE projeto=? AND causa=?",
+                                  (projeto_id, causa)).fetchone()
+            return {"id": registro[0]}
+        if args.acao == "desvincular":
+            cur = db.execute("DELETE FROM separacoes WHERE projeto=? AND id=?",
+                             (projeto_id, numero(args.id)))
+            return {"apagadas": cur.rowcount}
+
         consulta = args.acao == "consultar"
         busca = termos(" ".join(args.temas)) if consulta else set()
         encontrados = []
@@ -165,7 +183,10 @@ def executar(args):
             notas.append(dado)
             if consulta and len(notas) == 4:
                 break
-        return dict(meta, notas=notas)
+        registros = db.execute("""SELECT id,causa,destino,prova FROM separacoes
+                                  WHERE projeto=? ORDER BY id""", (projeto_id,))
+        separacoes = [dict(id=i, causa=c, destino=d, prova=p) for i, c, d, p in registros]
+        return dict(meta, notas=notas, separacoes=separacoes)
 
 
 if __name__ == "__main__":
@@ -177,6 +198,11 @@ if __name__ == "__main__":
     comandos.add_parser("fontes").add_argument("mr", type=int)
     comandos.add_parser("aprender")
     comandos.add_parser("listar")
+    separar = comandos.add_parser("separar")
+    separar.add_argument("causa")
+    separar.add_argument("destino")
+    separar.add_argument("prova")
+    comandos.add_parser("desvincular").add_argument("id", type=int)
     comandos.add_parser("consultar").add_argument("temas", nargs="+")
     apagar = comandos.add_parser("esquecer")
     apagar.add_argument("mr", type=int)

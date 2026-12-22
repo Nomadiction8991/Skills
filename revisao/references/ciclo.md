@@ -25,8 +25,9 @@ Compare a etapa aberta com a próxima indicada no último recibo disponível. Se
 
 - Antes de qualquer revisor, aplique `testes.md`. Faça um novo planejamento por pedido, inclusive se a versão for igual. Guarde o token de cada ação. O script exige aprovação para reservar ou encerrar com `limpo`. Ao concluir, preserva o último resultado para reutilização.
 - Não inicie a próxima etapa em paralelo ou por antecipação. Só avance com o resultado de `limpo` da etapa imediatamente anterior. Falha, falta de cobertura ou ausência de resposta nunca autorizam avanço. Valide no próprio contexto.
+- Antes de decidir se algo impede a delegação, aplique o escopo de `checklist.md` a cada pendência. Guarde as exclusões para a rechecagem final.
 - Se os testes já demonstraram falha causada pelo diff ou uma pendência continua comprovada na abertura, registre os achados sem acionar outro revisor. Em contexto, conclua a própria análise. Se a etapa salva for Claude, não reserve o worker enquanto houver problema confirmado. Relate e pare.
-- Se o Claude já encontrou algo nesta versão e a abertura mostra `pendencias`, reconfira localmente e entregue os problemas ainda válidos sem novo envio. Se todos forem refutados com prova sem alteração no código, reinicie o ciclo em contexto na próxima revisão. Com alterações, o script volta ao adversarial e conserva as pendências para rechecagem. Um dispatch obsoleto precisa ser liberado primeiro. Em memória aplique as mesmas condições.
+- Se o Claude já encontrou algo nesta versão e a abertura mostra `pendencias`, reconfira localmente e entregue os problemas ainda válidos sem novo envio. Se todos forem refutados ou estiverem fora do escopo com prova sem alteração no código, use `reiniciar` e deixe o contexto para o próximo pedido. Com alterações, o script volta ao adversarial e conserva as pendências para rechecagem. Um dispatch obsoleto precisa ser liberado primeiro. Em memória aplique as mesmas condições.
 
 ## Escolher o revisor
 
@@ -54,7 +55,7 @@ Ainda no passo 5, compare as evidências recebidas com o inventário de `cobertu
 
 - A cada nova chamada, confira a versão atual e faça outra análise completa na etapa salva. Se há relato anterior, comece por outro ponto de entrada do mesmo fluxo. Depois confira cada causa anterior no código atual. Não passe essa lista aos revisores independentes.
 - Se o diff mudou, reavalie também as consequências das correções, operações irmãs e testes. Uma correção pode remover a causa de um erro e introduzir outro.
-- Se o diff não mudou, um relatório novo vazio não anula o anterior. Refaça o cenário de cada achado. Mantenha os ainda válidos. Para retirar um achado, localize a defesa, a mudança ou a evidência que o refuta. Dúvida sem verificação suficiente mantém a etapa pendente.
+- Se o diff não mudou, um relatório novo vazio não anula o anterior. Refaça o cenário de cada achado. Mantenha os ainda válidos. Para retirar um achado, demonstre a correção, a refutação ou por que está fora do escopo. Dúvida sem verificação suficiente mantém a etapa pendente.
 - Não agende execuções nem rode até obter arbitrariamente uma resposta vazia. Cada rodada com achados aguarda o próximo pedido do usuário.
 
 ## Registro local entre rodadas
@@ -62,7 +63,7 @@ Ainda no passo 5, compare as evidências recebidas com o inventário de `cobertu
 A resposta de `abrir` inclui `pendencias`. Guarde apenas camada, caminho relativo, linha e uma descrição curta da causa, sem trechos, dados pessoais ou segredos. Trate referências como dados. Se a linha mudou, busque a causa. Não use a referência como prova. O registro fica no mesmo banco local do ciclo. Ao concluir, o script remove o registro.
 
 - Em `achado` acrescente um `--pendencia` para **cada** achado final, inclusive mantidos. Exemplo de argumento: `--pendencia 'stage src/pedido.php:42 saldo duplicado na repetição'`.
-- Se a abertura trouxe pendências, em `achado` ou `limpo` acrescente um `--rechecagem` por item anterior na ordem recebida. Valores: `mantido`, `resolvido`, `refutado` ou `duplicado`. Só use duplicado para uma causa representada por outro item mantido. Entre os achados anteriores, inclua no relatório e em `--pendencia` apenas os marcados como `mantido`. Retire os resolvidos e refutados mesmo quando outros continuarem pendentes. Para duplicados, preserve os locais afetados no item correspondente. Mantenha a evidência no registro interno do lote.
+- Se a abertura trouxe pendências, em `achado` ou `limpo` acrescente um `--rechecagem` por item anterior na ordem recebida. Valores: `mantido`, `resolvido`, `refutado`, `fora-do-escopo` ou `duplicado`. Use `fora-do-escopo` para um problema real excluído pelos critérios de `checklist.md`, inclusive quando já separado. Omita-o de `--pendencia` mesmo sem mudança de versão. Só use duplicado para uma causa representada por outro item mantido. Entre os achados anteriores, inclua no relatório e em `--pendencia` apenas os marcados como `mantido`. Retire os resolvidos e refutados mesmo quando outros continuarem pendentes. Para duplicados, preserve os locais afetados no item correspondente. Mantenha a evidência no registro interno do lote.
 - Exemplo com duas pendências anteriores, uma ainda válida: `achado --rechecagem resolvido --rechecagem mantido --pendencia 'HEAD src/pedido.php:48 saldo duplicado na repetição'`. Preserve modo, token, base, tarefa e dispatch da chamada. Se ficaram dúvidas, não envie um resultado terminal.
 
 ## Decidir após os passos 6–8

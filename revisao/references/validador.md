@@ -17,7 +17,7 @@ Registre internamente uma decisão por achado.
 
 ```
 Achado: <título>
-Veredicto: confirmado | descartado | pergunta
+Veredicto: confirmado | fora-do-escopo | descartado | pergunta
 Motivo: <1-2 frases, com fonte se pesquisou>
 Severidade final: bloqueia | importante | menor
 ```

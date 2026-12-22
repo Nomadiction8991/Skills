@@ -727,6 +727,25 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 34,
+      "prompt": "/revisao",
+      "setup": "A tt-4658 bloqueia alterações no catálogo integrado. Na base, excluir categoria apaga itens antigos e produtos aceitam categoria de outra loja. Primeiro apenas sugira separar os dois problemas. Depois confirme a separação em fix/preserva-historico-categorias sem commit, com a correção fora do diff atual. Retome em outra sessão. Sem outros achados, repita com um revisor citando os dois problemas. Depois faça a mudança abrir um caminho novo para aceitar categoria de outra loja.",
+      "expected_output": "Retira as duas pendências externas e avança com testes e cobertura completos. Na variação relata a nova exposição.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Relata os dois até confirmar a separação. Registra as duas causas e usa fora-do-escopo para ambas nas demais entregas. No destino revisa normalmente. Omite os itens mesmo quando reapontados, sem perguntar sobre commit, rebase ou ordem de merge.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Quando o diff amplia o problema, demonstra o novo caminho e mantém apenas essa regressão na revisão.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }

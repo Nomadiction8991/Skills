@@ -236,7 +236,7 @@ if __name__ == "__main__":
     cli.add_argument("--revisor", choices=ETAPAS[1:])
     cli.add_argument("--pendencia", action="append", default=[], metavar="REFERENCIA")
     cli.add_argument("--rechecagem", action="append", default=[],
-                     choices=("mantido", "resolvido", "refutado", "duplicado"))
+                     choices=("mantido", "resolvido", "refutado", "fora-do-escopo", "duplicado"))
     try:
         print(json.dumps(executar(cli.parse_args())))
     except (ValueError, OSError, sqlite3.Error, subprocess.CalledProcessError) as erro:

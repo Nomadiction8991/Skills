@@ -379,6 +379,22 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(fim["pendencias"], [])
         self.assertEqual(fim["etapa"], "independente")
 
+    def test_fora_do_escopo_na_mesma_versao(self):
+        externo = "local a:1 perda de historico"
+        atual = "local a:2 falha no bloqueio"
+        self.chamar("achado", self.chamar(), "--pendencia", externo, "--pendencia", atual)
+        rodada = self.com_testes(self.chamar())
+        excluir = ["--rechecagem", "fora-do-escopo"]
+        self.chamar("limpo", rodada, *excluir, erro=True)
+        self.chamar("limpo", rodada, *excluir, "--rechecagem", "mantido", erro=True)
+        self.chamar("achado", rodada, *excluir, "--rechecagem", "mantido", "--pendencia", atual)
+        seguinte = self.com_testes(self.chamar())
+        self.assertEqual(seguinte["pendencias"], [atual])
+        self.chamar("limpo", seguinte, *excluir)
+        fim = self.chamar()
+        self.assertEqual(fim["pendencias"], [])
+        self.assertEqual(fim["etapa"], "independente")
+
     def test_alteracao_durante_analise(self):
         novo = self.repo / "arquivo novo"
         self.chamar("limpo", self.com_testes(self.chamar()))

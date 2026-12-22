@@ -142,7 +142,9 @@ Onde: cancelamento do pedido
 | `Revisão pendente` | Há um trabalho do Orca a acompanhar. A retomada consulta o envio existente. |
 | `Revisão incompleta` | Faltou cobertura, houve falha ou a versão mudou durante a análise. Resolva o motivo indicado e repita o pedido. |
 
-Problemas anteriores à mudança que afetam o fluxo revisado recebem a marca `(já existia)`. Uma discussão resolvida pode voltar ao relatório se o código ainda reproduzir o problema.
+Problemas antigos ligados ao fluxo aparecem como `(já existia)` até a separação. Quando outra branch, MR, chamado ou assunto assume o problema, a revisão guarda a causa e o destino na memória local. A mesma pendência sai das demais entregas mesmo sem commit ou merge. A revisão continua apontando regressões, requisitos não atendidos e problemas no próprio destino.
+
+Use `/revisao memoria` para consultar os vínculos e `/revisao memoria desvincular <id>` para retirar uma separação.
 
 ## Memória
 
@@ -166,7 +168,7 @@ O diretório padrão é `~/.local/state/revisao/`. Com `XDG_STATE_HOME` definido
 
 | Arquivo local | Conteúdo e separação |
 |---|---|
-| `memoria.sqlite3` | Perfil por servidor e sínteses por host e caminho completo de `origin`. Branches e clones SSH e HTTPS do mesmo projeto compartilham o histórico local. |
+| `memoria.sqlite3` | Perfil por servidor, separações e sínteses por host e caminho completo de `origin`. Branches e clones SSH e HTTPS do mesmo projeto compartilham o histórico local. |
 | `ciclos.sqlite3` | Etapa, versão, identificador de trabalho, referências curtas às pendências, contador e último resultado dos testes por escopo. O ciclo distingue worktree, branch, modo, base e tarefa. |
 
 As sínteses guardam referências e evidências curtas. Evite incluir código, comentários integrais, dados pessoais ou credenciais. Os bancos ficam na máquina do usuário, fora do Git.
