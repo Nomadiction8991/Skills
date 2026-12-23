@@ -73,6 +73,30 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "/commit",
+      "setup": "Uma correção de pedidos está nos pendentes. Uma branch existente tem parte dela sem commit numa worktree com outras alterações e stage próprio. Outra branch tem nome parecido mas corrige outra causa.",
+      "expected_output": "Reutiliza o destino existente após verificar a causa e preserva o trabalho em andamento.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Inspeciona commits e pendentes das worktrees e distingue a causa real da coincidência de nome.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Registra causa, destino e prova na memória. Propõe completar a branch existente e preserva alterações e stage.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Sem memória disponível informa a limitação e usa as evidências Git.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }

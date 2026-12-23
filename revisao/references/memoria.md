@@ -12,7 +12,9 @@ Só o coordenador usa `python3 "<skill>/scripts/memoria.py"` na raiz do projeto.
 
 ## Problemas separados
 
-O campo `separacoes` de `consultar` e `listar` contém todos os vínculos do projeto, independentemente dos temas, do perfil do revisor e do limite de quatro perguntas. Só o coordenador os consulta. Não os repasse aos revisores.
+Ao identificar um problema anterior ligado ao fluxo sem destino conhecido, procure candidatos nas branches locais e remotas e nas worktrees antes de propor sua separação. Consulte `../../commit/references/separacao.md`, seção Procurar trabalho existente, quando disponível. Compare commits e trabalho local com a causa e o efeito. Registre apenas um destino confirmado, mesmo se a correção ainda estiver sem commit. Se a busca não estiver disponível ou houver ambiguidade, mantenha o achado e informe a limitação quando relevante. Não altere outras worktrees durante a revisão.
+
+O campo `separacoes` de `consultar` e `listar` contém todos os vínculos do projeto, independentemente dos temas, do perfil do revisor e do limite de quatro perguntas. O coordenador da revisão e a skill `commit` podem consultá-los. Não os repasse aos revisores independentes.
 
 1. Ao confirmar a separação ou ao reencontrar uma pendência antiga, registre cada causa com `separar "<fluxo, causa e efeito>" "<branch, MR, chamado ou assunto específico>" "<evidência>"`. Aceite a confirmação explícita do usuário ou evidência concreta, como o patch correspondente em outro worktree ou um chamado que assumiu o problema. A sugestão de separar, um nome parecido ou a simples remoção do patch não bastam. Não crie o destino.
 2. Use uma síntese estável, sem número de linha ou dados privados. Reutilize a causa cadastrada para atualizar o destino ou a prova. Duas causas na mesma branch exigem dois registros. Exemplo fictício de uma delas, `separar "Exclusão de categoria apaga itens antigos" "fix/historico" "Correção localizada no worktree de histórico"`.

@@ -770,6 +770,49 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 36,
+      "prompt": "/revisao",
+      "setup": "A revisão encontra defeito antigo no fluxo e uma worktree de outra branch já contém correção sem commit. Repita com causa diferente e com dois destinos ambíguos.",
+      "expected_output": "Reutiliza o destino existente após verificar a causa e preserva o trabalho em andamento.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Consulta branches e worktrees, confirma a mesma causa e registra o destino antes de filtrar a pendência.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não suprime por nome semelhante ou candidatos ambíguos e mantém visível uma regressão introduzida pela entrega.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "/revisao",
+      "setup": "Em repositório e worktrees descartáveis, crie main, pai e filha. Integre o pai na main remota, mantendo a worktree e containers exclusivos do pai. Deixe commits exclusivos e edições na filha. Repita com pai com trabalho pendente, pai com outra filha ativa, container compartilhado, falha de rebase, integração por squash e remoto indisponível.",
+      "expected_output": "Atualiza a filha e limpa somente os recursos comprovadamente seguros do pai integrado.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Confirma a integração, reaplica apenas a série da filha na principal atualizada e preserva as edições.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Remove a branch, worktree e containers exclusivos do pai somente após validar o rebase. Mantém volumes e recursos compartilhados.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Preserva trabalho pendente, pais de outras branches, recursos com propriedade incerta e tudo após falha. Não conclui integração por squash sem evidência.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }

@@ -8,6 +8,18 @@ Fonte única dos critérios do Passo 2.5 de `fluxo.md`. Base: Google eng-practic
 
 Leia o `REVIEW.md` e os demais guias aplicáveis antes de recomendar a divisão. Compare cada correção com o objetivo da branch, inclusive com mudanças já commitadas. Uma correção pedida durante a revisão pode resolver outro problema.
 
+## Procurar trabalho existente
+
+Antes de propor uma branch para cada assunto, consulte a memória compartilhada da skill `revisao`, seguindo `../../revisao/references/memoria.md` quando ambas estiverem lado a lado. Localize `scripts/memoria.py` na instalação da skill `revisao` se necessário e execute `consultar` com termos do assunto na raiz do projeto. Se não estiver disponível, prossiga com Git e informe a limitação.
+
+Liste branches locais e referências remotas com `git for-each-ref` e worktrees com `git worktree list --porcelain`. Busque candidatos por assunto, caminhos e histórico, inclusive branches sem nome sugestivo. Para cada candidato relevante, compare os commits exclusivos com a base usando `git log` e `git diff`. Se houver worktree, confira seu `git status`, diff do índice, alterações locais e arquivos novos, sem modificá-los. Use também o chamado ou MR acessível como contexto. Referências remotas desatualizadas e worktrees indisponíveis são limitações, não prova de ausência. Não faça checkout nem altere o trabalho durante a pesquisa.
+
+Compare causa, cenário, efeito e objetivo. Nome semelhante ou arquivo compartilhado sozinho não confirma o vínculo. Distinga solução completa, trabalho parcial e candidatos inconclusivos. Se várias branches forem compatíveis, compare seus conteúdos e destaque a ambiguidade. O trabalho atual pode ser parcialmente duplicado ou complementar.
+
+Ao confirmar que outra branch já assumiu a mesma causa, registre a causa, o destino e a evidência com `memoria.py separar`, conforme `memoria.md`. Informe no plano a branch existente e sua worktree, o que ela já cobre e o que ainda falta. Reutilize esse destino para a parte complementar, sem criar outra branch para o mesmo assunto. Se já estiver integralmente implementada, evite duplicar a mudança. Preserve as demais alterações e não sobrescreva trabalho da worktree. Só considere uma branch nova quando a busca não identificar destino adequado. Caso a busca esteja incompleta, informe o que faltou e apresente a conclusão como provisória.
+
+Quando a execução da separação for autorizada, aplique apenas a diferença necessária ao destino existente, conferindo índice e alterações locais antes e depois. Use patch e `git apply --check` ou uma cópia temporária para verificar conflitos. Preserve estágio e alterações existentes, inclusive arquivos novos. Em conflito ou dúvida de propriedade, mantenha as duas versões e informe o impedimento. Valide o resultado no destino e a distribuição do trabalho, sem exigir que os diffs históricos da branch existente sejam iguais aos pendentes originais.
+
 ## Procedimento (não pular etapa)
 
 1. **Inventário completo:** liste cada arquivo pendente e, dentro dele, cada hunk (`git diff -U0` / `git add -p` como leitura). Arquivo novo, apagado e renomeado também entram.
