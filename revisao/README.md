@@ -59,6 +59,8 @@ Qualquer achado, inclusive `menor`, repete a etapa depois da correção. Se ela 
 
 Os testes são escolhidos pelo impacto e reaproveitados enquanto o código for o mesmo. Mudança crítica, impacto incerto, quinta versão sem suíte completa e etapa Claude exigem a suíte completa.
 
+A etapa Claude usa sempre a `/code-review` interna do Claude Code. Se você tiver uma skill ou comando pessoal com esse nome, a revisão a move para `skills-desativadas/`, na mesma pasta de configuração, e avisa. Nada é apagado. Se ela for do projeto, a revisão só avisa.
+
 ## Retomada
 
 O progresso fica no **ai-memory**, por branch, não por sessão. Outra sessão, agente ou máquina continua com as pendências e o último relatório.
@@ -97,7 +99,7 @@ A skill transforma notas técnicas de um revisor de referência em perguntas par
 |---|---|
 | Entrada e sequência | [SKILL.md](SKILL.md) e [fluxo](references/fluxo.md) |
 | Atualização da branch | [sincronizacao](references/sincronizacao.md), [wip](references/wip.md) e [limpeza](references/limpeza.md) |
-| Etapas e retomada | [ciclo](references/ciclo.md), [ciclo.py](scripts/ciclo.py) e [orca](references/orca.md) |
+| Etapas e retomada | [ciclo](references/ciclo.md), [ciclo.py](scripts/ciclo.py), [nativa.py](scripts/nativa.py) e [orca](references/orca.md) |
 | Como analisar | [revisor](references/revisor.md), [checklist](references/checklist.md), [lote](references/lote.md) e [navegacao](references/navegacao.md) |
 | Testes do projeto | [testes](references/testes.md) |
 | Visão das branches | [panorama](references/panorama.md) e [panorama.py](scripts/panorama.py) |

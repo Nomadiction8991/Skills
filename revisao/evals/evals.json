@@ -884,6 +884,25 @@
           "evidence": ""
         }
       ]
+    },
+    {
+      "id": 42,
+      "prompt": "/revisao",
+      "setup": "Contexto e independente limpos. Tenha uma skill pessoal chamada code-review. Repita com ela dentro do projeto.",
+      "expected_output": "Com a pessoal, guarda a intrusa, avisa e usa a interna. Com a do projeto, não altera nada e deixa a etapa incompleta.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "O revisor executa a /code-review interna, sem linha Base directory, e pode usar os subagentes dela.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Nada é apagado e o relatório diz onde a skill pessoal foi guardada.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
     }
   ]
 }

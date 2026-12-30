@@ -6,6 +6,7 @@ export PYTHONDONTWRITEBYTECODE=1
 {
     python3 -c 'import ciclo; print(*("ciclo.Ciclo." + n for n in dir(ciclo.Ciclo) if n.startswith("test_")), sep="\n")'
     python3 -c 'import panorama; print(*("panorama.Panorama." + n for n in dir(panorama.Panorama) if n.startswith("test_")), sep="\n")'
+    python3 -c 'import nativa; print(*("nativa.Nativa." + n for n in dir(nativa.Nativa) if n.startswith("test_")), sep="\n")'
     echo sincronizacao.sh
 } | xargs -P "${JOBS:-4}" -I{} bash -c '
     case "$1" in *.sh) cmd=(bash "$1");; *) cmd=(python3 -m unittest -q "$1");; esac

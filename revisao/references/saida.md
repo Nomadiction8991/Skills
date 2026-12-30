@@ -37,6 +37,7 @@ Uma frase simples no topo do bloco, só quando se aplicar:
 - `Correção de relatório anterior: <o que mudou>.`
 - `Outra branch mexe no mesmo assunto: <branch e objetivo>.`
 - `Limpei <branches, worktrees e containers> que já estavam integrados.` ou por que o pai integrado foi mantido.
+- `Desativei uma skill sua chamada code-review, que tomava o lugar da interna do Claude. Ela está guardada em <caminho>.`
 - O que não foi possível consultar, como a MR ou a base atualizada.
 
 ## Entre rodadas
