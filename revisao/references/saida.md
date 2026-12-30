@@ -1,90 +1,60 @@
-# Formato de saída
+# Formato do relatório
 
-Responda em PT-BR. Entregue só os achados, em linguagem que qualquer leigo entende, dentro de um bloco que cabe na tela.
+A resposta final é um único bloco ` ```markdown `, em PT-BR, sem texto antes ou depois. Linhas de até 70 caracteres. Sem emojis, tabelas, elogios, resumo das etapas, contagens ou suspeitas descartadas.
 
-## Regras gerais
-
-- **Só achados.** Nada de cabeçalho, veredicto, resumo, pontos positivos, perguntas para o time, transcrições de comentários ou pacote de correção. As exceções estão em "Avisos".
-- **Tudo dentro de um bloco ` ```markdown `.** O bloco mostra cor e separa o relatório da conversa.
-- **Quebra de linha manual.** Cada linha tem no máximo cerca de 70 caracteres, quebrada entre palavras. O bloco não quebra sozinho; linha longa some à direita.
-- **Linguagem simples e resumida.** Escreva para quem não conhece o código: o que acontece, com palavras do dia a dia. Título, explicação e "Como corrigir" não levam nome de função, variável, endpoint, formato de dados, SHA ou número de linha.
-- **Nome de sistema e de canal:** use os termos que os guias do repo usam (`AGENTS.md`, `CLAUDE.md`, `README.md`). Sem termo no guia, descreva pelo papel, sem sigla.
-- **Único lugar com caminho e linha:** `Onde`.
-
-## Entrega pela sessão principal
-
-Antes de enviar, confira se a resposta inteira cabe em um único bloco delimitado por três crases, com `markdown` na abertura. Termine na última crase. Aplique também após uma pausa do Orca. Deixe de fora contagens do revisor, suspeitas descartadas, justificativas, recapitulação das etapas e lembretes de Git.
-
-Se precisar devolver o turno enquanto o Orca trabalha, entregue apenas este bloco:
+## Achado
 
 ```markdown
-Revisão pendente — aguardando o revisor pelo Orca.
+### 1. Cancelar duas vezes devolve o estoque em dobro — importante
+
+Se a confirmação demorar e o cancelamento for repetido, a loja
+pode vender unidades que já não tem. O saldo deve voltar uma vez.
+
+Como corrigir: devolver apenas as unidades ainda pendentes.
+
+Onde: cancelamento do pedido
+  `src/Pedido.php:42`
 ```
 
-Na retomada, use o resultado registrado dos testes. Se foram executados antes da pausa, não diga que rodaram agora. Com achados confirmados, entregue os itens completos, inclusive menores. Com ciclo concluído, todos os pontos descartados e nenhum aviso aplicável, a resposta inteira é:
-
-```markdown
-Nenhum achado.
-```
-
-## Achados anteriores
-
-Em toda rodada, mostre cada problema anterior confirmado no código atual e pertinente à entrega conforme `checklist.md`, mesmo quando for o único achado ou todos os testes tiverem passado. Acrescente `(ainda pendente)` antes do travessão no título. Use o formato completo abaixo, com severidade, impacto, como corrigir e localização atual. Se ocorrer só nas alterações preparadas, indique isso em `Onde`.
-
-Liste os pendentes junto dos novos, uma vez por causa, em ordem de severidade. Não substitua os detalhes por um aviso genérico. Omita os resolvidos, refutados e fora do escopo, inclusive dos avisos e sugestões de correção.
-
-## Formato do achado
-
-```
-### 1. <título curto> — <severidade>
-
-<2 a 3 frases: o que acontece, em que situação, por que é um problema e qual é o resultado certo>
-
-Como corrigir: <uma frase, em linguagem de negócio>
-
-Onde: <tela, ação ou fluxo>
-  `<arquivo:linha>`
-```
-
-- **Título:** cabeçalho `###`, número e severidade no fim. Problema que já existia antes da mudança leva `(já existia)` antes do travessão.
-- **Severidade** conforme `checklist.md`.
-- **Ordem:** bloqueia > importante > menor. Todo achado validado entra numerado, sem teto e sem agrupar à força.
-- **Onde:** âncora curta (tela, ação ou fluxo) e, na linha seguinte, `arquivo:linha`. Para comportamento, localize a linha que comprova o efeito. Use apenas o arquivo quando o problema não tiver linha própria, como um binário. Se o problema depender da camada, indique aqui se ocorre no commit, no stage ou na cópia local.
-- **Fonte:** só quando o achado veio de pesquisa: norma ou doc com URL, em linha própria depois de `Como corrigir`.
-- Uma linha em branco entre um achado e outro.
+- Escreva para quem não conhece o código: o que acontece, quando, por que é problema e o resultado certo, em 2 ou 3 frases. Caminho, linha e nome técnico só em `Onde`.
+- Use os nomes de sistemas e telas dos guias do projeto.
+- Ordem: `bloqueia`, `importante`, `menor`. Entram todos os confirmados, um por causa, sem limite.
+- Antes do travessão, acrescente `(ainda pendente)` ao que já foi relatado e continua, com o formato completo, ou `(já existia)` ao problema anterior à mudança.
+- Problema só no stage ou no commit: diga em `Onde`.
+- Achado de pesquisa: linha `Fonte:` com a URL depois de `Como corrigir`.
+- Credencial exposta: nunca mostre o valor.
+- Coesão: em `Como corrigir`, diga o objetivo da MR separada.
+- Resolvidos, refutados e fora do escopo não aparecem. Não diga que algo já foi corrigido.
 
 ## Avisos
 
-Uma frase no topo do bloco, só quando se aplicar, sem formato de achado, em linguagem simples (sem siglas como spec, suíte ou eval):
+Uma frase simples no topo do bloco, só quando se aplicar:
 
-- Se há MR ou chamado mas o objetivo permanece indefinido, use `Não consegui conferir se todas as alterações fazem parte do pedido porque o objetivo não está claro.`
-- Pedido sem descrição, ticket ou spec: `Não conferi se a mudança faz o que foi pedido: não achei MR, chamado ou documento descrevendo o pedido.`
-- Testes direcionados ou reutilizados → informe o grupo ou a suíte completa. Com plano `reutilizar`, diga que aproveitou a aprovação anterior. Só diga que rodou agora se executou os testes nesta chamada. Indique se os testes locais não representam uma camada separada.
-- Testes não executados e sem aprovação reutilizável: `Não rodei os testes: <motivo em palavras simples, ex.: o projeto não tem testes automáticos>.`
-- Correção de relatório anterior: `Correção de relatório anterior: <o que foi corrigido>.`
-- Escopo vazio → informe que não há mudanças. Base indeterminável ou MR fechada ou mergeada → avise e faça apenas a pergunta necessária.
-- Limitação de memória, integração ou ferramenta → diga o que não foi possível verificar ou retomar.
-- Etapa pendente ou incompleta → aviso de `ciclo.md`. Se a cobertura continuar parcial após tentar retomá-la, diga qual fluxo ou camada faltou e o motivo concreto da interrupção. Se o agente não informou o ponto de parada e ficou inacessível, explicite essa limitação. Nunca declare ausência de achados nesse caso.
+- `Não conferi se a mudança faz o que foi pedido: não achei MR, chamado ou documento descrevendo o pedido.`
+- `Não consegui conferir se todas as alterações fazem parte do pedido porque o objetivo não está claro.`
+- `Rodei os testes de <grupo>.`, `Rodei todos os testes.` ou `Aproveitei a aprovação anterior dos testes.`
+- `Não rodei os testes: <motivo simples>.`
+- `Correção de relatório anterior: <o que mudou>.`
+- `Outra branch mexe no mesmo assunto: <branch e objetivo>.`
+- `Limpei <branches, worktrees e containers> que já estavam integrados.` ou por que o pai integrado foi mantido.
+- O que não foi possível consultar, como a MR ou a base atualizada.
 
-## Etapa limpa com ciclo em andamento
+## Entre rodadas
 
-Entregue no bloco, junto dos avisos aplicáveis, e pare. Exemplo para a primeira etapa:
+Etapa limpa não é resposta final. Escreva só uma linha, fora do bloco, e continue:
 
-```text
-Etapa de contexto concluída sem achados.
-Para iniciar a revisão independente, peça /revisao novamente.
-```
+- `Contexto sem achados. Iniciando a revisão independente.`
+- `Independente sem achados. Iniciando a etapa final com o Claude.`
 
-Adapte à etapa e repita o comando com o mesmo escopo. Não declare o ciclo concluído.
+Na página do ai-memory, grave `Etapa <nome> concluída sem achados.` com os avisos da rodada. No bloco final, junte os avisos de todas as rodadas, sem repetir.
 
-## Sem achados
+## Fechamento
 
-Só após concluir o ciclo sem pendências, use `Nenhum achado.` dentro do bloco.
+| Situação | Texto |
+|---|---|
+| As três etapas limpas | `Nenhum achado.` |
+| Falta ai-memory ou Serena | O bloco de `requisitos.md`, sozinho |
+| Revisor do Orca trabalhando | `Revisão pendente — aguardando o revisor pelo Orca.` |
+| Faltou cobertura, acesso ou teste | `Revisão incompleta — <etapa, o que faltou e por quê>.` com os achados já validados |
 
-## Regras
-
-- **Só diagnóstico:** nunca aplique correção, nunca altere arquivo e nunca diga que um problema já está corrigido.
-- **Só código:** achado, `Como corrigir` e `Onde` falam do código. Em achado de coesão, indique o destino da mudança independente em `Como corrigir`. Não critique a redação da MR.
-- **Decisão interna da empresa** não vira achado e não aparece no relatório.
-- No relatório, não use `## ...` nem tabelas. Não use blocos `Linguagem simples / Linguagem técnica / Recomendação`.
-- Sem emojis.
+Com qualquer achado, termine nos achados.

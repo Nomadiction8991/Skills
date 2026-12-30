@@ -1,51 +1,42 @@
-# Preparação Git antes da revisão
+# Atualizar a branch antes da revisão
 
-Só o coordenador executa este passo, uma vez por novo pedido de revisão, antes de capturar o diff, abrir o ciclo ou planejar testes. Vale também para `git`, `branch` e ponto fixo. Nunca repita dentro da etapa, em retornos de agentes, em `/revisao memoria` ou ao recuperar um trabalho do Orca. Se houver uma revisão ativa no worktree, preserve a versão e retome o trabalho existente.
+Só o coordenador, uma vez por rodada. Objetivo: revisar a branch sobre o pai atual sem perder nada local. Nunca faça push, `reset --hard`, `clean`, ou operação forçada. A limpeza fica em `limpeza.md`, depois da atualização.
 
-## Identificar o ponto de partida e atualizar as referências
+## 1. Fotografar e buscar
 
-1. Na raiz, confira `git status --porcelain=v2 --branch`, `git branch --show-current`, `git worktree list --porcelain` e `git remote -v`. Guarde o caminho, branch, HEAD e camadas locais iniciais. Não exponha credenciais dos remotos. Registre as pontas locais e remotas e os vínculos **antes do prune** com `git for-each-ref --format='%(refname) %(objectname) %(upstream)' refs/heads refs/remotes`. Resolva expressões relativas como `HEAD~2` sobre o HEAD que será revisado. Proteja qualquer branch indicada como base ou ponto de comparação.
-2. Identifique o remoto da principal pelo upstream de `main` e pelo projeto da MR. Use `origin` quando for o remoto do projeto. Sem `main`, confira a branch padrão do remoto. Não escolha entre forks por palpite. Em projeto local sem remoto, informe a limitação e prossiga com o escopo local.
-3. Execute sempre `git fetch --prune --no-prune-tags <remoto>` para os remotos envolvidos. Confira antes se os refspecs atualizam apenas referências de acompanhamento do remoto, sem espelhar branches locais ou tags. Se a consulta falhar, não use referências antigas para rebase ou limpeza. Informe a falha e mantenha a revisão pendente.
-4. Reconfira a branch atual. Em HEAD destacado, preserve o ponto e faça só a atualização das referências remotas. Em conflito ou operação Git em andamento, não interfira. Não interrompa trabalho iniciado por outra pessoa.
+1. Confira `git status --porcelain=v2 --branch`, `git worktree list --porcelain` e a branch atual. Se houver conflito, rebase em andamento ou revisor ativo, não mexa.
+2. **Antes do fetch**, guarde as pontas com `git for-each-ref --format='%(refname) %(objectname) %(upstream)' refs/heads refs/remotes`.
+3. Rode `git fetch --prune --no-prune-tags <remoto>`. Se os refspecs espelham branches locais ou tags, não faça prune. Se o fetch falhar, não faça rebase com referências antigas: revise a versão local e avise que a base pode estar desatualizada. Projeto sem remoto: avise e siga.
+4. HEAD destacado: só fetch.
 
-## Determinar a cadeia antes de mover qualquer branch
+## 2. Descobrir a cadeia
 
-- Parta da branch atual. Consulte `escopo.py` para o pai imediato e suba de pai em pai até a principal. Pare na principal se já estiver nela. Para cada ancestral use sua própria configuração `branch.<nome>.base`, destino da MR, hierarquia do Orca e histórico de criação. Consulte o reflog do worktree correspondente. O pai do worktree atual não serve para todos os níveis.
-- A base explícita de comparação e a remota homônima não definem por si só a ascendência. Confirme inferências fracas com a MR ou o histórico. Se o pai foi integrado e removido, confira a integração e o novo destino antes de pular esse nível. Em caso de ciclo, ambiguidade ou histórico reescrito sem ponto de separação confiável, não faça rebase por tentativa. Informe exatamente qual ligação falta.
-- Registre a ponta de cada branch e o limite antigo dos commits exclusivos de cada filha **antes** de reescrever o pai. Use `git merge-base --all <pai-antigo> <filha>` quando o ancestral for único e a história confirmar esse limite. Se o pai já sofreu rebase, confira o reflog e `git merge-base --fork-point`. Não reaplique commits antigos do pai na filha.
-- Confira em quais worktrees as branches estão abertas. Trabalhe na própria pasta de cada uma com `git -C <pasta>`. Para branches sem worktree, use um worktree temporário exclusivo fora do projeto, removido ao concluir se estiver limpo. Não troque a branch da pasta do usuário. Não mova referências por trás de um worktree em uso.
+Comece pela branch atual e suba de pai em pai até a principal, com `escopo.py`, `branch.<nome>.base`, destino da MR, Orca e reflog de cada branch. Ligação fraca exige confirmação pela MR ou pelo histórico. Se continuar ambígua, não faça rebase: revise com a base confirmada e informe a ligação que falta.
 
-## Atualizar da principal até a branch atual
+Guarde o **limite antigo** de cada filha antes de mover o pai: `git merge-base --all <pai-antigo> <filha>`, se for único. Pai já reescrito: confira o reflog e `git merge-base --fork-point`. Commit antigo do pai não pode ser reaplicado na filha.
 
-1. Compare a principal local com a remota após o fetch. Se faltar a local, crie-a acompanhando a remota confirmada. Para um pai disponível só no remoto, confirme a identidade e crie a cópia local acompanhando a branch correta antes de atualizar a cadeia. Se estiver atrás, avance com `git merge --ff-only <remoto>/main` no worktree da principal. Se estiver à frente, preserve os commits locais. Se divergiu, pare e informe a divergência. Nunca reescreva a principal.
-2. Percorra apenas a cadeia confirmada, da raiz até a atual. Em cada filha confira também se a remota correspondente avançou. Incorpore avanços lineares por fast-forward antes de reaplicar os commits da filha. Reconfira o limite antigo com a ponta efetiva da filha. Se a filha atual divergiu da sua remota, siga `wip.md` antes de usar stash ou interromper. Para outro ancestral divergente, diferencie commits já reaplicados de mudanças remotas inéditas pelo histórico e pelos patches. Não duplique commits nem descarte trabalho para forçar a atualização. Se não puder reconciliar com segurança, sinalize a divergência.
-3. Para cada ligação, teste `git merge-base --is-ancestor <pai-atualizado> HEAD` na filha. Se já contém o pai, siga para o próximo nível. Se basta avançar, use `git merge --ff-only <pai-atualizado>`. Caso contrário, aplique `git rebase --no-update-refs --no-autostash --onto <pai-atualizado> <limite-antigo>` na filha. Preserve merges relevantes com `--rebase-merges`. Confira a série de commits antes e depois com `git range-diff` e confirme a nova ascendência. Não propague um resultado duvidoso. Nunca use push.
-4. Confira **todas** as ligações mesmo quando a principal já estava atualizada. Em `main → filho-1 → filho-2`, se só `filho-1` avançou, atualize `filho-2`. Em `filho-3` ligado diretamente à `main`, atualize só `main → filho-3`. Não faça rebase das irmãs.
+**Pai já integrado:** confirme pela MR e pela ancestralidade, ou pelos patches em caso de squash. Branch remota ausente não prova integração. Confirmado, a principal vira o novo pai da filha. Atualize `branch.<nome>.base` se ele existir. O pai só é limpo depois que a filha estiver atualizada e conferida.
 
-### Pai já integrado à principal
+## 3. Atualizar, da principal até a atual
 
-Após o fetch, confira o destino real e o estado da MR ou PR do pai, além da ponta atualizada da principal. Integração confirmada por ancestralidade permite continuar. Para squash ou histórico reescrito, confirme a integração no servidor e compare os patches e a série efetiva. A mera ausência da branch remota, o nome ou uma semelhança parcial não comprovam integração. Preserve o limite antigo da filha e confira se o pai tem commits locais, pendentes ou conteúdo não integrado. Se houver incerteza, preserve o pai e informe o motivo.
+Trabalhe na worktree de cada branch com `git -C`. Branch sem worktree: use uma temporária fora do projeto, criada e removida por você. Não toque em worktree alheia ocupada ou com mudanças, nem em irmãs.
 
-Quando confirmado, use a principal atualizada como novo pai da filha. Reaplique somente os commits exclusivos da filha a partir do limite antigo, seguindo as regras de proteção e rebase acima. Confira `range-diff`, as alterações locais restauradas e que a principal é ancestral da filha. Atualize os vínculos locais de base e a hierarquia do Orca para o novo pai, usando as operações documentadas para o ambiente. Preserve a referência anterior até confirmar o resultado. Em conflito ou falha de restauração, não limpe o pai.
+1. **Principal:** `git merge --ff-only <remoto>/<principal>`. À frente: preserve. Divergiu: pare e informe. Nunca a reescreva.
+2. **Remota da própria filha:** avanço linear entra por fast-forward. Se a branch atual divergiu da remota, siga `wip.md`. Se foi um ancestral, não descarte nem duplique commits: informe.
+3. **Pai:** se já é ancestral, nada a fazer. Se basta avançar, `--ff-only`. Senão:
 
-Após sucesso e antes de recapturar o escopo, limpe somente a branch pai integrada, sua worktree e seus containers exclusivos conforme abaixo. A solicitação de revisão autoriza essa limpeza do pai quando todos os critérios forem comprovados. Não remova branches remotas, volumes ou dados.
+```bash
+git rebase --no-update-refs --no-autostash --onto <pai-atualizado> <limite-antigo>
+```
 
-1. Confira novamente o SHA do pai, a integração, o novo pai da filha e se nenhuma outra branch ativa, worktree, processo ou revisão depende do pai. Confira o status do pai, arquivos ignorados, submódulos, operações Git e dados locais. Se houver alterações, arquivos próprios, uso ativo, dependências ou dúvida sobre perda de conteúdo, preserve os recursos afetados e informe o motivo. Não apague trabalho para permitir a limpeza.
-2. Identifique os containers pela configuração efetiva do projeto e pelos metadados de Compose e worktree. Verifique projeto, caminhos, montagens e uso por outras worktrees. Pare e remova somente containers comprovadamente exclusivos daquela worktree. Não use comandos globais, não remova volumes ou redes compartilhadas e não execute `down` sem verificar seu escopo e efeitos. Se a identificação falhar, preserve os containers e informe a limitação.
-3. Para worktree gerenciada pelo Orca, use a CLI e a documentação da versão instalada para removê-la e atualizar seus metadados. Para Git puro, use `git worktree remove <caminho>` sem força, somente depois de verificar que não há arquivos locais a preservar. Se a remoção falhar, não force. Remova a branch local depois que a worktree sair e a integração da ponta local for comprovada. Use `git branch -d` quando o Git aceitar. Em squash, se o Git recusar `-d`, só use `git branch -D` depois de comprovar pela MR e pelos patches que toda a ponta local está integrada, confirmar que não há commits exclusivos e guardar uma referência de recuperação fora de `refs/heads`. Se qualquer prova faltar, preserve a branch. Registre o que foi removido e o que permaneceu.
+Preserve merges relevantes com `--rebase-merges`. Confira com `git range-diff` e `git merge-base --is-ancestor`. Confira todas as ligações, mesmo com a principal em dia.
 
-### Proteger o trabalho local
+## 4. Proteger o trabalho local
 
-Antes de cada operação que muda a ponta, confira novamente a branch, o SHA e o estado do worktree. Não altere outro worktree ocupado ou com mudanças locais. Preserve uma referência de recuperação das pontas a reescrever fora de `refs/heads` até conferir o resultado. Não use `reset --hard`, `clean` ou opções de força.
+- Antes de reescrever, guarde cada ponta em `refs/revisao/<id>/`. Apague só as referências que você criou, depois de conferir o resultado.
+- Com edições, use `git stash push --include-untracked -m <id-único>` e guarde o SHA. Antes de mover a ponta, confira se a operação sobrescreveria arquivos ignorados ou submódulos.
+- Restaure com `git stash apply --index <sha>`, inclusive em falha. Compare stage, disco e arquivos novos com o estado inicial. Só então remova essa entrada, identificada pelo SHA. Nunca use `pop`.
+- Conflito no rebase: aborte só o que você iniciou, restaure e informe a ligação afetada. Não escolha um lado automaticamente.
+- Restauração com conflito: mantenha a cópia, diga onde está e deixe a revisão pendente.
 
-Fora do caso de divergência tratado em `wip.md`, se a branch atual precisar mudar e houver edições, preserve stage, alterações fora dele e arquivos novos com `git stash push --include-untracked -m <identificador-único>`. Confira que foi criada uma entrada própria, guarde seu SHA e confirme que o worktree permite a operação. Antes de mover a ponta, verifique se a operação sobrescreveria arquivos ignorados ou mudanças em submódulos. Se houver risco, preserve o estado e informe a pendência. Restaure com `git stash apply --index <sha>` inclusive se a atualização falhar. Confira as três camadas antes de remover exclusivamente a entrada criada, identificada de novo pelo SHA. Não use `pop` às cegas. Se a restauração conflitar, mantenha a cópia, informe como localizá-la e não declare a etapa limpa.
-
-Em conflito na integração de `wip.md`, siga a resolução e restauração de lá. Nos demais casos, aborte somente o rebase que você iniciou. Preserve as cópias necessárias, informe a ligação afetada e os níveis já atualizados. Pare antes dos testes e da limpeza de branches. Nunca resolva conflitos escolhendo automaticamente um lado. Após sucesso, remova apenas as referências temporárias criadas por você, confirmando os SHAs.
-
-## Limpar branches locais e recapturar o escopo
-
-- Compare os vínculos anteriores com as referências após o prune. Selecione branches locais com remota removida ou integração confirmada no destino remoto, inclusive quando a remota ainda existe. Confira o destino real da MR. Não confunda a própria remota de acompanhamento com o destino da integração.
-- Exclua da limpeza a principal, a branch atual, a cadeia ativa, bases de comparação, branches protegidas, branches abertas em qualquer worktree e pais de outras branches em uso. Preserve branches sem evidência de publicação ou integração. Nunca remova uma branch só porque está marcada como `gone`.
-- Exija que `git merge-base --is-ancestor refs/heads/<nome> refs/remotes/<remoto>/<destino>` confirme que a ponta local inteira está integrada. Na dúvida sobre commits exclusivos, squash ou histórico reescrito, preserve a branch. Reconfira o SHA antes de executar `git branch -d -- <nome>` individualmente. Se o Git recusar, preserve a branch. Nunca use `-D` na limpeza geral nem apague branches no servidor. A remoção da worktree do pai integrado segue exclusivamente a seção Pai já integrado à principal.
-- Confira branch e caminho originais, estado local, pontas e relações finais. Informe brevemente as atualizações e exclusões realizadas no andamento. Recalcule o inventário e o pai imediato no passo 1. Se a sincronização mudou a base ou a versão, não transporte aprovações antigas para a versão nova.
+Ao final, confirme que está na branch e na pasta originais. Relate em uma frase o que mudou.

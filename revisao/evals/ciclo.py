@@ -1,5 +1,4 @@
 """Testes de integração do coordenador com Git e processos independentes."""
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -17,7 +16,8 @@ class Ciclo(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.repo = Path(temp.name) / "repo"
         self.repo.mkdir()
-        self.env = dict(os.environ, XDG_STATE_HOME=str(self.repo.parent / "estado"))
+        self.env = dict(os.environ)
+        self.estado = self.repo.parent / "estado.json"
         self.git("init", "-q", "-b", "main")
         self.arquivo = self.repo / "a"
         self.arquivo.write_text("antes")
@@ -33,13 +33,11 @@ class Ciclo(unittest.TestCase):
         self.git("-c", "user.name=Teste", "-c", "user.email=t@example.org",
                  "commit", "--no-gpg-sign", "-qm", "teste")
 
-    def chamar(self, acao="abrir", anterior=None, *opcoes, modo="git", erro=False, confirmar=True):
-        cmd = [sys.executable, str(SCRIPT), modo, acao, *opcoes]
+    def chamar(self, acao="abrir", anterior=None, *opcoes, erro=False, confirmar=True):
+        cmd = [sys.executable, str(SCRIPT), acao, "--base", "main", *opcoes, "--estado", str(self.estado)]
         if acao == "limpo" and anterior and confirmar:
             cmd += ["--cobertura-completa", anterior["etapa"]]
-        if anterior:
-            cmd += ["--token", anterior["token"]]
-        proc = subprocess.run(cmd, cwd=self.repo, env=self.env, capture_output=True, text=True)
+        proc = subprocess.run(cmd, cwd=self.repo, env=self.env, capture_output=True, text=True, encoding="utf-8")
         if erro:
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("Revisão pendente", proc.stderr)
@@ -51,12 +49,24 @@ class Ciclo(unittest.TestCase):
         return self.chamar("planejar", atual, "--impacto", impacto, "--grupo", grupo,
                            "--ambiente", ambiente, *extra)
 
-    def com_testes(self, atual, *base, modo="git"):
+    def com_testes(self, atual, *base):
         plano = self.chamar("planejar", atual, *base, "--impacto", "restrito",
-                            "--ambiente", "teste", "--grupo", "pedidos", modo=modo)
+                            "--ambiente", "teste", "--grupo", "pedidos")
         if plano["plano"] == "executar":
-            return self.chamar("passou", plano, *base, modo=modo)
+            return self.chamar("passou", plano, *base)
         return plano
+
+    def ate_claude(self):
+        for _ in range(2):
+            self.chamar("limpo", self.com_testes(self.chamar()))
+        return self.chamar()
+
+    def avancar_main(self, texto="novo", arquivo="da-main"):
+        self.git("switch", "-q", "main")
+        (self.repo / arquivo).write_text(texto)
+        self.commit()
+        self.git("switch", "-q", "feature")
+        self.git("-c", "user.name=T", "-c", "user.email=t@example.org", "rebase", "-q", "main")
 
     def escopo(self, *args):
         cmd = [sys.executable, str(SCRIPT.with_name("escopo.py")), *args]
@@ -78,15 +88,13 @@ class Ciclo(unittest.TestCase):
         (self.repo / "arquivo [1]").write_text("registro.save()\n")
         (self.repo / "atalho").symlink_to("a")
         antes = self.git("status", "--porcelain")
-        pistas = self.pistas("auto", "--base", "main")
+        pistas = self.pistas("--base", "main")
         self.assertEqual(pistas["commits", "a"]["reversao"], ["+2"])
         for camada in ("stage", "local"):
             self.assertEqual(pistas[camada, "a"]["estado"], ["-1", "+1"])
             self.assertEqual(pistas[camada, "a"]["reversao"], ["=2"])
         self.assertEqual(pistas["novo", "arquivo [1]"]["gravacao"], ["+1"])
         self.assertEqual(pistas["novo", "atalho"], "conferir manualmente")
-        self.assertEqual(list(self.pistas("branch", "--base", "main")), [("commits", "a")])
-        self.assertNotIn(("commits", "a"), self.pistas("git"))
         self.assertEqual(antes, self.git("status", "--porcelain"))
 
     def test_pistas_exclusao_e_binario(self):
@@ -94,7 +102,7 @@ class Ciclo(unittest.TestCase):
         self.commit()
         self.arquivo.unlink()
         (self.repo / "dados").write_bytes(b"\x00request.validate()")
-        pistas = self.pistas("git")
+        pistas = self.pistas("--base", "main")
         self.assertEqual(pistas["local", "a"]["entrada"], ["-1"])
         self.assertEqual(pistas["novo", "dados"], "conferir binário")
 
@@ -152,12 +160,12 @@ class Ciclo(unittest.TestCase):
         for camada in ("commitados", "stage", "locais"):
             self.assertEqual(e[camada], ["a"])
         base = ("--base", e["pai"])
-        inicio = self.chamar("abrir", None, *base, modo="auto")
+        inicio = self.chamar("abrir", None, *base)
         self.arquivo.write_text("mudou")
-        self.chamar("limpo", inicio, *base, modo="auto", erro=True)
-        novo = self.chamar("abrir", None, *base, modo="auto")
+        self.chamar("limpo", inicio, *base, erro=True)
+        novo = self.chamar("abrir", None, *base)
         self.git("add", "a")
-        self.chamar("limpo", novo, *base, modo="auto", erro=True)
+        self.chamar("limpo", novo, *base, erro=True)
         self.assertEqual(self.escopo("--base", "main")["fonte"], "informada")
 
     def test_pai_explicito_e_raiz(self):
@@ -223,7 +231,6 @@ class Ciclo(unittest.TestCase):
             novo = self.planejar(self.chamar())
             self.assertEqual(novo["plano"], "executar")
             self.assertEqual(novo["testes"]["tipo"], "completa")
-            self.chamar("passou", plano, erro=True)
             self.arquivo.write_text("mudou")
             self.chamar("passou", novo, erro=True)
 
@@ -231,8 +238,9 @@ class Ciclo(unittest.TestCase):
         inicial = self.planejar(self.chamar(), "critico")
         self.assertEqual(inicial["plano"], "executar")
         self.chamar("limpo", self.chamar("passou", inicial))
-        for etapa in ("independente", "adversarial", "claude"):
-            plano = self.planejar(self.chamar(), "restrito", etapa)
+        for etapa in ("independente", "claude"):
+            aberta = self.chamar()
+            plano = self.planejar(aberta, "restrito", etapa)
             self.assertEqual(plano["etapa"], etapa)
             self.assertEqual(plano["plano"], "reutilizar")
             self.assertEqual(plano["testes"]["tipo"], "completa")
@@ -243,9 +251,7 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(reserva["dispatch"], "reservado")
 
     def test_claude_exige_completa_e_reutiliza_apos_conclusao(self):
-        for _ in range(3):
-            self.chamar("limpo", self.com_testes(self.chamar()))
-        final = self.chamar()
+        final = self.ate_claude()
         self.chamar("reservar", final, "--revisor", "claude", erro=True)
         plano = self.planejar(final)
         self.assertEqual(plano["plano"], "executar")
@@ -261,14 +267,14 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(novo["testes"]["contador"], 0)
 
     def test_recibo_nao_autoriza_outro_agente(self):
-        for etapa, proxima in zip(("contexto", "independente", "adversarial"),
-                                  ("independente", "adversarial", "claude")):
-            atual = self.chamar()
-            recibo = self.chamar("limpo", self.com_testes(atual))
-            self.assertEqual(recibo, dict(parar=True, etapa=etapa, proxima=proxima))
-            self.chamar("reservar", atual, "--revisor", proxima, erro=True)
-            self.chamar("reservar", None, "--revisor", proxima, erro=True)
-            self.chamar("limpo", atual, erro=True)
+        atual = self.chamar()
+        recibo = self.chamar("limpo", self.com_testes(atual))
+        self.assertEqual(recibo, dict(parar=False, etapa="contexto", proxima="independente"))
+        recibo = self.chamar("limpo", self.com_testes(self.chamar()))
+        self.assertEqual(recibo, dict(parar=False, etapa="independente", proxima="claude"))
+        # Avançar exige abrir outra rodada: o recibo não deixa pular direto para o revisor.
+        self.chamar("reservar", atual, "--revisor", "independente", erro=True)
+        self.chamar("limpo", atual, erro=True)
 
     def test_correcao_nao_libera_proxima_etapa(self):
         self.chamar("limpo", self.com_testes(self.chamar()))
@@ -278,12 +284,12 @@ class Ciclo(unittest.TestCase):
         self.arquivo.write_text("corrigido")
         nova = self.chamar()
         self.assertEqual(nova["etapa"], "independente")
-        self.chamar("reservar", nova, "--revisor", "adversarial", erro=True)
+        self.chamar("reservar", nova, "--revisor", "claude", erro=True)
         self.chamar("limpo", nova, erro=True)
 
     def test_retomada_e_conclusao(self):
         antes = self.git("status", "--porcelain")
-        for etapa in ["contexto", "independente", "adversarial", "claude"]:
+        for etapa in ["contexto", "independente", "claude"]:
             for resultado in (["limpo"] if etapa == "claude" else ["achado", "limpo"]):
                 atual = self.chamar()
                 self.assertEqual(atual["etapa"], etapa)
@@ -304,9 +310,9 @@ class Ciclo(unittest.TestCase):
         self.assertEqual(self.chamar()["etapa"], "contexto")
         self.assertEqual(antes, self.git("status", "--porcelain"))
 
-    def test_claude_so_depois_de_adversarial_limpo(self):
+    def test_claude_so_depois_de_independente_limpo(self):
         atual = self.chamar()
-        for etapa in ("contexto", "independente", "adversarial"):
+        for etapa in ("contexto", "independente"):
             self.chamar("reservar", atual, "--revisor", "claude", erro=True)
             self.chamar("achado", atual, "--pendencia", "menor a:1")
             parado = self.com_testes(self.chamar())
@@ -324,7 +330,7 @@ class Ciclo(unittest.TestCase):
         self.chamar("reservar", self.chamar(), "--revisor", "claude", erro=True)
         self.arquivo.write_text("corrigido")
         revisao = self.chamar()
-        self.assertEqual(revisao["etapa"], "adversarial")
+        self.assertEqual(revisao["etapa"], "independente")
         self.assertEqual(revisao["pendencias"], ["a:1 saldo"])
         self.chamar("reservar", revisao, "--revisor", "claude", erro=True)
         self.chamar("limpo", self.com_testes(revisao), "--rechecagem", "resolvido")
@@ -333,10 +339,7 @@ class Ciclo(unittest.TestCase):
         self.chamar("reservar", self.com_testes(liberado), "--revisor", "claude")
 
     def test_falha_local_antes_da_reserva_final(self):
-        atual = self.chamar()
-        for _ in range(3):
-            self.chamar("limpo", self.com_testes(atual))
-            atual = self.chamar()
+        atual = self.ate_claude()
         self.chamar("achado", atual, "--pendencia", "teste falhou")
         parado = self.chamar()
         self.chamar("reservar", parado, "--revisor", "claude", erro=True)
@@ -344,17 +347,14 @@ class Ciclo(unittest.TestCase):
         self.assertIsNone(self.chamar()["dispatch"])
 
     def test_dispatch_claude_obsoleto(self):
-        atual = self.chamar()
-        for _ in range(3):
-            self.chamar("limpo", self.com_testes(atual))
-            atual = self.chamar()
+        atual = self.ate_claude()
         reserva = self.chamar("reservar", self.com_testes(atual), "--revisor", "claude")
         ativo = self.chamar("vincular", reserva, "--dispatch", "velho")
         self.arquivo.write_text("outra versao")
         self.assertTrue(self.chamar()["obsoleto"])
         self.chamar("limpo", ativo, "--dispatch", "velho", erro=True)
         livre = self.chamar("liberar", ativo, "--dispatch", "velho")
-        self.assertEqual(livre["etapa"], "adversarial")
+        self.assertEqual(livre["etapa"], "independente")
 
     def test_rechecagem_em_outra_sessao(self):
         primeiro = self.chamar()
@@ -400,58 +400,99 @@ class Ciclo(unittest.TestCase):
         self.chamar("limpo", self.com_testes(self.chamar()))
         atual = self.chamar()
         for mudar in [lambda: novo.write_text("1"), lambda: novo.write_text("2"),
-                      lambda: self.git("add", "a"), lambda: self.arquivo.write_text("3"),
-                      self.commit]:
+                      lambda: self.arquivo.write_text("3")]:
             mudar()
             self.chamar("limpo", atual, erro=True)
             atual = self.chamar()
             self.assertEqual(atual["etapa"], "contexto")
         self.assertEqual(self.chamar("reiniciar", atual)["etapa"], "contexto")
 
-    def test_mr_descoberta_na_segunda_chamada(self):
-        base = ("--base", "refs/heads/main")
-        mr = (*base, "--tarefa", "!168")
-        atual = self.chamar("abrir", None, *base, modo="auto")
-        pronto = self.com_testes(atual, *base, modo="auto")
-        self.chamar("limpo", pronto, *base, modo="auto", confirmar=False, erro=True)
-        self.chamar("limpo", pronto, *base, "--cobertura-completa", "independente",
-                    modo="auto", confirmar=False, erro=True)
-        self.chamar("limpo", pronto, *base, modo="auto")
-        nova = self.chamar("abrir", None, *mr, "--retomar-sem-tarefa", modo="auto")
+    def test_retoma_por_worktree_com_base_e_tarefa_novas(self):
+        self.commit()
+        base = ("--base", "main")
+        self.chamar("achado", self.chamar("abrir", None, *base),
+                    *base, "--pendencia", "HEAD a:1 falha")
+        self.avancar_main()
+        outra = self.chamar("abrir", None, "--base", "refs/heads/main", "--tarefa", "!168")
+        self.assertEqual(outra["pendencias"], ["HEAD a:1 falha"])
+        self.assertEqual(outra["tarefa"], "!168")
+        self.assertEqual(self.chamar("abrir", None, *base), outra)
+
+    def test_base_nova_mantem_etapa_e_refaz_testes(self):
+        self.commit()
+        base = ("--base", "main")
+        pronto = self.com_testes(self.chamar("abrir", None, *base), *base)
+        self.chamar("limpo", pronto, *base, confirmar=False, erro=True)
+        self.chamar("limpo", pronto, *base, "--cobertura-completa", "independente", confirmar=False, erro=True)
+        self.chamar("limpo", pronto, *base)
+        self.avancar_main()
+        nova = self.chamar("abrir", None, *base)
         self.assertEqual(nova["etapa"], "independente")
-        self.assertEqual(nova, self.chamar("abrir", None, *mr, modo="auto"))
-        self.assertEqual(self.com_testes(nova, *mr, modo="auto")["plano"], "reutilizar")
-        outra = self.chamar("abrir", None, *base, "--tarefa", "!169",
-                            "--retomar-sem-tarefa", modo="auto")
-        self.assertEqual(outra["etapa"], "contexto")
+        plano = self.chamar("planejar", nova, *base, "--impacto", "restrito", "--ambiente", "teste",
+                            "--grupo", "pedidos")
+        self.assertEqual(plano["plano"], "executar")
+        self.avancar_main("mudou", "a2")
+        self.chamar("passou", plano, *base, erro=True)
 
-    def test_mr_nao_herda_aprovacao_de_outra_versao(self):
-        self.chamar("limpo", self.com_testes(self.chamar()))
-        self.arquivo.write_text("outra versão")
-        nova = self.chamar("abrir", None, "--tarefa", "!168", "--retomar-sem-tarefa")
-        self.assertEqual(nova["etapa"], "contexto")
-
-    def test_vinculo_nao_substitui_ciclo_da_mr(self):
-        mr = self.chamar("abrir", None, "--tarefa", "!168")
-        self.chamar("limpo", self.com_testes(self.chamar()))
-        nova = self.chamar("abrir", None, "--tarefa", "!168", "--retomar-sem-tarefa")
-        self.assertEqual(nova, mr)
-        self.assertEqual(self.chamar()["etapa"], "independente")
-
-    def test_escopos(self):
+    def test_stage_e_commit_preservam_etapa_e_testes(self):
         self.commit()
-        base = ["--base", "main"]
-        inicio = self.chamar("abrir", None, *base, modo="branch")
-        self.chamar("limpo", self.com_testes(inicio, *base, modo="branch"), *base, modo="branch")
-        etapa = self.chamar("abrir", None, *base, modo="branch")
+        (self.repo / "novo").write_text("1")
         self.arquivo.write_text("local")
-        self.assertEqual(self.chamar("abrir", None, *base, modo="branch"), etapa)
-        self.assertEqual(self.chamar("abrir", None, *base, modo="ponto")["etapa"], "contexto")
-        self.assertEqual(self.chamar("abrir", None, *base, "--tarefa", "2", modo="branch")["etapa"], "contexto")
-        self.commit()
-        self.assertEqual(self.chamar("abrir", None, *base, modo="branch")["etapa"], "contexto")
-        self.git("checkout", "-qb", "outra")
-        self.assertEqual(self.chamar("abrir", None, *base, modo="branch")["etapa"], "contexto")
+        base = ("--base", "main")
+        pronto = self.com_testes(self.chamar("abrir", None, *base), *base)
+        self.chamar("limpo", pronto, *base)
+        for mudar in (lambda: self.git("add", "."), self.commit):
+            mudar()
+            nova = self.chamar("abrir", None, *base)
+            self.assertEqual(nova["etapa"], "independente")
+            nova = self.com_testes(nova, *base)
+            self.assertEqual(nova["plano"], "reutilizar")
+        for mudar in (lambda: self.arquivo.write_text("outro"), lambda: self.arquivo.chmod(0o755),
+                      self.arquivo.unlink):
+            mudar()
+            self.chamar("limpo", nova, *base, erro=True)
+            nova = self.chamar("abrir", None, *base)
+            self.assertEqual(nova["etapa"], "contexto")
+
+    def test_estado_copiado_errado_ou_de_outra_branch(self):
+        self.chamar("achado", self.chamar(), "--pendencia", "a:1 ação")
+        certo = self.estado.read_text()
+        self.estado.write_text(certo.replace("a:1", "a:2"))
+        self.chamar(erro=True)
+        for texto in ("[]", "{}", "não é json"):
+            self.estado.write_text(texto)
+            self.chamar(erro=True)
+        # Reformatar o JSON não altera o conteúdo.
+        self.estado.write_text(json.dumps(json.loads(certo), indent=2))
+        self.assertEqual(self.chamar()["pendencias"], ["a:1 ação"])
+        self.git("switch", "-qc", "outra")
+        self.chamar(erro=True)
+
+    def test_pagina_por_branch(self):
+        def pagina(*args):
+            saida = subprocess.check_output([sys.executable, str(SCRIPT), *args], cwd=self.repo, env=self.env)
+            return json.loads(saida)["pagina"]
+        vistas = {pagina("pagina")}
+        for nome in ("a/b", "a-b"):
+            self.git("switch", "-qc", nome)
+            vistas.add(pagina("pagina"))
+        self.assertEqual(len(vistas), 3)
+        self.assertFalse(self.estado.exists())
+
+    def test_principal_sem_pai_usa_head(self):
+        self.git("stash", "-q")
+        self.git("switch", "-q", "main")
+        self.arquivo.write_text("local")
+        aberta = self.chamar("abrir", None, "--base", "HEAD")
+        self.assertEqual(aberta["etapa"], "contexto")
+        self.arquivo.write_text("outro")
+        self.chamar("achado", aberta, "--base", "HEAD", "--pendencia", "a:1 x", erro=True)
+
+    def test_estado_vem_da_branch_inteira(self):
+        sha = self.git("rev-parse", "main").decode().strip()
+        aberta = self.chamar()
+        self.assertEqual(self.chamar("abrir", None, "--base", sha), aberta)
+        self.chamar("abrir", None, "--base", "", erro=True)
 
     def test_dispatch_obsoleto(self):
         self.chamar("limpo", self.com_testes(self.chamar()))
@@ -466,22 +507,10 @@ class Ciclo(unittest.TestCase):
         self.assertFalse(livre["dispatch"])
         self.assertEqual(livre["etapa"], "independente")
 
-    def test_reserva_concorrente(self):
-        self.chamar("limpo", self.com_testes(self.chamar()))
-        etapa = self.com_testes(self.chamar())
-        cmd = [sys.executable, str(SCRIPT), "git", "reservar", "--revisor", "independente", "--token", etapa["token"]]
-        with ThreadPoolExecutor(2) as pool:
-            codigos = pool.map(lambda _: subprocess.run(cmd, cwd=self.repo, env=self.env,
-                                                         capture_output=True).returncode, range(2))
-            self.assertEqual(sorted(codigos), [0, 1])
-        reserva = self.chamar()
-        self.chamar("limpo", reserva, erro=True)
-        self.chamar("liberar", reserva, "--dispatch", "reservado")
-
     def test_proibe_estado_no_projeto(self):
-        self.env["XDG_STATE_HOME"] = str(self.repo)
+        self.estado = self.repo / "estado.json"
         self.chamar(erro=True)
-        self.assertFalse((self.repo / "revisao").exists())
+        self.assertFalse(self.estado.exists())
 
 
 if __name__ == "__main__":

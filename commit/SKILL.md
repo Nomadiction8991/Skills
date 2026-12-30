@@ -2,7 +2,7 @@
 name: commit
 description: "Avalia pendentes, separa em branches/MRs empilhadas e cria commits conventional commits. Use via /commit ou sempre que o usuário falar sobre commit/comitar, separar mudanças em branches, dividir MR, empilhar branches ou 1 branch 1 MR. Do NOT use for creating MRs, reviewing code, or pushing branches."
 argument-hint: "[mensagem | separar]"
-allowed-tools: Read Bash Grep Glob
+allowed-tools: Read Bash Grep Glob mcp__ai-memory__memory_read_page mcp__ai-memory__memory_query mcp__ai-memory__memory_recent mcp__ai-memory__memory_write_page mcp__ai-memory__memory_resolve_write_target
 ---
 
 # Commit + Separação em MRs

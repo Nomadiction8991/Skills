@@ -42,22 +42,18 @@ def alteracoes(patch):
                 novo += 1
 
 
-def camadas(modo, base):
-    if modo != "git":
-        if not base:
-            raise ValueError("Informe --base no modo escolhido")
-        sha = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}").decode().strip()
-        yield "commits", (sha + "...HEAD",)
-    if modo in ("git", "auto"):
-        yield "stage", ("--cached",)
-        yield "local", ()
-        yield "novo", None
+def camadas(base):
+    sha = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}").decode().strip()
+    yield "commits", (sha + "...HEAD",)
+    yield "stage", ("--cached",)
+    yield "local", ()
+    yield "novo", None
 
 
-def examinar(modo, base):
+def examinar(base):
     if git("rev-parse", "--show-prefix").strip():
         raise ValueError("Execute na raiz do worktree")
-    for camada, opcoes in camadas(modo, base):
+    for camada, opcoes in camadas(base):
         if opcoes is None:
             nomes = git("ls-files", "--others", "--exclude-standard", "-z")
         else:
@@ -95,11 +91,10 @@ def examinar(modo, base):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("modo", choices=("auto", "branch", "git", "ponto"))
-    cli.add_argument("--base")
+    cli.add_argument("--base", required=True)
     args = cli.parse_args()
     try:
-        for item in examinar(args.modo, args.base):
+        for item in examinar(args.base):
             print(json.dumps(item, ensure_ascii=True))
     except (OSError, ValueError, subprocess.CalledProcessError) as erro:
         sys.exit(f"Triagem incompleta: {erro}")
