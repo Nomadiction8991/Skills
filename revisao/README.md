@@ -41,7 +41,9 @@ Digite `/revisao`. Não há argumentos: a skill sempre revisa a **branch inteira
 
 Você também pode perguntar "onde parou a revisão?", "o que está sendo feito no projeto?", "já tem alguém fazendo isso?" ou pedir para consultar, aprender ou esquecer algo da memória. Isso não inicia uma revisão.
 
-Antes de revisar, a skill busca o remoto e atualiza a cadeia até a branch atual, por exemplo `main`, depois `filho-1`, depois `filho-2`. Edições locais e stage são preservados. Se houver conflito ou dúvida, ela restaura e avisa. Depois limpa branches já integradas, com suas worktrees e containers, quando prova que nada será perdido. Veja [limpeza](references/limpeza.md).
+Antes de revisar, a skill busca o remoto e atualiza a cadeia até a branch atual, por exemplo `main`, depois `filho-1`, depois `filho-2`. Edições locais e stage são preservados. Se houver conflito ou dúvida, ela restaura e avisa. Depois limpa por completo as branches já integradas: worktree, terminais, containers, volumes exclusivos e arquivos locais, inclusive `.env` e banco local. Só mantém a pasta se houver código sem commit que não está no destino ou um agente trabalhando nela. Veja [limpeza](references/limpeza.md).
+
+A regra é **1 branch = 1 worktree = 1 MR = 1 assunto**. Assuntos misturados viram achado `importante`, com a branch de destino de cada um. Quando uma branch depende de outra, a skill define pai e filha no Git e no Orca. Quem divide o código é o `/commit separar`. Veja [empilhamento](references/empilhamento.md).
 
 As regras do projeto vêm de `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` e `REVIEWER.md`.
 
@@ -98,7 +100,7 @@ A skill transforma notas técnicas de um revisor de referência em perguntas par
 | Para alterar | Consulte |
 |---|---|
 | Entrada e sequência | [SKILL.md](SKILL.md) e [fluxo](references/fluxo.md) |
-| Atualização da branch | [sincronizacao](references/sincronizacao.md), [wip](references/wip.md) e [limpeza](references/limpeza.md) |
+| Atualização da branch | [sincronizacao](references/sincronizacao.md), [wip](references/wip.md), [empilhamento](references/empilhamento.md) e [limpeza](references/limpeza.md) |
 | Etapas e retomada | [ciclo](references/ciclo.md), [ciclo.py](scripts/ciclo.py), [nativa.py](scripts/nativa.py) e [orca](references/orca.md) |
 | Como analisar | [revisor](references/revisor.md), [checklist](references/checklist.md), [lote](references/lote.md) e [navegacao](references/navegacao.md) |
 | Testes do projeto | [testes](references/testes.md) |

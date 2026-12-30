@@ -30,7 +30,7 @@ Busque também com `memory_query` e `path_prefix: "branches/"`, usando termos do
 | Parecido, mas outro problema | Siga aqui e avise dos arquivos em comum |
 | Nada encontrado | Siga aqui. Diga se faltou consultar algo. |
 
-Em conversa, se já existir em outra, **pergunte** antes de começar aqui. Durante a revisão, só avise em uma frase no relatório e continue: não vira achado por si só.
+Em conversa, se já existir em outra, **pergunte** antes de começar aqui. Durante a revisão, avise em uma frase, veja se uma depende da outra conforme `empilhamento.md` e continue: existir outra branch não vira achado por si só.
 
 ## 4. Delegar
 

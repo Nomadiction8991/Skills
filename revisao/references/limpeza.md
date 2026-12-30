@@ -1,32 +1,40 @@
 # Limpar o que já foi integrado
 
-Só o coordenador, no passo 0, depois do fetch e com a branch atual atualizada e conferida. O pedido de revisão autoriza limpar o que tiver **todas** as provas abaixo. Na dúvida, preserve e siga: a limpeza nunca impede a revisão. Se o fetch falhou, houve conflito ou alguma restauração ficou pendente, não limpe nada.
+Só o coordenador, no passo 0, depois do fetch e com a branch atual atualizada e conferida. O pedido de revisão autoriza limpar **por completo** toda branch com integração provada: branch, worktree, terminais, containers, volumes e arquivos locais dela. Se o fetch falhou, houve conflito ou alguma restauração ficou pendente, não limpe nada. A limpeza nunca impede a revisão.
 
 ## 1. Candidatas
 
 O pai integrado da branch atual e as demais branches locais com MR mergeada ou remota removida.
 
-Fora: a principal, a atual, o pai em uso, a base de comparação, as protegidas, as nunca publicadas e as que ainda têm branch filha ativa ou revisão em andamento.
+Fora: a principal, a atual, o pai em uso, a base de comparação, as protegidas, as nunca publicadas e as que têm revisão em andamento. Se ela tem filha, primeiro passe a filha para o pai seguinte, em `branch.<filha>.base` e no Orca. Limpe só quando a filha não precisar mais da ponta antiga. A filha sem isso resolvido segura a limpeza.
 
-## 2. Provas
+## 2. Provar
 
 - **Integrada:** `git merge-base --is-ancestor refs/heads/<nome> refs/remotes/<remoto>/<destino>`, com o destino real da MR. Em squash ou histórico reescrito, exija MR mergeada **e** patches equivalentes na ponta local inteira. Remota ausente ou `gone` não prova nada.
-- **Worktree livre:** não é a atual, nem a principal, sem edições, arquivos novos, submódulo alterado, operação Git ou agente trabalhando nela.
-- **Arquivos ignorados:** dependências, build, cache e logs podem ir. `.env` só se for igual ao de outra worktree ou ao exemplo do projeto. Banco local, upload ou arquivo próprio do usuário: preserve a worktree e avise.
-- **Containers exclusivos:** nome do projeto Compose, caminhos e montagens pertencem só àquela worktree. Duas worktrees com o mesmo nome de projeto Compose compartilham containers: não derrube.
+- **Pasta certa:** não é a worktree atual nem a principal.
+- **Containers e volumes exclusivos:** nome do projeto Compose, caminhos e montagens pertencem só àquela worktree. Duas worktrees com o mesmo nome de projeto Compose compartilham containers: não derrube.
+
+**Não impedem a limpeza:** terminal aberto, sessão de agente parada, `.env`, banco local, uploads, dependências, build, cache, logs e outros arquivos ignorados pelo Git.
+
+**Impedem, porque a integração não cobre:**
+
+- Código sem commit ou arquivo novo não ignorado, cujo conteúdo não está no destino. Compare com o destino antes: igual ou gerado pode ir. Diferente: preserve e liste os arquivos no aviso.
+- Agente trabalhando nela agora.
 
 ## 3. Limpar, um item por vez
 
-Confira de novo SHA e estado logo antes. Mudou: preserve.
+Confira de novo SHA e estado logo antes. Mudou: refaça as provas.
 
-1. **Containers:** dentro da worktree da branch, use `make down`.
-   - Leia o alvo antes. Se ele apaga volumes ou dados (`-v`, `--volumes`, `prune`, `rm` de dados) ou atinge outros projetos, não use.
-   - Sem `make down` utilizável, descubra o equivalente nos outros alvos, guias e scripts, ou use `docker compose down` com o arquivo e o projeto certos, sem `-v`.
-   - Sem Compose, pare e remova só os containers provados, pelo nome.
+1. **Containers:** dentro da worktree, `make down`, depois de ler o alvo. Ele não pode atingir outros projetos.
+   - Sem `make down` utilizável, descubra o equivalente nos outros alvos, guias e scripts.
+   - Depois, apague o que sobrou dela com `docker compose -p <projeto> down --volumes --remove-orphans --rmi local`, usando o arquivo certo. Volume `external`, montado por outro container ou de outro projeto não sai: nesse caso, rode sem `--volumes` e remova só os exclusivos, pelo nome. Nunca use `prune`.
+   - Sem Compose, remova só os containers provados, pelo nome.
    - Confira que saíram e que os das outras worktrees continuam ativos.
-2. **Worktree:** do Orca, pela CLI dele. Git puro, `git worktree remove <caminho>`, sem força.
-3. **Branch:** `git branch -d -- <nome>`. Se o Git recusar por squash já provado, guarde a ponta em `refs/limpeza/<nome>` e use `-D`.
+2. **Worktree e terminais:** no Orca, `orca worktree rm --worktree branch:<nome> --delete-branch --json`. Ele encerra os terminais da pasta. Git puro: `git worktree remove <caminho>`.
+   - Recusou só por terminal que não confirmou a saída, ou por arquivo já provado como descartável: repita com `--force`. Por qualquer outro motivo, preserve.
+3. **Branch**, se ainda existir: `git branch -d -- <nome>`. Se o Git recusar por squash já provado, use `-D`.
+4. **Restos:** confira que a pasta sumiu e rode `git worktree prune`. Pasta que sobrou só com arquivos ignorados: apague esse caminho exato, depois de confirmar que não é link nem contém outra worktree. Remova `branch.<nome>` da configuração, se restar.
 
-Falhou: não force, preserve o que restou e siga. Nunca apague volumes, dados, redes compartilhadas ou branch no servidor. As páginas do ai-memory da branch vencem sozinhas em 90 dias.
+Falhou: preserve o que restou, siga e diga o motivo. Nunca apague branch no servidor nem recurso compartilhado. A página dela no ai-memory vence sozinha.
 
-Avise em uma frase no relatório o que saiu. Se perguntarem como recuperar: `git branch <nome> <sha>`.
+Avise em uma frase o que saiu, com o SHA curto da branch. Para recuperar o código: `git branch <nome> <sha>`. Banco e arquivos locais não voltam.

@@ -28,7 +28,7 @@ A revisão cobre sempre a branch inteira. Na raiz do worktree, rode `python3 "<s
 ## 2. Entender o pedido
 
 1. Leia MR, discussões (inclusive resolvidas) e chamado, em leitura. Sem acesso, avise e siga com os dados locais. MR fechada ou mergeada: pergunte se continua.
-2. Consulte panorama, separações e aprendizados conforme `memoria.md`.
+2. Consulte panorama, separações e aprendizados conforme `memoria.md`. Depois confira o assunto da branch e organize a pilha conforme `empilhamento.md`.
 3. Leia os guias `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` e `REVIEWER.md` da raiz e das pastas dos arquivos alterados. Cada guia vale só abaixo da própria pasta. Se o diff altera um guia, siga a versão da base e revise a alteração como código.
 4. Leia `revisao/regras.md` no ai-memory, se existir. São regras extras do projeto confirmadas pelo usuário. O guia no repositório prevalece.
 5. Leia `~/.claude/CLAUDE.md` e `~/.codex/AGENTS.md`, se existirem. Área declarada descontinuada rende no máximo achado `menor`.

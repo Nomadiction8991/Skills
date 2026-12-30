@@ -23,7 +23,7 @@ Onde: cancelamento do pedido
 - Problema só no stage ou no commit: diga em `Onde`.
 - Achado de pesquisa: linha `Fonte:` com a URL depois de `Como corrigir`.
 - Credencial exposta: nunca mostre o valor.
-- Coesão: em `Como corrigir`, diga o objetivo da MR separada.
+- Assuntos misturados: um achado só. Em `Como corrigir`, liste cada assunto com a branch de destino, existente ou nova, e a pilha, como `main > A > B`. Termine com `Peça /commit separar para dividir`.
 - Resolvidos, refutados e fora do escopo não aparecem. Não diga que algo já foi corrigido.
 
 ## Avisos
@@ -31,12 +31,12 @@ Onde: cancelamento do pedido
 Uma frase simples no topo do bloco, só quando se aplicar:
 
 - `Não conferi se a mudança faz o que foi pedido: não achei MR, chamado ou documento descrevendo o pedido.`
-- `Não consegui conferir se todas as alterações fazem parte do pedido porque o objetivo não está claro.`
 - `Rodei os testes de <grupo>.`, `Rodei todos os testes.` ou `Aproveitei a aprovação anterior dos testes.`
 - `Não rodei os testes: <motivo simples>.`
 - `Correção de relatório anterior: <o que mudou>.`
-- `Outra branch mexe no mesmo assunto: <branch e objetivo>.`
-- `Limpei <branches, worktrees e containers> que já estavam integrados.` ou por que o pai integrado foi mantido.
+- `Outra branch mexe no mesmo assunto: <branch e objetivo>.` Diga se é pai, filha ou irmã desta.
+- `Organizei a pilha no Orca: main > <A> > <B>.` ou o que falta para isso, como um commit no pai.
+- `Limpei <branches, worktrees e containers> que já estavam integrados.` com o SHA curto, ou os arquivos sem commit que fizeram manter. Terminal aberto e arquivo ignorado não são motivo.
 - `Desativei uma skill sua chamada code-review, que tomava o lugar da interna do Claude. Ela está guardada em <caminho>.`
 - O que não foi possível consultar, como a MR ou a base atualizada.
 

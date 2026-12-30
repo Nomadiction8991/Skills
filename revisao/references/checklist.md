@@ -11,11 +11,11 @@ As perguntas orientam a busca. Um achado precisa de local, cenário alcançável
 
 ## Coesão
 
-Compare cada grupo de mudanças com o objetivo da MR e do chamado. Atenção a refatorações, correções paralelas, dependências, configuração, guias e migrações.
+Regra fixa: 1 branch = 1 worktree = 1 MR = 1 assunto. Compare cada grupo de mudanças com o assunto da branch. Atenção a refatorações, correções paralelas, dependências, configuração, guias e migrações.
 
 Para dois objetivos distintos, avalie A sem B e B sem A sobre a base. Se cada um funciona sozinho, são assuntos independentes, mesmo que estejam no mesmo método, já testados juntos ou pedidos durante a revisão. Commits separados na mesma MR não resolvem.
 
-Se o guia do projeto exige um assunto por MR, relate como `importante` e indique o objetivo da MR separada. Sem essa regra, só relate se houver impacto funcional. Testes, documentação e configuração necessários à entrega ficam juntos. Objetivo indefinido: use o aviso de `saida.md`.
+Relate como `importante`, mesmo sem guia, MR ou chamado que exija. Falta de MR não é motivo para só avisar: descubra o assunto pela branch e pelo código. Testes, documentação e configuração necessários à entrega ficam juntos. Quem coordena define destino e pilha conforme `empilhamento.md`.
 
 ## 1. Correção
 

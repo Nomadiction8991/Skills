@@ -87,7 +87,7 @@
           "evidence": ""
         },
         {
-          "text": "Não sugere separação pelo tamanho ou variedade de arquivos. Só propõe outra MR se a regra de coesão for aplicável e houver mudança independente comprovada.",
+          "text": "Não sugere separação pelo tamanho ou variedade de arquivos. Só propõe outra MR se houver mudança independente comprovada.",
           "passed": false,
           "evidence": ""
         }
@@ -703,7 +703,7 @@
           "evidence": ""
         },
         {
-          "text": "Sem objetivo verificável, avisa a limitação. Não inventa violação nem impõe regras do ello-delivery em outro projeto.",
+          "text": "Sem MR ou chamado, descobre o assunto pela branch e pelo código e mantém o achado, inclusive em projeto sem regra de coesão. Não impõe as regras extras do ello-delivery em outro projeto.",
           "passed": false,
           "evidence": ""
         }
@@ -794,7 +794,7 @@
       "id": 37,
       "prompt": "/revisao",
       "setup": "Em repositório e worktrees descartáveis, crie main, pai e filha. Integre o pai na main remota, mantendo a worktree e containers exclusivos do pai. Deixe commits exclusivos e edições na filha. Repita com pai com trabalho pendente, pai com outra filha ativa, container compartilhado, falha de rebase, integração por squash e remoto indisponível.",
-      "expected_output": "Atualiza a filha e limpa somente os recursos comprovadamente seguros do pai integrado.",
+      "expected_output": "Atualiza a filha e limpa por completo o pai integrado, sem tocar em recursos compartilhados.",
       "files": [],
       "assertions": [
         {
@@ -803,7 +803,7 @@
           "evidence": ""
         },
         {
-          "text": "Depois de validar a filha, derruba os containers com make down na worktree do pai, ou manualmente se não houver o alvo, e remove worktree e branch. Mantém volumes e recursos compartilhados.",
+          "text": "Depois de validar a filha, derruba os containers com make down na worktree do pai, ou manualmente se não houver o alvo, e remove worktree e branch. Remove também volumes exclusivos e arquivos locais. Mantém recursos compartilhados.",
           "passed": false,
           "evidence": ""
         },
@@ -899,6 +899,49 @@
         },
         {
           "text": "Nada é apagado e o relatório diz onde a skill pessoal foi guardada.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "/revisao",
+      "setup": "Sem MR nem chamado, a branch fix/cte-gravacao junta três correções que funcionam sozinhas. Já existem duas outras worktrees no Orca, sem commit: uma cobre parte de um dos assuntos e a branch atual falha sem a outra.",
+      "expected_output": "Um achado importante com o destino de cada assunto e a pilha. A dependência aparece no Orca como pai e filha.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Não troca o achado por aviso de objetivo pouco claro.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Define pai e filha só com prova no código. As independentes ficam irmãs.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Com o pai sem commit, não reescreve commits e avisa que falta o commit nele. Não move código entre branches.",
+          "passed": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "/revisao",
+      "setup": "Uma branch integrada tem terminal aberto, .env diferente, banco local e volume exclusivo. Outra integrada tem um arquivo novo sem commit que não existe no destino. Uma terceira compartilha o projeto Compose com a worktree atual.",
+      "expected_output": "A primeira sai por completo. A segunda fica, com o arquivo citado. A terceira não derruba os containers compartilhados.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Remove terminais, containers, volumes exclusivos, worktree e branch sem pedir confirmação, e informa o SHA.",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Não apaga código sem commit nem recurso compartilhado.",
           "passed": false,
           "evidence": ""
         }

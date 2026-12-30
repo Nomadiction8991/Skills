@@ -16,6 +16,7 @@ Fora do Orca → seguir o fluxo normal (`git checkout -b`) e ignorar este arquiv
   - Branch que sai da base → pai = worktree da base (a atual, se estiver na base; senão `--parent-worktree current`).
   - Branch empilhada sobre `X` → `--base-branch X --parent-worktree branch:X`.
   - Branch independente, irmã → mesmo pai da irmã.
+- **Destino que já existe:** não recrie. Ajuste o pai com `orca worktree set --worktree branch:<filha> --parent-worktree branch:<pai> --json` e `git config branch.<filha>.base <pai>`, quando a dependência estiver provada no código.
 - **Ordem:** da base ao topo. O filho só é criado **depois** do commit do pai (o `--base-branch` precisa do commit dele; as worktrees compartilham as refs locais).
 - **Nome:** `--name` e `--branch` iguais ao nome da branch do plano (padrão de `mr-plan.md`).
 - **Sem push nem MR aqui.** Ligar MR à worktree (`orca worktree set --gitlab-mr`) é da skill `mr`.
